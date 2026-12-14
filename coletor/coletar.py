@@ -628,6 +628,7 @@ def gerar_pagina(catalogo, loja=None):
         raise RuntimeError("modelo sem o marcador /*CATALOGO*/")
     return (modelo.replace("__ABAS__", abas(loja["chave"]))
             .replace("__REGRAS__", loja["regras"])
+            .replace("__NA_LOJA__", ("no " if loja["chave"] in ("mercadolivre", "aliexpress") else "na ") + loja["nome"])
             .replace("__LOJA__", loja["nome"])
             .replace("/*CATALOGO*/", js))
 
