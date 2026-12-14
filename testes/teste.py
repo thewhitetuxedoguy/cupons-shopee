@@ -61,4 +61,20 @@ assert por["FIRST1"]["off"] == 12
 assert "THIAGORODRIGO" not in por and "RIACHU12" not in por
 assert "26SHEIN77" not in por, "expirado entrou"
 assert "Shein" in open(coletar.SAIDA, encoding="utf-8").read()
+
+# ---- Mercado Livre: teto em "limitado a R$ 20 de desconto", "a menos", outra loja ----
+coletar.ativar("mercadolivre")
+coletar.SAIDA = os.path.join(tmp, "docs", "mercadolivre.html")
+coletar.DADOS = os.path.join(tmp, "docs", "dados-mercadolivre.json")
+FAKE = {"cuponomia": open(os.path.join(AQUI, "paginas", "ml-cuponomia.html"), encoding="utf-8").read()}
+cat = coletar.coletar_loja()
+coletar.salvar(cat, coletar.LOJA, coletar.SAIDA, coletar.DADOS)
+por = {o["id"]: o for o in cat["offers"]}
+print(sorted(por))
+assert por["MELHORESOFERTAS"]["pct"] == 12 and por["MELHORESOFERTAS"]["cap"] == 80 and por["MELHORESOFERTAS"]["k"] == "site"
+assert por["MODA1212"]["cap"] == 15 and por["MODA1212"]["cat"] == "Moda"
+assert por["OFERTINHASML"]["pct"] == 20 and por["OFERTINHASML"]["cap"] == 20 and "off" not in por["OFERTINHASML"]
+assert por["MELI21"]["off"] == 20 and por["MELI21"]["min"] == 119 and por["MELI21"]["boundary"] == "inclusive"
+assert "SHOPEE10ML" not in por and "VELHOML30" not in por
+assert "Mercado Livre" in open(coletar.SAIDA, encoding="utf-8").read()
 print("ok")

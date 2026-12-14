@@ -35,6 +35,7 @@ PALAVRAS_NAO_CODIGO = {
     "IPHONE", "SAMSUNG", "XIAOMI", "MOTOROLA", "APPLE", "HTTPS", "HTTP", "WWW",
     "CUPONOMIA", "PELANDO", "MELIUZ", "MÉLIUZ", "CUPONATION", "THIAGORODRIGO",
     "SHEIN", "SHEGLAM", "RIACHUELO", "ROMWE",
+    "MERCADO", "LIVRE", "MERCADOLIVRE", "MELI", "MELIPLUS",
 }
 SECAO_EXPIRADA = re.compile(r"^(cupons?|ofertas?|c[óo]digos?|promo[çc][õo]es)\s+(expirad|encerrad|vencid|esgotad)", re.I)
 EXPIRADO = re.compile(r"expirad|esgotad|encerrad|vencid|indispon[ií]vel", re.I)
@@ -59,6 +60,19 @@ CATEGORIAS_SHEIN = [
     ("Plus size", r"plus\s*size|\bcurve\b"),
     ("Casa", r"\bcasa\b|decora"),
     ("Beleza", r"beleza|maquiagem|sheglam"),
+]
+
+CATEGORIAS_ML = [
+    ("Moda", r"\bmoda\b|roupas?|calçados?"),
+    ("Beleza", r"beleza|maquiagem|perfum"),
+    ("Saúde", r"sa[úu]de|bem[\s-]estar|suplement"),
+    ("Tecnologia", r"tecnologia|eletr[ôo]nic|celular|smartphone|inform[áa]tica|games?\b"),
+    ("Casa", r"\bcasa\b|decora|m[óo]ve(l|is)|constru"),
+    ("Bebês e brinquedos", r"beb[êe]s?\b|brinquedo"),
+    ("Esporte", r"esporte"),
+    ("Veículos", r"ve[íi]culo|automotiv|\bcarros?\b|\bmotos?\b|pneus?"),
+    ("Supermercado", r"supermercado|bebidas?"),
+    ("Pets", r"\bpets?\b"),
 ]
 
 # Cada loja tem a própria página, os próprios dados e as próprias fontes.
@@ -93,6 +107,22 @@ LOJAS = {
         "regras": "As regras de cada cupom aparecem no carrinho da Shein.",
         "codigos_mistos": True,   # a Shein aceita códigos como CuponomiaONLY2026
         "faixas": True,           # "15% sem mínimo ou 20% acima de R$ 300" vira duas ofertas
+    },
+    "mercadolivre": {
+        "nome": "Mercado Livre",
+        "pagina": "mercadolivre.html",
+        "dados": "dados-mercadolivre.json",
+        "fontes": {
+            "cuponomia": ["Cuponomia", "https://www.cuponomia.com.br/desconto/mercado-livre"],
+            "thiago": ["Thiago Rodrigo", "https://thiagorodrigo.com.br/cupom-desconto-mercado-livre/"],
+            "meliuz": ["Méliuz", "https://www.meliuz.com.br/desconto/cupom-desconto-mercado-livre"],
+        },
+        "categorias": CATEGORIAS_ML,
+        "outras": r"casas\s+bahia|\btemu\b|aliexpress|amazon|magalu|magazine\s+luiza|shopee|shein|americanas",
+        "regras": "As regras de cada cupom aparecem no carrinho do Mercado Livre.",
+        "codigos_mistos": False,
+        "faixas": False,
+        "marca": r"mercado\s*livre",   # como o nome da loja aparece no texto
     },
 }
 LOJA = FONTES = CATEGORIAS = OUTRAS_LOJAS = SAIDA = DADOS = None
@@ -227,8 +257,10 @@ def analisar_bloco(texto):
     # tira o cashback do próprio site de cupons ("+ 1% cashback", "até 5% de cashback")
     t2 = re.sub(r"(\+|até)\s*\d+(?:,\d+)?\s*%\s*(de\s*)?cashback", " ", t, flags=re.I)
     o = {}
-    m = re.search(r"R\$\s*" + NUM + r"\s*(?:OFF|de\s+desconto|de\s+descontos?)", t2, re.I)
-    p = re.search(r"(\d{1,2})\s*%\s*(?:OFF|de\s+desconto)", t2, re.I)
+    # "limitado a R$ 20 de desconto" é o teto, não o benefício
+    sem_teto = re.sub(r"(?:limitad[oa]\s+a|limite\s+(?:de\s+)?|teto\s+(?:de\s+)?|m[áa]ximo\s+(?:de\s+)?)\s*R\$\s*" + NUM, " ", t2, flags=re.I)
+    m = re.search(r"R\$\s*" + NUM + r"\s*(?:OFF|de\s+desconto|de\s+descontos?|a\s+menos)", sem_teto, re.I)
+    p = re.search(r"(\d{1,2})\s*%\s*(?:OFF|de\s+desconto|a\s+menos)", t2, re.I)
     c = re.search(r"(\d{1,3})\s*%\s*(?:de\s+)?(?:cashback|de\s+volta|em\s+moedas|moedas)", t2, re.I)
     if m:
         o["off"] = valor(m.group(1))
@@ -244,12 +276,14 @@ def analisar_bloco(texto):
         o["min"] = valor(mi.group(2))
         palavra = mi.group(1).lower()
         o["boundary"] = "exclusive" if "acima" in palavra else "inclusive" if "partir" in palavra else "unspecified"
+        if re.match(r"\s*(?:reais\s*)?ou\s+mais", t2[mi.end():], re.I):
+            o["boundary"] = "inclusive"
     elif re.search(r"(?:compre|compras?\s+de)\s*(?:R\$\s*)?" + NUM + r"\s*(?:reais\s*)?ou\s+mais", t2, re.I):
         mm = re.search(r"(?:compre|compras?\s+de)\s*(?:R\$\s*)?" + NUM + r"\s*(?:reais\s*)?ou\s+mais", t2, re.I)
         o["min"], o["boundary"] = valor(mm.group(1)), "inclusive"
     elif re.search(r"sem\s+(valor\s+)?m[ií]nimo", t2, re.I):
         o["min"], o["boundary"] = 0, "inclusive"
-    te = re.search(r"(?:limitad[oa]\s+a|at[ée]|m[áa]ximo\s+(?:de\s+)?|teto\s+(?:de\s+)?|m[áa]x\.?)\s*R\$\s*" + NUM, t2, re.I)
+    te = re.search(r"(?:limitad[oa]\s+a|at[ée]|m[áa]ximo\s+(?:de\s+)?|teto\s+(?:de\s+)?|limite\s+(?:de\s+)?|m[áa]x\.?)\s*R\$\s*" + NUM, t2, re.I)
     if te:
         v = valor(te.group(1))
         if "pct" in o:
@@ -388,7 +422,7 @@ def ofertas_da_fonte(chave, pagina):
             print("   [bloco]", cod, "expirado" if (exp_secao or EXPIRADO.search(txt)) else "", "|", txt[:260])
         if exp_secao or EXPIRADO.search(txt):
             continue
-        if OUTRAS_LOJAS.search(txt) and not re.search(LOJA["chave"], txt, re.I):
+        if OUTRAS_LOJAS.search(txt) and not re.search(LOJA.get("marca", LOJA["chave"]), txt, re.I):
             continue
         for o in (faixas(txt, inf) if LOJA["faixas"] else [dict(inf)]):
             o["code"] = cod
