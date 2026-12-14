@@ -16,10 +16,6 @@
   "meliuz": [
    "Méliuz",
    "https://www.meliuz.com.br/desconto/cupom-shopee"
-  ],
-  "cuponation": [
-   "Cuponation",
-   "https://www.cuponation.com.br/cupom-shopee"
   ]
  },
  "offers": [
@@ -37,7 +33,6 @@
    ],
    "checked": "2026-12-14",
    "ends": null,
-   "off": 50.0,
    "note": "As fontes divergem sobre o valor mínimo. Confira no app."
   },
   {
@@ -70,16 +65,17 @@
   },
   {
    "off": 200.0,
+   "min": 1200.0,
+   "boundary": "inclusive",
    "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
    "code": "1212D4SH0",
    "id": "1212D4SH0",
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown"
+   "checked": "2026-12-14"
   },
   {
    "off": 100.0,
@@ -109,6 +105,8 @@
   },
   {
    "off": 70.0,
+   "min": 350.0,
+   "boundary": "inclusive",
    "k": "site",
    "code": "70OFFN01212",
    "id": "70OFFN01212",
@@ -116,12 +114,12 @@
     "thiago"
    ],
    "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown"
+   "ends": null
   },
   {
    "off": 60.0,
+   "min": 249.0,
+   "boundary": "inclusive",
    "k": "site",
    "code": "BORACOMPR4RAF",
    "id": "BORACOMPR4RAF",
@@ -129,9 +127,7 @@
     "thiago"
    ],
    "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown"
+   "ends": null
   },
   {
    "off": 50.0,
@@ -174,6 +170,8 @@
   },
   {
    "off": 50.0,
+   "min": 249.0,
+   "boundary": "inclusive",
    "k": "site",
    "code": "NATALBR50",
    "id": "NATALBR50",
@@ -181,9 +179,7 @@
     "thiago"
    ],
    "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown"
+   "ends": null
   },
   {
    "pct": 50,
@@ -211,7 +207,9 @@
    "ends": null,
    "min": null,
    "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
+   "note": "Teto do desconto não informado pelas fontes.",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 40.0,
@@ -251,10 +249,14 @@
     "meliuz"
    ],
    "checked": "2026-12-14",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 35.0,
+   "min": 170.0,
+   "boundary": "inclusive",
    "k": "site",
    "code": "C0M3C0U01212",
    "id": "C0M3C0U01212",
@@ -262,9 +264,7 @@
     "thiago"
    ],
    "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown"
+   "ends": null
   },
   {
    "off": 30.0,
@@ -311,18 +311,20 @@
    "boundary": "exclusive",
    "cap": 45.0,
    "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
    "code": "CUPONOMIA1212PB",
    "id": "CUPONOMIA1212PB",
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-14",
-   "ends": null
+   "checked": "2026-12-14"
   },
   {
    "pct": 30,
    "min": 20.0,
    "boundary": "inclusive",
+   "uncapped": true,
    "k": "site",
    "code": "FULL30",
    "id": "FULL30",
@@ -529,10 +531,13 @@
     "meliuz"
    ],
    "checked": "2026-12-14",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 20,
+   "uncapped": true,
    "k": "site",
    "code": "OFICIAL20",
    "id": "OFICIAL20",
@@ -781,7 +786,9 @@
     "meliuz"
    ],
    "checked": "2026-12-14",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 10.0,
@@ -821,7 +828,9 @@
    "ends": null,
    "min": null,
    "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
+   "note": "Teto do desconto não informado pelas fontes.",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 140.0,
@@ -836,21 +845,6 @@
    ],
    "checked": "2026-12-14",
    "ends": null
-  },
-  {
-   "code": "",
-   "off": 100,
-   "min": 999,
-   "k": "cat",
-   "cat": "Tecnologia",
-   "src": [
-    "cuponation"
-   ],
-   "id": "TECNOLOGIA_LINK",
-   "note": "Resgate no Espaço Tecnologia pelo link da fonte.",
-   "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
   },
   {
    "off": 80.0,
@@ -893,7 +887,9 @@
    "ends": null,
    "min": null,
    "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
+   "note": "Teto do desconto não informado pelas fontes.",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 50.0,
@@ -1068,10 +1064,9 @@
   "meliuz"
  ],
  "status": {
-  "cuponomia": "ok: 34 cupons",
+  "cuponomia": "ok: 33 cupons",
   "pelando": "falhou: não foi possível ler: HTTP Error 403: Forbidden",
-  "thiago": "ok: 8 cupons",
-  "meliuz": "ok: 30 cupons",
-  "cuponation": "falhou: página lida, mas nenhum cupom reconhecido"
+  "thiago": "ok: 7 cupons",
+  "meliuz": "ok: 26 cupons"
  }
 }
