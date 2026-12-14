@@ -24,171 +24,617 @@
  },
  "offers": [
   {
-   "code": "CUPONOMIA1212PB",
-   "pct": 30,
-   "cap": 45,
-   "min": 149,
-   "k": "site",
-   "src": [
-    "cuponomia"
-   ],
-   "id": "CUPONOMIA1212PB",
-   "note": "Campanha 12.12. Confira se ainda há resgates disponíveis.",
-   "checked": "2026-12-14",
-   "ends": null,
-   "also": "cuponation",
-   "boundary": "exclusive"
-  },
-  {
-   "code": "70D3D3SC0NT0",
-   "off": 70,
-   "min": 399,
-   "k": "site",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "id": "70D3D3SC0NT0",
-   "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
-  },
-  {
-   "code": "40OFFD4SH0",
-   "off": 40,
-   "min": 199,
-   "k": "site",
-   "src": [
-    "cuponomia"
-   ],
-   "id": "40OFFD4SH0",
-   "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
-  },
-  {
-   "code": "99N4SH0",
-   "off": 35,
-   "min": 175,
-   "k": "site",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "id": "99N4SH0",
-   "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
-  },
-  {
-   "code": "OFERTAS10",
    "pct": 10,
-   "cap": 50,
-   "min": 59,
+   "min": 59.0,
+   "boundary": "disputed",
    "k": "site",
+   "code": "OFERTAS10",
+   "id": "OFERTAS10",
    "src": [
     "cuponomia",
     "thiago",
     "meliuz"
    ],
-   "id": "OFERTAS10",
-   "note": "Cuponomia e Méliuz incluem R$ 59,00. Thiago Rodrigo exige mais de R$ 59,00 e informa o teto de R$ 50,00.",
    "checked": "2026-12-14",
    "ends": null,
-   "boundary": "disputed"
+   "off": 50.0,
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app."
   },
   {
-   "code": "CUPONOMIABF10PB",
-   "off": 10,
-   "min": 40,
+   "off": 70.0,
+   "min": 399.0,
+   "boundary": "exclusive",
    "k": "site",
+   "code": "70D3D3SC0NT0",
+   "id": "70D3D3SC0NT0",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 35.0,
+   "min": 175.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "99N4SH0",
+   "id": "99N4SH0",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 200.0,
+   "k": "site",
+   "code": "1212D4SH0",
+   "id": "1212D4SH0",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 100.0,
+   "min": 729.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "MEGA100",
+   "id": "MEGA100",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 70.0,
+   "min": 399.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "3C0N0M1Z370",
+   "id": "3C0N0M1Z370",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 70.0,
+   "k": "site",
+   "code": "70OFFN01212",
+   "id": "70OFFN01212",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 60.0,
+   "k": "site",
+   "code": "BORACOMPR4RAF",
+   "id": "BORACOMPR4RAF",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 50.0,
+   "min": 120.0,
+   "boundary": "unspecified",
+   "k": "site",
+   "code": "3U4M0C0MPR4R",
+   "id": "3U4M0C0MPR4R",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 50.0,
+   "k": "site",
+   "code": "50NOCARRINHO",
+   "id": "50NOCARRINHO",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 50.0,
+   "min": 389.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "APROVEITA50",
+   "id": "APROVEITA50",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 50.0,
+   "k": "site",
+   "code": "NATALBR50",
+   "id": "NATALBR50",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 50,
+   "k": "site",
+   "code": "RESGATECUPONS",
+   "id": "RESGATECUPONS",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 50,
+   "k": "site",
+   "code": "SUPER",
+   "id": "SUPER",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 40.0,
+   "min": 199.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "40OFFD4SH0",
+   "id": "40OFFD4SH0",
    "src": [
     "cuponomia"
    ],
-   "id": "CUPONOMIABF10PB",
    "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
+   "ends": null
   },
   {
+   "pct": 40,
+   "k": "site",
+   "code": "CHOICE40",
+   "id": "CHOICE40",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 40.0,
+   "min": 329.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "DESCONTONOLINK",
+   "id": "DESCONTONOLINK",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 35.0,
+   "k": "site",
+   "code": "C0M3C0U01212",
+   "id": "C0M3C0U01212",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 30.0,
+   "min": 100.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0M1A0909PB",
+   "id": "CUP0N0M1A0909PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 30.0,
+   "min": 100.0,
+   "boundary": "exclusive",
+   "k": "site",
    "code": "CUP0N0M1A1111PB",
-   "off": 30,
-   "min": 100,
-   "k": "site",
-   "src": [
-    "cuponomia"
-   ],
    "id": "CUP0N0M1A1111PB",
-   "note": "Código de uma campanha anterior.",
-   "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
-  },
-  {
-   "code": "CUPONOMIA20OFFPB",
-   "pct": 20,
-   "cap": 5,
-   "min": 25,
-   "k": "site",
    "src": [
     "cuponomia"
    ],
-   "id": "CUPONOMIA20OFFPB",
    "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
+   "ends": null
   },
   {
+   "off": 30.0,
+   "min": 100.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0MIA70707SHOPB",
+   "id": "CUP0N0MIA70707SHOPB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 30,
+   "min": 149.0,
+   "boundary": "exclusive",
+   "cap": 45.0,
+   "k": "site",
+   "code": "CUPONOMIA1212PB",
+   "id": "CUPONOMIA1212PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 30,
+   "min": 20.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "FULL30",
+   "id": "FULL30",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "min": 149.0,
+   "boundary": "inclusive",
+   "cap": 45.0,
+   "k": "site",
+   "code": "MELIUZ45PB",
+   "id": "MELIUZ45PB",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 30.0,
+   "min": 249.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "OFF30",
+   "id": "OFF30",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 25.0,
+   "min": 149.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0M1A0808PB",
+   "id": "CUP0N0M1A0808PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 22,
+   "min": 45.0,
+   "boundary": "inclusive",
+   "cap": 10.0,
+   "k": "site",
+   "code": "MELIUZ10PB",
+   "id": "MELIUZ10PB",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 20.0,
+   "k": "site",
+   "code": "BRASIL20",
+   "id": "BRASIL20",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 20.0,
+   "min": 110.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0M1A1010PB",
+   "id": "CUP0N0M1A1010PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 20.0,
+   "min": 89.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0M1A1706PB",
+   "id": "CUP0N0M1A1706PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 20.0,
+   "min": 90.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0MI41503PB",
+   "id": "CUP0N0MI41503PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 20.0,
+   "min": 100.0,
+   "boundary": "exclusive",
+   "k": "site",
    "code": "CUP0N0MIA0202PB",
-   "off": 20,
-   "min": 100,
-   "k": "site",
-   "src": [
-    "cuponomia"
-   ],
    "id": "CUP0N0MIA0202PB",
+   "src": [
+    "cuponomia"
+   ],
    "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
+   "ends": null
   },
   {
+   "off": 20.0,
+   "k": "site",
+   "code": "CUP0N0MIA0505PB",
+   "id": "CUP0N0MIA0505PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 20.0,
+   "min": 99.0,
+   "boundary": "exclusive",
+   "k": "site",
    "code": "CUPON0MIA0404PB",
-   "off": 20,
-   "min": 99,
-   "k": "site",
-   "src": [
-    "cuponomia"
-   ],
    "id": "CUPON0MIA0404PB",
+   "src": [
+    "cuponomia"
+   ],
    "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
+   "ends": null
   },
   {
+   "pct": 20,
+   "min": 25.0,
+   "boundary": "exclusive",
+   "cap": 5.0,
+   "k": "site",
+   "code": "CUPONOMIA20OFFPB",
+   "id": "CUPONOMIA20OFFPB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 20.0,
+   "min": 159.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "GANHE20",
+   "id": "GANHE20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 20.0,
+   "k": "site",
+   "code": "GANHE20SHOPEE",
+   "id": "GANHE20SHOPEE",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 20.0,
+   "min": 0.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "GARANTADESCONTO",
+   "id": "GARANTADESCONTO",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "code": "OFICIAL20",
+   "id": "OFICIAL20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 15.0,
+   "min": 69.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0M1A0606PB",
+   "id": "CUP0N0M1A0606PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 15.0,
+   "min": 65.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0M1A2608PB",
+   "id": "CUP0N0M1A2608PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 15.0,
+   "min": 75.0,
+   "boundary": "exclusive",
+   "k": "site",
    "code": "CUP0N0M1A2810PB",
-   "off": 15,
-   "min": 75,
-   "k": "site",
+   "id": "CUP0N0M1A2810PB",
    "src": [
     "cuponomia"
    ],
-   "id": "CUP0N0M1A2810PB",
    "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
+   "ends": null
   },
   {
-   "code": "CUPOM10",
-   "off": 10,
-   "min": 89,
+   "off": 15.0,
+   "min": 89.0,
+   "boundary": "exclusive",
    "k": "site",
+   "code": "CUP0N0MIA2204PB",
+   "id": "CUP0N0MIA2204PB",
    "src": [
     "cuponomia"
    ],
-   "id": "CUPOM10",
    "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
+   "ends": null
+  },
+  {
+   "off": 15.0,
+   "min": 100.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0MIA2503PB",
+   "id": "CUP0N0MIA2503PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 15.0,
+   "min": 69.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "GK15OUT",
+   "id": "GK15OUT",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 15.0,
+   "min": 79.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "ULT1M0D0D1A",
+   "id": "ULT1M0D0D1A",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
   },
   {
    "code": "BEMVINDO10",
@@ -202,37 +648,280 @@
    "note": "Confirme se há restrição de primeira compra.",
    "checked": "2026-12-14",
    "ends": null,
-   "boundary": "exclusive"
+   "boundary": "exclusive",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
-   "code": "CUPOM80",
-   "off": 80,
-   "min": 549,
-   "k": "cat",
-   "cat": "Automotivo",
+   "off": 10.0,
+   "min": 70.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0M1A2005PB",
+   "id": "CUP0N0M1A2005PB",
    "src": [
     "cuponomia"
    ],
-   "id": "CUPOM80",
-   "note": "Apenas para produtos automotivos selecionados.",
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 10.0,
+   "min": 50.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0M1A2309PB",
+   "id": "CUP0N0M1A2309PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 10.0,
+   "min": 70.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0MI408PB",
+   "id": "CUP0N0MI408PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 10.0,
+   "k": "site",
+   "code": "CUP0N0MIA1401PB",
+   "id": "CUP0N0MIA1401PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 10.0,
+   "min": 60.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUP0N0MIA2502PB",
+   "id": "CUP0N0MIA2502PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 10.0,
+   "min": 89.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUPOM10",
+   "id": "CUPOM10",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 10.0,
+   "k": "site",
+   "code": "CUPON0MI41212PB",
+   "id": "CUPON0MI41212PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 10.0,
+   "min": 40.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUPONOMIABF10PB",
+   "id": "CUPONOMIABF10PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 10.0,
+   "k": "site",
+   "code": "CUPONOMIABF28PB",
+   "id": "CUPONOMIABF28PB",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 10,
+   "min": 0.0,
+   "boundary": "exclusive",
+   "cap": 20.0,
+   "k": "site",
+   "code": "DESCONTOAQUI",
+   "id": "DESCONTOAQUI",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 10.0,
+   "min": 40.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "NVGFYGWWQC",
+   "id": "NVGFYGWWQC",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 10.0,
+   "min": 89.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "QUERO10",
+   "id": "QUERO10",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 7,
+   "k": "site",
+   "code": "THIAGORODRIGO",
+   "id": "THIAGORODRIGO",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 140.0,
+   "min": 1500.0,
+   "boundary": "inclusive",
+   "k": "cat",
+   "cat": "Casa",
+   "code": "MOVEIS140",
+   "id": "MOVEIS140",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "code": "",
+   "off": 100,
+   "min": 999,
+   "k": "cat",
+   "cat": "Tecnologia",
+   "src": [
+    "cuponation"
+   ],
+   "id": "TECNOLOGIA_LINK",
+   "note": "Resgate no Espaço Tecnologia pelo link da fonte.",
    "checked": "2026-12-14",
    "ends": null,
    "boundary": "exclusive"
   },
   {
-   "code": "DEZESPORTE15OFF",
-   "off": 15,
-   "min": 89,
+   "off": 80.0,
+   "min": 549.0,
+   "boundary": "inclusive",
    "k": "cat",
-   "cat": "Esporte e lazer",
+   "cat": "Automotivo",
+   "code": "AUTO80",
+   "id": "AUTO80",
    "src": [
-    "pelando"
+    "meliuz"
    ],
-   "id": "DEZESPORTE15OFF",
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 80.0,
+   "min": 549.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Automotivo",
+   "code": "CUPOM80",
+   "id": "CUPOM80",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 50,
+   "k": "cat",
+   "cat": "Supermercado",
+   "code": "LATAM",
+   "id": "LATAM",
+   "src": [
+    "cuponomia"
+   ],
    "checked": "2026-12-14",
    "ends": null,
-   "boundary": "unspecified",
-   "note": "O Pelando informa R$ 89,00 como referência, sem esclarecer se o valor exato é aceito."
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 50.0,
+   "min": 499.0,
+   "boundary": "inclusive",
+   "k": "cat",
+   "cat": "Casa",
+   "code": "OBRA50",
+   "id": "OBRA50",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 40.0,
+   "min": 499.0,
+   "boundary": "inclusive",
+   "k": "cat",
+   "cat": "Casa",
+   "code": "CASA40",
+   "id": "CASA40",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
   },
   {
    "code": "NASCAR2026",
@@ -252,70 +941,47 @@
    "boundary": "exclusive"
   },
   {
-   "code": "CHOICE40",
-   "pct": 40,
-   "min": null,
+   "off": 25.0,
+   "min": 299.0,
+   "boundary": "inclusive",
    "k": "cat",
-   "cat": "Itens Choice",
+   "cat": "Moda",
+   "code": "MODA25",
+   "id": "MODA25",
    "src": [
-    "cuponomia"
+    "meliuz"
    ],
-   "id": "CHOICE40",
-   "note": "A Cuponomia cita 40%, mas não informa o mínimo nem o teto. Confira os produtos participantes.",
    "checked": "2026-12-14",
-   "ends": null,
-   "cap": null,
-   "boundary": "unknown"
+   "ends": null
   },
   {
-   "code": "",
-   "off": 100,
-   "min": 999,
+   "off": 20.0,
+   "min": 199.0,
+   "boundary": "exclusive",
    "k": "cat",
-   "cat": "Tecnologia",
+   "cat": "Moda",
+   "code": "GANHE20MODA",
+   "id": "GANHE20MODA",
    "src": [
-    "cuponation"
+    "meliuz"
    ],
-   "id": "TECNOLOGIA_LINK",
-   "note": "Resgate no Espaço Tecnologia pelo link da fonte.",
    "checked": "2026-12-14",
-   "ends": null,
-   "boundary": "exclusive"
+   "ends": null
   },
   {
-   "code": "M4RCIASENSITIVA",
-   "cash": 10,
-   "min": 40,
-   "k": "cash",
+   "code": "DEZESPORTE15OFF",
+   "off": 15,
+   "min": 89,
+   "k": "cat",
+   "cat": "Esporte e lazer",
    "src": [
-    "thiago",
     "pelando"
    ],
-   "id": "M4RCIASENSITIVA",
-   "note": "O Pelando cita 25% em R$ 40,00. Thiago Rodrigo indica 50% acima desse valor. Os dois indicam o teto de R$ 10,00 em moedas.",
+   "id": "DEZESPORTE15OFF",
    "checked": "2026-12-14",
    "ends": null,
-   "rate": 25,
-   "boundary": "disputed",
-   "rates": {
-    "pelando": 25,
-    "thiago": 50
-   }
-  },
-  {
-   "code": "SASH4VILELA",
-   "cash": 10,
-   "min": 40,
-   "k": "cash",
-   "src": [
-    "thiago"
-   ],
-   "id": "SASH4VILELA",
-   "note": "A fonte indica mil moedas como teto. O equivalente em reais é aproximado.",
-   "checked": "2026-12-14",
-   "ends": null,
-   "rate": 50,
-   "boundary": "inclusive"
+   "boundary": "unspecified",
+   "note": "O Pelando informa R$ 89,00 como referência, sem esclarecer se o valor exato é aceito."
   },
   {
    "code": "L0REIMPROT4",
@@ -333,460 +999,36 @@
    "boundary": "exclusive"
   },
   {
-   "code": "CUP0N0M1A1010PB",
-   "id": "CUP0N0M1A1010PB",
-   "k": "site",
-   "min": 110,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 20
-  },
-  {
-   "code": "CUP0N0M1A2309PB",
-   "id": "CUP0N0M1A2309PB",
-   "k": "site",
-   "min": 50,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 10
-  },
-  {
-   "code": "CUP0N0M1A0909PB",
-   "id": "CUP0N0M1A0909PB",
-   "k": "site",
-   "min": 100,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 30
-  },
-  {
-   "code": "CUP0N0M1A2608PB",
-   "id": "CUP0N0M1A2608PB",
-   "k": "site",
-   "min": 65,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 15
-  },
-  {
-   "code": "CUP0N0MI408PB",
-   "id": "CUP0N0MI408PB",
-   "k": "site",
-   "min": 70,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 10
-  },
-  {
-   "code": "CUP0N0M1A0808PB",
-   "id": "CUP0N0M1A0808PB",
-   "k": "site",
-   "min": 149,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 25
-  },
-  {
-   "code": "CUP0N0M1A1706PB",
-   "id": "CUP0N0M1A1706PB",
-   "k": "site",
-   "min": 89,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 20
-  },
-  {
-   "code": "CUP0N0MIA70707SHOPB",
-   "id": "CUP0N0MIA70707SHOPB",
-   "k": "site",
-   "min": 100,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 30
-  },
-  {
-   "code": "CUP0N0M1A0606PB",
-   "id": "CUP0N0M1A0606PB",
-   "k": "site",
-   "min": 69,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 15
-  },
-  {
-   "code": "CUP0N0M1A2005PB",
-   "id": "CUP0N0M1A2005PB",
-   "k": "site",
-   "min": 70,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 10
-  },
-  {
-   "code": "CUP0N0MIA2204PB",
-   "id": "CUP0N0MIA2204PB",
-   "k": "site",
-   "min": 89,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 15
-  },
-  {
-   "code": "CUP0N0MIA2503PB",
-   "id": "CUP0N0MIA2503PB",
-   "k": "site",
-   "min": 100,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 15
-  },
-  {
-   "code": "CUP0N0MI41503PB",
-   "id": "CUP0N0MI41503PB",
-   "k": "site",
-   "min": 90,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 20
-  },
-  {
-   "code": "CUP0N0MIA2502PB",
-   "id": "CUP0N0MIA2502PB",
-   "k": "site",
-   "min": 60,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "cuponomia"
-   ],
-   "off": 10
-  },
-  {
-   "code": "QUERO10",
-   "id": "QUERO10",
-   "k": "site",
-   "min": 89,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 10
-  },
-  {
-   "code": "MODA25",
-   "id": "MODA25",
-   "k": "cat",
-   "min": 299,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 25,
-   "cat": "Moda"
-  },
-  {
-   "code": "MOVEIS140",
-   "id": "MOVEIS140",
-   "k": "cat",
-   "min": 1500,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 140,
-   "cat": "Móveis"
-  },
-  {
-   "code": "OBRA50",
-   "id": "OBRA50",
-   "k": "cat",
-   "min": 499,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 50,
-   "cat": "Construção e ferramentas"
-  },
-  {
-   "code": "APROVEITA50",
-   "id": "APROVEITA50",
-   "k": "site",
-   "min": 389,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 50
-  },
-  {
-   "code": "CASA40",
-   "id": "CASA40",
-   "k": "cat",
-   "min": 499,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 40,
-   "cat": "Casa e decoração"
-  },
-  {
-   "code": "MEGA100",
-   "id": "MEGA100",
-   "k": "site",
-   "min": 729,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 100
-  },
-  {
-   "code": "AUTO80",
-   "id": "AUTO80",
-   "k": "cat",
-   "min": 549,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 80,
-   "cat": "Automotivo"
-  },
-  {
-   "code": "OFF30",
-   "id": "OFF30",
-   "k": "site",
-   "min": 249,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 30
-  },
-  {
-   "code": "GANHE20",
-   "id": "GANHE20",
-   "k": "site",
-   "min": 159,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 20
-  },
-  {
-   "code": "3U4M0C0MPR4R",
-   "id": "3U4M0C0MPR4R",
-   "k": "site",
-   "min": 120,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 50,
-   "note": "Confira os itens participantes na sacola."
-  },
-  {
-   "code": "ULT1M0D0D1A",
-   "id": "ULT1M0D0D1A",
-   "k": "site",
-   "min": 79,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 15
-  },
-  {
-   "code": "3C0N0M1Z370",
-   "id": "3C0N0M1Z370",
-   "k": "site",
-   "min": 399,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 70
-  },
-  {
-   "code": "GK15OUT",
-   "id": "GK15OUT",
-   "k": "site",
-   "min": 69,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 15
-  },
-  {
-   "code": "GANHE20MODA",
-   "id": "GANHE20MODA",
-   "k": "cat",
-   "min": 199,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 20,
-   "cat": "Moda em lojas oficiais"
-  },
-  {
-   "code": "NVGFYGWWQC",
-   "id": "NVGFYGWWQC",
-   "k": "site",
-   "min": 40,
-   "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "off": 10
-  },
-  {
-   "code": "FULL30",
-   "id": "FULL30",
-   "k": "cat",
-   "min": 20,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "meliuz"
-   ],
-   "uncapped": true,
-   "pct": 30,
-   "cat": "Full",
-   "note": "Somente itens participantes da modalidade Full."
-  },
-  {
-   "code": "NATALBR50",
-   "id": "NATALBR50",
-   "k": "site",
-   "min": 249,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "thiago"
-   ],
-   "off": 50,
-   "note": "Confira os produtos participantes."
-  },
-  {
-   "code": "BORACOMPR4RAF",
-   "id": "BORACOMPR4RAF",
-   "k": "site",
-   "min": 249,
-   "boundary": "inclusive",
-   "ends": null,
-   "checked": "2026-12-14",
-   "src": [
-    "thiago"
-   ],
-   "off": 60,
-   "note": "Confira os produtos participantes."
-  },
-  {
-   "code": "PRIEVELLYN4",
-   "id": "PRIEVELLYN4",
+   "rate": 50,
    "k": "cash",
-   "min": 40,
+   "min": 40.0,
    "boundary": "exclusive",
-   "ends": null,
-   "checked": "2026-12-14",
+   "cash": 10.0,
+   "code": "M4RCIASENSITIVA",
+   "id": "M4RCIASENSITIVA",
    "src": [
-    "pelando"
+    "thiago"
    ],
-   "rate": 25,
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Moedas entram como saldo para a próxima compra. O valor em reais é aproximado."
+  },
+  {
+   "code": "SASH4VILELA",
    "cash": 10,
-   "note": "Teto de mil moedas. O valor em reais é aproximado."
+   "min": 40,
+   "k": "cash",
+   "src": [
+    "thiago"
+   ],
+   "id": "SASH4VILELA",
+   "note": "A fonte indica mil moedas como teto. O equivalente em reais é aproximado.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "rate": 50,
+   "boundary": "inclusive",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "code": "N4HCARDOSO",
@@ -802,14 +1044,34 @@
    "rate": 25,
    "cash": 10,
    "note": "Confira o resgate da oferta e o valor mínimo no app."
+  },
+  {
+   "code": "PRIEVELLYN4",
+   "id": "PRIEVELLYN4",
+   "k": "cash",
+   "min": 40,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "pelando"
+   ],
+   "rate": 25,
+   "cash": 10,
+   "note": "Teto de mil moedas. O valor em reais é aproximado."
   }
  ],
  "review": null,
  "pages": [
   "cuponomia",
-  "pelando",
   "thiago",
-  "meliuz",
-  "cuponation"
- ]
+  "meliuz"
+ ],
+ "status": {
+  "cuponomia": "ok: 34 cupons",
+  "pelando": "falhou: não foi possível ler: HTTP Error 403: Forbidden",
+  "thiago": "ok: 8 cupons",
+  "meliuz": "ok: 30 cupons",
+  "cuponation": "falhou: página lida, mas nenhum cupom reconhecido"
+ }
 }
