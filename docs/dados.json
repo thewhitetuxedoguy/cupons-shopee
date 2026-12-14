@@ -384,7 +384,9 @@
    "checked": "2026-12-14",
    "ends": null,
    "min": null,
-   "boundary": "unknown"
+   "boundary": "unknown",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 20.0,
@@ -449,7 +451,9 @@
    "checked": "2026-12-14",
    "ends": null,
    "min": null,
-   "boundary": "unknown"
+   "boundary": "unknown",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 20.0,
@@ -691,7 +695,9 @@
    "checked": "2026-12-14",
    "ends": null,
    "min": null,
-   "boundary": "unknown"
+   "boundary": "unknown",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 10.0,
@@ -730,7 +736,9 @@
    "checked": "2026-12-14",
    "ends": null,
    "min": null,
-   "boundary": "unknown"
+   "boundary": "unknown",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 10.0,
@@ -756,7 +764,9 @@
    "checked": "2026-12-14",
    "ends": null,
    "min": null,
-   "boundary": "unknown"
+   "boundary": "unknown",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 10,
@@ -1015,7 +1025,7 @@
   "meliuz"
  ],
  "status": {
-  "cuponomia": "ok: 33 cupons",
+  "cuponomia": "ok: 28 cupons",
   "pelando": "falhou: não foi possível ler: HTTP Error 403: Forbidden",
   "thiago": "ok: 7 cupons",
   "meliuz": "ok: 26 cupons"
