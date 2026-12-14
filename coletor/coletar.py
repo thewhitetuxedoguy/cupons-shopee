@@ -281,7 +281,10 @@ def blocos(raiz):
         if no.tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             cab = limpa(no.texto())
             if len(cab) < 120:
-                secao_expirada[0] = bool(EXPIRADO.search(cab))
+                if EXPIRADO.search(cab):
+                    secao_expirada[0] = True
+                elif no.tag in ("h1", "h2"):  # títulos de cartão (h3...) não encerram a seção de expirados
+                    secao_expirada[0] = False
                 if DEPURAR:
                     print("   [cabeçalho]", no.tag, cab[:100], "->", secao_expirada[0])
         aceitos = set()

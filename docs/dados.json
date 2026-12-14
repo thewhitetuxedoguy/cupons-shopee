@@ -196,22 +196,6 @@
    "note": "Teto do desconto não informado pelas fontes."
   },
   {
-   "pct": 50,
-   "k": "site",
-   "code": "SUPER",
-   "id": "SUPER",
-   "src": [
-    "meliuz"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes.",
-   "listed": false,
-   "archiveReason": "Saiu das páginas consultadas"
-  },
-  {
    "off": 40.0,
    "min": 199.0,
    "boundary": "exclusive",
@@ -817,22 +801,6 @@
    "ends": null
   },
   {
-   "pct": 7,
-   "k": "site",
-   "code": "THIAGORODRIGO",
-   "id": "THIAGORODRIGO",
-   "src": [
-    "thiago"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes.",
-   "listed": false,
-   "archiveReason": "Saiu das páginas consultadas"
-  },
-  {
    "off": 140.0,
    "min": 1500.0,
    "boundary": "inclusive",
@@ -873,23 +841,6 @@
    ],
    "checked": "2026-12-14",
    "ends": null
-  },
-  {
-   "pct": 50,
-   "k": "cat",
-   "cat": "Supermercado",
-   "code": "LATAM",
-   "id": "LATAM",
-   "src": [
-    "cuponomia"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes.",
-   "listed": false,
-   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 50.0,
