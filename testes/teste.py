@@ -91,5 +91,8 @@ assert por["TDP1"]["off"] == 12 and por["TDP1"]["min"] == 95
 assert por["TDP3"]["off"] == 45 and por["TDP5"]["min"] == 1420
 assert [por["WOBR03~R%d" % v]["min"] for v in (15, 35, 65)] == [110, 280, 545]
 assert "SHEIN20X" not in por and "OLD9" not in por
+assert not [i for i in por if i.startswith("TDP3~")], "série de níveis num código que já aparece sozinho"
+assert por["TDP3"]["off"] == 45 and por["TDP3"]["min"] == 350
+assert por["BRAE9"]["min"] == 4400 and por["BRAE9"]["off"] == 500
 assert "AliExpress" in open(coletar.SAIDA, encoding="utf-8").read()
 print("ok")

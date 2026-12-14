@@ -274,7 +274,7 @@ def valor(s):
         return None
 
 
-NUM = r"(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)"
+NUM = r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?)"
 
 
 def analisar_bloco(texto):
@@ -285,7 +285,7 @@ def analisar_bloco(texto):
     o = {}
     # "limitado a R$ 20 de desconto" é o teto, não o benefício
     sem_teto = re.sub(r"(?:limitad[oa]\s+a|limite\s+(?:de\s+)?|teto\s+(?:de\s+)?|m[áa]ximo\s+(?:de\s+)?)\s*R\$\s*" + NUM, " ", t2, flags=re.I)
-    m = (re.search(r"R\$\s*" + NUM + r"\s*(?:OFF|de\s+desconto|de\s+descontos?|de\s+economia|a\s+menos)", sem_teto, re.I)
+    m = (re.search(r"R\$\s*" + NUM + r"\s*(?:OFF|de\s+desconto|de\s+descontos?|de\s+economia|de\s+abatimento|a\s+menos)", sem_teto, re.I)
          or re.search(r"(?:economi[az]\w*|desconto(?:\s+\w+)?)\s+(?:de\s+)?R\$\s*" + NUM, sem_teto, re.I))
     p = re.search(r"(\d{1,2})\s*%\s*(?:OFF|de\s+desconto|a\s+menos)", t2, re.I)
     c = re.search(r"(\d{1,3})\s*%\s*(?:de\s+)?(?:cashback|de\s+volta|em\s+moedas|moedas)", t2, re.I)
@@ -305,8 +305,8 @@ def analisar_bloco(texto):
         o["boundary"] = "exclusive" if "acima" in palavra else "inclusive" if "partir" in palavra else "unspecified"
         if re.match(r"\s*(?:reais\s*)?ou\s+mais", t2[mi.end():], re.I):
             o["boundary"] = "inclusive"
-    elif re.search(r"(?:compre|compras?\s+de)\s*(?:R\$\s*)?" + NUM + r"\s*(?:reais\s*)?ou\s+mais", t2, re.I):
-        mm = re.search(r"(?:compre|compras?\s+de)\s*(?:R\$\s*)?" + NUM + r"\s*(?:reais\s*)?ou\s+mais", t2, re.I)
+    elif re.search(r"(?:compre|compras?\s+de|levar|levando)\s*(?:R\$\s*)?" + NUM + r"\s*(?:reais\s*)?ou\s+mais", t2, re.I):
+        mm = re.search(r"(?:compre|compras?\s+de|levar|levando)\s*(?:R\$\s*)?" + NUM + r"\s*(?:reais\s*)?ou\s+mais", t2, re.I)
         o["min"], o["boundary"] = valor(mm.group(1)), "inclusive"
     elif re.search(r"sem\s+(valor\s+)?m[ií]nimo", t2, re.I):
         o["min"], o["boundary"] = 0, "inclusive"
@@ -478,7 +478,7 @@ def ofertas_da_fonte(chave, pagina):
 RX_PCT = re.compile(r"(\d{1,2})\s*%(?!\s*(?:de\s+)?cashback)", re.I)
 RX_SEM_MIN = re.compile(r"sem\s+(?:valor\s+)?m[ií]nimo", re.I)
 RX_MIN = re.compile(r"(acima\s+de|a\s+partir\s+de)\s*R\$\s*" + NUM, re.I)
-RX_REAIS_FAIXA = re.compile(r"R\$\s*" + NUM + r"\s*(?:OFF\s*)?(?:de\s+(?:desconto|economia)\s*)?(?:(?:em|nas?)\s+(?:compras|itens|pedidos)\s+)?(acima\s+de|a\s+partir\s+de)\s*R\$\s*" + NUM, re.I)
+RX_REAIS_FAIXA = re.compile(r"R\$\s*" + NUM + r"\s*(?:OFF\s*)?(?:de\s+(?:desconto|economia|abatimento)\s*)?(?:(?:em|nas?)\s+(?:compras|itens|pedidos)\s+)?(acima\s+de|a\s+partir\s+de)\s*R\$\s*" + NUM, re.I)
 
 
 def faixas(txt, inf):
@@ -654,6 +654,10 @@ def coletar_loja():
         print(f"{LOJA['nome']}: nenhuma fonte pôde ser lida. A página anterior foi mantida.", file=sys.stderr)
         return None
     novas = juntar(por_fonte, dia)
+    # Se algum site mostra o código sozinho (TDP9: R$ 560 acima de R$ 4.500), a lista de níveis
+    # que outro site pôs no mesmo código costuma ser a série inteira (TDP1 a TDP9), não o código.
+    simples = {o["code"] for chave, o in novas.items() if chave == o["code"]}
+    novas = {chave: o for chave, o in novas.items() if "~R" not in chave or o["code"] not in simples}
     ofertas = ordenar(combinar(novas, anterior.get("offers", []), lidas, dia))
     return {
         "date": dia,
