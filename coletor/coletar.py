@@ -98,6 +98,7 @@ LOJAS = {
             "pelando": ["Pelando", "https://www.pelando.com.br/cupons-de-descontos/shopee"],
             "thiago": ["Thiago Rodrigo", "https://thiagorodrigo.com.br/cupom-desconto-shopee/"],
             "meliuz": ["Méliuz", "https://www.meliuz.com.br/desconto/cupom-shopee"],
+            "promobit": ["Promobit", "https://www.promobit.com.br/cupons/loja/shopee/"],
         },
         "categorias": CATEGORIAS_SHOPEE,
         "outras": r"casas\s+bahia|\btemu\b|aliexpress|amazon|magalu|magazine\s+luiza|mercado\s+livre|shein|americanas",
@@ -446,11 +447,49 @@ def blocos(raiz):
     return saida
 
 
+RX_CUPOM_JSON = re.compile(r'\{\s*"couponId"\s*:\s*\d+[^{}]*\}')
+
+
+def blocos_json(pagina):
+    """Sites que mandam os cupons em JSON dentro da página (Promobit): um item por cupom com código."""
+    saida, vistos = [], set()
+    hoje = hoje_brasil().isoformat()
+    for trecho in RX_CUPOM_JSON.findall(pagina):
+        try:
+            c = json.loads(trecho)
+        except ValueError:
+            continue
+        cod = (c.get("couponCode") or "").strip()
+        if not re.fullmatch(r"[A-Za-z0-9]{4,25}", cod) or cod in vistos:
+            continue
+        if (c.get("couponStatusName") or "APPROVED") != "APPROVED":
+            continue
+        loja = " ".join(str(c.get(k) or "") for k in ("storeName", "storeSlug", "storeDomain"))
+        if not re.search(LOJA.get("marca", LOJA["chave"]), loja, re.I):
+            continue
+        txt = limpa(". ".join(str(c.get(k) or "") for k in ("couponTitle", "couponInstructions")))
+        fim = (c.get("couponUntil") or "")[:10]
+        if fim and fim < hoje:
+            continue
+        inf = analisar_bloco(txt)
+        if not inf:
+            continue
+        if fim and "ends" not in inf:
+            inf["ends"] = fim
+        vistos.add(cod)
+        saida.append((cod.upper(), inf, txt, False))
+    return saida
+
+
 def ofertas_da_fonte(chave, pagina):
-    arv = Arvore()
-    arv.feed(pagina)
+    if '"couponCode"' in pagina:
+        itens = blocos_json(pagina)
+    else:
+        arv = Arvore()
+        arv.feed(pagina)
+        itens = blocos(arv.raiz)
     achadas, conflito = {}, set()
-    for cod, inf, txt, exp_secao in blocos(arv.raiz):
+    for cod, inf, txt, exp_secao in itens:
         if DEPURAR:
             print("   [bloco]", cod, "expirado" if (exp_secao or EXPIRADO.search(txt)) else "", "|", txt[:260])
         if exp_secao or EXPIRADO.search(txt):

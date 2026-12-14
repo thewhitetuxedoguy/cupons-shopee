@@ -33,7 +33,11 @@ assert por["CUPONOMIA1212PB"]["pct"] == 30 and por["CUPONOMIA1212PB"]["cap"] == 
 assert por["L0REIMPROT4"]["k"] == "cash"
 assert por["CUPOM80"]["cat"] == "Automotivo"
 assert sorted(por["40OFFD4SH0"]["src"]) == ["cuponomia", "pelando"]
-assert d["pages"] == ["cuponomia", "pelando"]
+assert d["pages"] == ["cuponomia", "pelando", "promobit"]
+assert por["15B4CK75UP"]["off"] == 15 and por["15B4CK75UP"]["min"] == 75 and por["15B4CK75UP"]["k"] == "site"
+assert por["20B4CK99UP"]["min"] == 99 and por["20B4CK99UP"]["src"] == ["promobit"]
+for velho in ("VELHOPB30", "AMZPB10", "PENDPB20"):
+    assert velho not in por, velho
 print("arquivo:", coletar.SAIDA, "pages:", d["pages"])
 
 # ---- Shein: códigos mistos, SHEIN curto, dois níveis no mesmo código, outra loja ----
