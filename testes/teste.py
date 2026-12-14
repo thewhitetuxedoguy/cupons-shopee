@@ -77,4 +77,19 @@ assert por["OFERTINHASML"]["pct"] == 20 and por["OFERTINHASML"]["cap"] == 20 and
 assert por["MELI21"]["off"] == 20 and por["MELI21"]["min"] == 119 and por["MELI21"]["boundary"] == "inclusive"
 assert "SHOPEE10ML" not in por and "VELHOML30" not in por
 assert "Mercado Livre" in open(coletar.SAIDA, encoding="utf-8").read()
+
+# ---- AliExpress: código de 4 letras, "de economia", níveis em reais ----
+coletar.ativar("aliexpress")
+coletar.SAIDA = os.path.join(tmp, "docs", "aliexpress.html")
+coletar.DADOS = os.path.join(tmp, "docs", "dados-aliexpress.json")
+FAKE = {"cuponomia": open(os.path.join(AQUI, "paginas", "ali-cuponomia.html"), encoding="utf-8").read()}
+cat = coletar.coletar_loja()
+coletar.salvar(cat, coletar.LOJA, coletar.SAIDA, coletar.DADOS)
+por = {o["id"]: o for o in cat["offers"]}
+print(sorted(por))
+assert por["TDP1"]["off"] == 12 and por["TDP1"]["min"] == 95
+assert por["TDP3"]["off"] == 45 and por["TDP5"]["min"] == 1420
+assert [por["WOBR03~R%d" % v]["min"] for v in (15, 35, 65)] == [110, 280, 545]
+assert "SHEIN20X" not in por and "OLD9" not in por
+assert "AliExpress" in open(coletar.SAIDA, encoding="utf-8").read()
 print("ok")

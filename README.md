@@ -1,13 +1,13 @@
-# Cupons Shopee, Shein e Mercado Livre
+# Cupons Shopee, Shein, Mercado Livre e AliExpress
 
-Página com cupons da Shopee, da Shein e do Mercado Livre (Brasil) que se atualiza sozinha todo dia, por volta das 7h30 (horário de Brasília). As lojas ficam em abas no topo da página: `index.html` é a Shopee, `shein.html` é a Shein e `mercadolivre.html` é o Mercado Livre.
+Página com cupons da Shopee, da Shein, do Mercado Livre e do AliExpress (Brasil) que se atualiza sozinha todo dia, por volta das 7h30 (horário de Brasília). As lojas ficam em abas no topo da página: `index.html` é a Shopee, `shein.html` é a Shein, `mercadolivre.html` é o Mercado Livre e `aliexpress.html` é o AliExpress.
 
 ## Como funciona
 
 1. Todo dia, uma rotina do GitHub Actions (`.github/workflows/atualizar.yml`) roda o coletor `coletor/coletar.py`.
-2. O coletor lê as páginas públicas de cupons de cada loja: Shopee no Cuponomia, Pelando, Thiago Rodrigo e Méliuz; Shein e Mercado Livre no Cuponomia, Thiago Rodrigo e Méliuz. A lista de lojas e sites fica em `LOJAS`, no começo de `coletor/coletar.py`.
-3. Ele junta os códigos, tira os que aparecem como expirados e escreve uma página e um arquivo de dados por loja: `docs/index.html` e `docs/dados.json` (Shopee), `docs/shein.html` e `docs/dados-shein.json` (Shein), `docs/mercadolivre.html` e `docs/dados-mercadolivre.json` (Mercado Livre).
-   Na Shein, um código com dois níveis ("15% sem mínimo ou 20% acima de R$ 300") aparece como duas ofertas, para a calculadora escolher o nível certo. Cupons só de frete grátis ficam de fora, porque a calculadora não estima frete.
+2. O coletor lê as páginas públicas de cupons de cada loja: Shopee no Cuponomia, Pelando, Thiago Rodrigo e Méliuz; Shein, Mercado Livre e AliExpress no Cuponomia, Thiago Rodrigo e Méliuz. A lista de lojas e sites fica em `LOJAS`, no começo de `coletor/coletar.py`.
+3. Ele junta os códigos, tira os que aparecem como expirados e escreve uma página e um arquivo de dados por loja: `docs/index.html` e `docs/dados.json` (Shopee), `docs/shein.html` e `docs/dados-shein.json` (Shein), `docs/mercadolivre.html` e `docs/dados-mercadolivre.json` (Mercado Livre), `docs/aliexpress.html` e `docs/dados-aliexpress.json` (AliExpress).
+   Na Shein e no AliExpress, um código com níveis ("15% sem mínimo ou 20% acima de R$ 300") aparece como uma oferta por nível, para a calculadora escolher o nível certo. Cupons só de frete grátis ficam de fora, porque a calculadora não estima frete.
 4. O GitHub Pages publica a pasta `docs` num link fixo.
 
 Não depende de ChatGPT, Claude nem de baixar arquivos: o próprio GitHub faz tudo.

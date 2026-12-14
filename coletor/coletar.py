@@ -36,6 +36,7 @@ PALAVRAS_NAO_CODIGO = {
     "CUPONOMIA", "PELANDO", "MELIUZ", "MÉLIUZ", "CUPONATION", "THIAGORODRIGO",
     "SHEIN", "SHEGLAM", "RIACHUELO", "ROMWE",
     "MERCADO", "LIVRE", "MERCADOLIVRE", "MELI", "MELIPLUS",
+    "ALIEXPRESS", "CHOICE",
 }
 SECAO_EXPIRADA = re.compile(r"^(cupons?|ofertas?|c[óo]digos?|promo[çc][õo]es)\s+(expirad|encerrad|vencid|esgotad)", re.I)
 EXPIRADO = re.compile(r"expirad|esgotad|encerrad|vencid|indispon[ií]vel", re.I)
@@ -63,6 +64,8 @@ CATEGORIAS_SHEIN = [
 ]
 
 CATEGORIAS_ML = [
+    # cupons que só valem numa lista de vendedores ("lista #66", "produtos selecionados de vendedores")
+    ("Lista de vendedores", r"lista\s*#\s*\d+|vendedor(?:es)?\s+selecionad|sele[çc][ãa]o\s+d[oe]s?\s+vendedor|cupom\s+de\s+vendedor|\bem\s+vendedores\b|selecionados\s+de\s+vendedores"),
     ("Moda", r"\bmoda\b|roupas?|calçados?"),
     ("Beleza", r"beleza|maquiagem|perfum"),
     ("Saúde", r"sa[úu]de|bem[\s-]estar|suplement"),
@@ -73,6 +76,13 @@ CATEGORIAS_ML = [
     ("Veículos", r"ve[íi]culo|automotiv|\bcarros?\b|\bmotos?\b|pneus?"),
     ("Supermercado", r"supermercado|bebidas?"),
     ("Pets", r"\bpets?\b"),
+    # marca ou lista sem categoria conhecida: não vale para o site todo
+    ("Itens selecionados", r"produtos\s+selecionados|itens\s+selecionados|\bda\s+marca\b"),
+]
+
+CATEGORIAS_ALI = [
+    ("Novos usuários", r"novos?\s+(?:usu[áa]rios?|clientes?)|primeira\s+compra|primeiro\s+pedido"),
+    ("Choice", r"\bchoice\b"),
 ]
 
 # Cada loja tem a própria página, os próprios dados e as próprias fontes.
@@ -123,6 +133,22 @@ LOJAS = {
         "codigos_mistos": False,
         "faixas": False,
         "marca": r"mercado\s*livre",   # como o nome da loja aparece no texto
+    },
+    "aliexpress": {
+        "nome": "AliExpress",
+        "pagina": "aliexpress.html",
+        "dados": "dados-aliexpress.json",
+        "fontes": {
+            "cuponomia": ["Cuponomia", "https://www.cuponomia.com.br/desconto/aliexpress"],
+            "thiago": ["Thiago Rodrigo", "https://thiagorodrigo.com.br/cupom-desconto-aliexpress/"],
+            "meliuz": ["Méliuz", "https://www.meliuz.com.br/desconto/cupom-aliexpress"],
+        },
+        "categorias": CATEGORIAS_ALI,
+        "outras": r"casas\s+bahia|\btemu\b|amazon|magalu|magazine\s+luiza|mercado\s+livre|shopee|shein|americanas",
+        "regras": "As regras de cada cupom aparecem no carrinho do AliExpress.",
+        "codigos_mistos": False,
+        "faixas": True,           # "R$ 12 acima de R$ 95, R$ 25 acima de R$ 200..." vira uma oferta por nível
+        "codigo_curto": True,     # o AliExpress usa códigos de 4 letras, como TDP1
     },
 }
 LOJA = FONTES = CATEGORIAS = OUTRAS_LOJAS = SAIDA = DADOS = None
@@ -259,7 +285,8 @@ def analisar_bloco(texto):
     o = {}
     # "limitado a R$ 20 de desconto" é o teto, não o benefício
     sem_teto = re.sub(r"(?:limitad[oa]\s+a|limite\s+(?:de\s+)?|teto\s+(?:de\s+)?|m[áa]ximo\s+(?:de\s+)?)\s*R\$\s*" + NUM, " ", t2, flags=re.I)
-    m = re.search(r"R\$\s*" + NUM + r"\s*(?:OFF|de\s+desconto|de\s+descontos?|a\s+menos)", sem_teto, re.I)
+    m = (re.search(r"R\$\s*" + NUM + r"\s*(?:OFF|de\s+desconto|de\s+descontos?|de\s+economia|a\s+menos)", sem_teto, re.I)
+         or re.search(r"(?:economi[az]\w*|desconto(?:\s+\w+)?)\s+(?:de\s+)?R\$\s*" + NUM, sem_teto, re.I))
     p = re.search(r"(\d{1,2})\s*%\s*(?:OFF|de\s+desconto|a\s+menos)", t2, re.I)
     c = re.search(r"(\d{1,3})\s*%\s*(?:de\s+)?(?:cashback|de\s+volta|em\s+moedas|moedas)", t2, re.I)
     if m:
@@ -352,6 +379,10 @@ def candidatos(texto):
         if c.isalpha() and len(c) < 8 and not (LOJA["chave"] == "shein" and c.startswith("SHEIN") and len(c) >= 7):
             continue  # palavra curta em maiúsculas (SUPER, LATAM) não é código; SHEINGI é
         achados.append(c)
+    if LOJA.get("codigo_curto"):
+        for m in re.finditer(r"(?<![A-Za-z0-9$])([A-Z]{2,3}\d{1,2})(?![A-Za-z0-9])", texto):
+            if len(m.group(1)) == 4 and m.group(1) not in achados:
+                achados.append(m.group(1))
     if LOJA["codigos_mistos"]:
         for m in RX_MISTO.finditer(texto):
             c = m.group(1)
@@ -447,7 +478,7 @@ def ofertas_da_fonte(chave, pagina):
 RX_PCT = re.compile(r"(\d{1,2})\s*%(?!\s*(?:de\s+)?cashback)", re.I)
 RX_SEM_MIN = re.compile(r"sem\s+(?:valor\s+)?m[ií]nimo", re.I)
 RX_MIN = re.compile(r"(acima\s+de|a\s+partir\s+de)\s*R\$\s*" + NUM, re.I)
-RX_REAIS_FAIXA = re.compile(r"R\$\s*" + NUM + r"\s*(?:OFF\s*)?(?:de\s+desconto\s*)?(?:em\s+(?:compras|itens|pedidos)\s+)?(acima\s+de|a\s+partir\s+de)\s*R\$\s*" + NUM, re.I)
+RX_REAIS_FAIXA = re.compile(r"R\$\s*" + NUM + r"\s*(?:OFF\s*)?(?:de\s+(?:desconto|economia)\s*)?(?:(?:em|nas?)\s+(?:compras|itens|pedidos)\s+)?(acima\s+de|a\s+partir\s+de)\s*R\$\s*" + NUM, re.I)
 
 
 def faixas(txt, inf):
