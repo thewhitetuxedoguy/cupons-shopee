@@ -67,6 +67,23 @@
   },
   {
    "pct": 20,
+   "min": 400.0,
+   "boundary": "exclusive",
+   "cap": 200.0,
+   "k": "site",
+   "note": "O mesmo código dá 10% sem mínimo ou 20% acima de R$ 400.",
+   "code": "SHEINLORE",
+   "id": "SHEINLORE~20",
+   "src": [
+    "cuponomia",
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
    "min": 300.0,
    "boundary": "exclusive",
    "k": "site",
@@ -132,7 +149,7 @@
   {
    "off": 12.0,
    "min": 80.0,
-   "boundary": "exclusive",
+   "boundary": "disputed",
    "k": "site",
    "code": "FIRST1",
    "id": "FIRST1",
@@ -142,7 +159,8 @@
     "meliuz"
    ],
    "checked": "2026-12-14",
-   "ends": null
+   "ends": null,
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app."
   },
   {
    "pct": 20,
@@ -231,22 +249,6 @@
    "note": "O mesmo código dá 15% sem mínimo ou 20% acima de R$ 300.",
    "code": "SHEINGOL",
    "id": "SHEINGOL~20",
-   "src": [
-    "cuponomia",
-    "thiago"
-   ],
-   "checked": "2026-12-14",
-   "ends": null
-  },
-  {
-   "pct": 20,
-   "min": 400.0,
-   "boundary": "exclusive",
-   "cap": 200.0,
-   "k": "site",
-   "note": "O mesmo código dá 10% sem mínimo ou 20% acima de R$ 400.",
-   "code": "SHEINLORE",
-   "id": "SHEINLORE~20",
    "src": [
     "cuponomia",
     "thiago"
@@ -505,7 +507,9 @@
    ],
    "checked": "2026-12-14",
    "ends": null,
-   "note": "Teto do desconto não informado pelas fontes."
+   "note": "Teto do desconto não informado pelas fontes.",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 20,
@@ -533,7 +537,9 @@
    ],
    "checked": "2026-12-14",
    "ends": null,
-   "note": "Teto do desconto não informado pelas fontes."
+   "note": "Teto do desconto não informado pelas fontes.",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 20,
@@ -873,6 +879,34 @@
    "ends": null
   },
   {
+   "pct": 1,
+   "min": 129.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "ANEWSTA20OFF",
+   "id": "ANEWSTA20OFF~1",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 1,
+   "min": 129.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "MISSGUIDED20OFF",
+   "id": "MISSGUIDED20OFF~1",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
    "pct": 20,
    "min": 129.0,
    "boundary": "exclusive",
@@ -897,6 +931,6 @@
  "status": {
   "cuponomia": "ok: 32 cupons",
   "thiago": "ok: 36 cupons",
-  "meliuz": "ok: 26 cupons"
+  "meliuz": "ok: 27 cupons"
  }
 }
