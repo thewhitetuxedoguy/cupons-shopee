@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-14",
+ "sources": {
+  "thiago": [
+   "Thiago Rodrigo",
+   "https://thiagorodrigo.com.br/cupom-desconto-sephora"
+  ],
+  "meliuz": [
+   "Méliuz",
+   "https://www.meliuz.com.br/desconto/cupom-sephora"
+  ],
+  "promobit": [
+   "Promobit",
+   "https://www.promobit.com.br/cupons/loja/sephora/"
+  ]
+ },
+ "offers": [
+  {
+   "off": 40.0,
+   "min": 429.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "MELIUZ40",
+   "id": "MELIUZ40",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "k": "site",
+   "code": "MELIUZ10",
+   "id": "MELIUZ10~10",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 10,
+   "k": "cat",
+   "cat": "Só no app",
+   "code": "APPSEPHORA10",
+   "id": "APPSEPHORA10~10",
+   "src": [
+    "thiago",
+    "meliuz",
+    "promobit"
+   ],
+   "checked": "2026-12-14",
+   "ends": "2028-12-19",
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 10,
+   "k": "cat",
+   "cat": "Só no app",
+   "code": "APP10EXTRA",
+   "id": "APP10EXTRA~10",
+   "src": [
+    "meliuz",
+    "promobit"
+   ],
+   "checked": "2026-12-14",
+   "ends": "2026-12-31",
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 10,
+   "min": 99.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "SEPHORA10",
+   "id": "SEPHORA10~10",
+   "src": [
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "off": 100.0,
+   "min": 399.0,
+   "boundary": "inclusive",
+   "note": "O mesmo código tem níveis: R$ 50 acima de R$ 299, R$ 100 acima de R$ 399.",
+   "code": "LANEIGE50",
+   "id": "LANEIGE50~R100",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "off": 50.0,
+   "min": 299.0,
+   "boundary": "inclusive",
+   "note": "O mesmo código tem níveis: R$ 50 acima de R$ 299, R$ 100 acima de R$ 399.",
+   "code": "LANEIGE50",
+   "id": "LANEIGE50~R50",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 20.0,
+   "min": 199.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "MELIUZ20",
+   "id": "MELIUZ20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "NOVOAPPSEPHORA",
+   "id": "NOVOAPPSEPHORA~10",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  }
+ ],
+ "review": null,
+ "pages": [
+  "thiago",
+  "meliuz",
+  "promobit"
+ ],
+ "status": {
+  "thiago": "ok: 4 cupons",
+  "meliuz": "ok: 7 cupons",
+  "promobit": "ok: 2 cupons"
+ }
+}
