@@ -306,21 +306,6 @@
   },
   {
    "pct": 30,
-   "min": 20.0,
-   "boundary": "inclusive",
-   "uncapped": true,
-   "k": "site",
-   "code": "FULL30",
-   "id": "FULL30",
-   "src": [
-    "meliuz"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "note": "Teto do desconto não informado pelas fontes."
-  },
-  {
-   "pct": 30,
    "min": 149.0,
    "boundary": "inclusive",
    "cap": 45.0,
@@ -497,19 +482,6 @@
   },
   {
    "off": 20.0,
-   "k": "site",
-   "code": "GANHE20SHOPEE",
-   "id": "GANHE20SHOPEE",
-   "src": [
-    "meliuz"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown"
-  },
-  {
-   "off": 20.0,
    "min": 0.0,
    "boundary": "exclusive",
    "k": "site",
@@ -522,21 +494,6 @@
    "ends": null,
    "listed": false,
    "archiveReason": "Saiu das páginas consultadas"
-  },
-  {
-   "pct": 20,
-   "uncapped": true,
-   "k": "site",
-   "code": "OFICIAL20",
-   "id": "OFICIAL20",
-   "src": [
-    "meliuz"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
   },
   {
    "off": 15.0,
@@ -881,6 +838,22 @@
    "ends": null
   },
   {
+   "pct": 30,
+   "min": 20.0,
+   "boundary": "inclusive",
+   "uncapped": true,
+   "k": "cat",
+   "cat": "Itens Full",
+   "code": "FULL30",
+   "id": "FULL30",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
    "code": "NASCAR2026",
    "off": 30,
    "min": 120,
@@ -924,6 +897,36 @@
    ],
    "checked": "2026-12-14",
    "ends": null
+  },
+  {
+   "off": 20.0,
+   "k": "cat",
+   "cat": "Lojas oficiais",
+   "code": "GANHE20SHOPEE",
+   "id": "GANHE20SHOPEE",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 20,
+   "uncapped": true,
+   "k": "cat",
+   "cat": "Lojas oficiais",
+   "code": "OFICIAL20",
+   "id": "OFICIAL20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
   },
   {
    "code": "DEZESPORTE15OFF",
