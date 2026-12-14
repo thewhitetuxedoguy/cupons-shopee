@@ -1,0 +1,1180 @@
+{
+ "date": "2026-12-14",
+ "sources": {
+  "cuponomia": [
+   "Cuponomia",
+   "https://www.cuponomia.com.br/desconto/aliexpress"
+  ],
+  "thiago": [
+   "Thiago Rodrigo",
+   "https://thiagorodrigo.com.br/cupom-desconto-aliexpress/"
+  ],
+  "meliuz": [
+   "Méliuz",
+   "https://www.meliuz.com.br/desconto/cupom-aliexpress"
+  ]
+ },
+ "offers": [
+  {
+   "off": 850.0,
+   "min": 6000.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "BLACKAFF22",
+   "id": "BLACKAFF22",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 800.0,
+   "min": 5000.0,
+   "boundary": "disputed",
+   "k": "site",
+   "code": "BLACK800",
+   "id": "BLACK800",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app."
+  },
+  {
+   "off": 750.0,
+   "min": 4800.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "BLACKAE9",
+   "id": "BLACKAE9",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 630.0,
+   "min": 4200.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "BLACKAFF11",
+   "id": "BLACKAFF11",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 560.0,
+   "min": 4500.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "TDP9",
+   "id": "TDP9",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 500.0,
+   "min": 3100.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "BLACK500",
+   "id": "BLACK500",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 470.0,
+   "min": 3800.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "TDP8",
+   "id": "TDP8",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 460.0,
+   "min": 2800.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "BLACKAE7",
+   "id": "BLACKAE7",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 430.0,
+   "min": 2800.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CYBERAE2",
+   "id": "CYBERAE2",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 340.0,
+   "min": 2300.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "BLACK340",
+   "id": "BLACK340",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 340.0,
+   "min": 2780.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "TDP7",
+   "id": "TDP7",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 330.0,
+   "min": 2000.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "AFFBF05",
+   "id": "AFFBF05",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 280.0,
+   "min": 1800.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CYBERAE1",
+   "id": "CYBERAE1",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 260.0,
+   "min": 2100.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "TDP6",
+   "id": "TDP6",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 205.0,
+   "min": 1250.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "BLACKAE5",
+   "id": "BLACKAE5",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 180.0,
+   "min": 1420.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "TDP5",
+   "id": "TDP5",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 155.0,
+   "min": 1000.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "BLACK155",
+   "id": "BLACK155",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 100.0,
+   "min": 600.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "AFFBF04",
+   "id": "AFFBF04",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 95.0,
+   "min": 750.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "TDP4",
+   "id": "TDP4",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 45.0,
+   "min": 350.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "TDP3",
+   "id": "TDP3",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 43.0,
+   "min": 250.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "AFFBF03",
+   "id": "AFFBF03",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 30.0,
+   "min": 180.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "AFFBF02",
+   "id": "AFFBF02",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "As fontes descrevem o benefício de jeitos diferentes. Confira no app."
+  },
+  {
+   "off": 29.0,
+   "min": 170.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "BLACKAE2",
+   "id": "BLACKAE2",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 25.0,
+   "min": 200.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "TDP2",
+   "id": "TDP2",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 17.0,
+   "min": 100.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "AFFBF01",
+   "id": "AFFBF01",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 12.0,
+   "min": 95.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "TDP1",
+   "id": "TDP1",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 850.0,
+   "min": 6000.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "BLACKAE10",
+   "id": "BLACKAE10",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 760.0,
+   "min": 4900.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUPONOMIAAE13",
+   "id": "CUPONOMIAAE13",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 700.0,
+   "min": 4800.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CYBERAE4",
+   "id": "CYBERAE4",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 700.0,
+   "min": 4000.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 520 acima de R$ 2600, R$ 700 acima de R$ 4000.",
+   "code": "GRANDE1",
+   "id": "GRANDE1~R700",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 620.0,
+   "min": 5000.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "NOVO1",
+   "id": "NOVO1",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 590.0,
+   "k": "site",
+   "code": "BLACKAE8",
+   "id": "BLACKAE8",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 590.0,
+   "min": 3800.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUPONOMIAAE12",
+   "id": "CUPONOMIAAE12",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
+   "off": 560.0,
+   "min": 4500.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 95, R$ 25 acima de R$ 200, R$ 45 acima de R$ 350, R$ 95 acima de R$ 750, R$ 180 acima de R$ 1420, R$ 260 acima de R$ 210, R$ 340 acima de R$ 2780, R$ 470 acima de R$ 3800, R$ 560 acima de R$ 4500.",
+   "code": "TDP9",
+   "id": "TDP9~R560",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "off": 550.0,
+   "min": 3500.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "AFFBF07",
+   "id": "AFFBF07",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 550.0,
+   "min": 3800.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CYBERAE3",
+   "id": "CYBERAE3",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 520.0,
+   "min": 2600.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 520 acima de R$ 2600, R$ 700 acima de R$ 4000.",
+   "code": "GRANDE1",
+   "id": "GRANDE1~R520",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 500.0,
+   "k": "site",
+   "code": "BRAE9",
+   "id": "BRAE9",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
+   "off": 470.0,
+   "min": 3800.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 95, R$ 25 acima de R$ 200, R$ 45 acima de R$ 350, R$ 95 acima de R$ 750, R$ 180 acima de R$ 1420, R$ 260 acima de R$ 210, R$ 340 acima de R$ 2780, R$ 470 acima de R$ 3800, R$ 560 acima de R$ 4500.",
+   "code": "TDP9",
+   "id": "TDP9~R470",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "off": 450.0,
+   "k": "site",
+   "code": "BRFS8",
+   "id": "BRFS8",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 445.0,
+   "min": 2700.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "AFFBF06",
+   "id": "AFFBF06",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
+   "off": 340.0,
+   "min": 2780.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 95, R$ 25 acima de R$ 200, R$ 45 acima de R$ 350, R$ 95 acima de R$ 750, R$ 180 acima de R$ 1420, R$ 260 acima de R$ 210, R$ 340 acima de R$ 2780, R$ 470 acima de R$ 3800, R$ 560 acima de R$ 4500.",
+   "code": "TDP9",
+   "id": "TDP9~R340",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "off": 310.0,
+   "k": "site",
+   "code": "BRFS7",
+   "id": "BRFS7",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 305.0,
+   "k": "site",
+   "code": "BLACKAE6",
+   "id": "BLACKAE6",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
+   "off": 260.0,
+   "min": 210.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 95, R$ 25 acima de R$ 200, R$ 45 acima de R$ 350, R$ 95 acima de R$ 750, R$ 180 acima de R$ 1420, R$ 260 acima de R$ 210, R$ 340 acima de R$ 2780, R$ 470 acima de R$ 3800, R$ 560 acima de R$ 4500.",
+   "code": "TDP9",
+   "id": "TDP9~R260",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "k": "site",
+   "off": 220.0,
+   "min": 169.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 15 acima de R$ 110, R$ 35 acima de R$ 280, R$ 65 acima de R$ 545, R$ 125 acima de R$ 102, R$ 220 acima de R$ 169.",
+   "code": "WOBR03",
+   "id": "WOBR03~R220",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 220.0,
+   "min": 1695.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "WOBR43",
+   "id": "WOBR43",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 210.0,
+   "min": 180.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 105, R$ 40 acima de R$ 325, R$ 70 acima de R$ 600, R$ 130 acima de R$ 110, R$ 210 acima de R$ 180.",
+   "code": "CWBR02",
+   "id": "CWBR02~R210",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
+   "off": 180.0,
+   "min": 1420.0,
+   "boundary": "inclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 95, R$ 25 acima de R$ 200, R$ 45 acima de R$ 350, R$ 95 acima de R$ 750, R$ 180 acima de R$ 1420, R$ 260 acima de R$ 210, R$ 340 acima de R$ 2780, R$ 470 acima de R$ 3800, R$ 560 acima de R$ 4500.",
+   "code": "TDP9",
+   "id": "TDP9~R180",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "k": "site",
+   "off": 170.0,
+   "min": 1400.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 10 acima de R$ 80, R$ 16 acima de R$ 159, R$ 32 acima de R$ 240, R$ 38 acima de R$ 299, R$ 44 acima de R$ 380, R$ 86 acima de R$ 800, R$ 170 acima de R$ 1400.",
+   "code": "WRBR30",
+   "id": "WRBR30~R170",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 140.0,
+   "min": 120.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "BRFS5",
+   "id": "BRFS5",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 130.0,
+   "min": 110.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 105, R$ 40 acima de R$ 325, R$ 70 acima de R$ 600, R$ 130 acima de R$ 110, R$ 210 acima de R$ 180.",
+   "code": "CWBR02",
+   "id": "CWBR02~R130",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 125.0,
+   "min": 102.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 15 acima de R$ 110, R$ 35 acima de R$ 280, R$ 65 acima de R$ 545, R$ 125 acima de R$ 102, R$ 220 acima de R$ 169.",
+   "code": "WOBR03",
+   "id": "WOBR03~R125",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 125.0,
+   "min": 1025.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "WOBR24",
+   "id": "WOBR24",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 110.0,
+   "min": 650.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUPONOMIAAE04",
+   "id": "CUPONOMIAAE04",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
+   "off": 95.0,
+   "min": 750.0,
+   "boundary": "inclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 95, R$ 25 acima de R$ 200, R$ 45 acima de R$ 350, R$ 95 acima de R$ 750, R$ 180 acima de R$ 1420, R$ 260 acima de R$ 210, R$ 340 acima de R$ 2780, R$ 470 acima de R$ 3800, R$ 560 acima de R$ 4500.",
+   "code": "TDP9",
+   "id": "TDP9~R95",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "k": "site",
+   "off": 86.0,
+   "min": 800.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 10 acima de R$ 80, R$ 16 acima de R$ 159, R$ 32 acima de R$ 240, R$ 38 acima de R$ 299, R$ 44 acima de R$ 380, R$ 86 acima de R$ 800, R$ 170 acima de R$ 1400.",
+   "code": "WRBR30",
+   "id": "WRBR30~R86",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 70.0,
+   "min": 420.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUPONOMIAAE03",
+   "id": "CUPONOMIAAE03",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 70.0,
+   "min": 600.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 105, R$ 40 acima de R$ 325, R$ 70 acima de R$ 600, R$ 130 acima de R$ 110, R$ 210 acima de R$ 180.",
+   "code": "CWBR02",
+   "id": "CWBR02~R70",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 65.0,
+   "min": 545.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 15 acima de R$ 110, R$ 35 acima de R$ 280, R$ 65 acima de R$ 545, R$ 125 acima de R$ 102, R$ 220 acima de R$ 169.",
+   "code": "WOBR03",
+   "id": "WOBR03~R65",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 65.0,
+   "min": 545.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "WOBR13",
+   "id": "WOBR13",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 55.0,
+   "min": 320.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "BLACKAE3",
+   "id": "BLACKAE3",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 50.0,
+   "min": 290.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUPONOMIAAE02",
+   "id": "CUPONOMIAAE02",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
+   "off": 45.0,
+   "min": 350.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 95, R$ 25 acima de R$ 200, R$ 45 acima de R$ 350, R$ 95 acima de R$ 750, R$ 180 acima de R$ 1420, R$ 260 acima de R$ 210, R$ 340 acima de R$ 2780, R$ 470 acima de R$ 3800, R$ 560 acima de R$ 4500.",
+   "code": "TDP9",
+   "id": "TDP9~R45",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "k": "site",
+   "off": 44.0,
+   "min": 380.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 10 acima de R$ 80, R$ 16 acima de R$ 159, R$ 32 acima de R$ 240, R$ 38 acima de R$ 299, R$ 44 acima de R$ 380, R$ 86 acima de R$ 800, R$ 170 acima de R$ 1400.",
+   "code": "WRBR30",
+   "id": "WRBR30~R44",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 40.0,
+   "min": 325.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 105, R$ 40 acima de R$ 325, R$ 70 acima de R$ 600, R$ 130 acima de R$ 110, R$ 210 acima de R$ 180.",
+   "code": "CWBR02",
+   "id": "CWBR02~R40",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 38.0,
+   "min": 299.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 10 acima de R$ 80, R$ 16 acima de R$ 159, R$ 32 acima de R$ 240, R$ 38 acima de R$ 299, R$ 44 acima de R$ 380, R$ 86 acima de R$ 800, R$ 170 acima de R$ 1400.",
+   "code": "WRBR30",
+   "id": "WRBR30~R38",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 35.0,
+   "min": 280.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 15 acima de R$ 110, R$ 35 acima de R$ 280, R$ 65 acima de R$ 545, R$ 125 acima de R$ 102, R$ 220 acima de R$ 169.",
+   "code": "WOBR03",
+   "id": "WOBR03~R35",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 35.0,
+   "k": "site",
+   "code": "WOBR07",
+   "id": "WOBR07",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 32.0,
+   "min": 185.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "AFFNOV02",
+   "id": "AFFNOV02",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 32.0,
+   "min": 240.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 10 acima de R$ 80, R$ 16 acima de R$ 159, R$ 32 acima de R$ 240, R$ 38 acima de R$ 299, R$ 44 acima de R$ 380, R$ 86 acima de R$ 800, R$ 170 acima de R$ 1400.",
+   "code": "WRBR30",
+   "id": "WRBR30~R32",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 30.0,
+   "min": 170.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "CUPONOMIAAE01",
+   "id": "CUPONOMIAAE01",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
+   "off": 25.0,
+   "min": 200.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 95, R$ 25 acima de R$ 200, R$ 45 acima de R$ 350, R$ 95 acima de R$ 750, R$ 180 acima de R$ 1420, R$ 260 acima de R$ 210, R$ 340 acima de R$ 2780, R$ 470 acima de R$ 3800, R$ 560 acima de R$ 4500.",
+   "code": "TDP9",
+   "id": "TDP9~R25",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "k": "site",
+   "off": 16.0,
+   "min": 159.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 10 acima de R$ 80, R$ 16 acima de R$ 159, R$ 32 acima de R$ 240, R$ 38 acima de R$ 299, R$ 44 acima de R$ 380, R$ 86 acima de R$ 800, R$ 170 acima de R$ 1400.",
+   "code": "WRBR30",
+   "id": "WRBR30~R16",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 15.0,
+   "min": 110.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "WOBR03",
+   "id": "WOBR03",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 15.0,
+   "min": 110.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 15 acima de R$ 110, R$ 35 acima de R$ 280, R$ 65 acima de R$ 545, R$ 125 acima de R$ 102, R$ 220 acima de R$ 169.",
+   "code": "WOBR03",
+   "id": "WOBR03~R15",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "off": 12.0,
+   "min": 105.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 105, R$ 40 acima de R$ 325, R$ 70 acima de R$ 600, R$ 130 acima de R$ 110, R$ 210 acima de R$ 180.",
+   "code": "CWBR02",
+   "id": "CWBR02~R12",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "site",
+   "ends": "2026-12-13",
+   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
+   "off": 12.0,
+   "min": 95.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 12 acima de R$ 95, R$ 25 acima de R$ 200, R$ 45 acima de R$ 350, R$ 95 acima de R$ 750, R$ 180 acima de R$ 1420, R$ 260 acima de R$ 210, R$ 340 acima de R$ 2780, R$ 470 acima de R$ 3800, R$ 560 acima de R$ 4500.",
+   "code": "TDP9",
+   "id": "TDP9~R12",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "k": "site",
+   "off": 10.0,
+   "min": 80.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 10 acima de R$ 80, R$ 16 acima de R$ 159, R$ 32 acima de R$ 240, R$ 38 acima de R$ 299, R$ 44 acima de R$ 380, R$ 86 acima de R$ 800, R$ 170 acima de R$ 1400.",
+   "code": "WRBR30",
+   "id": "WRBR30~R10",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "cat",
+   "cat": "Novos usuários",
+   "off": 35.0,
+   "min": 150.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 20 acima de R$ 60, R$ 35 acima de R$ 150.",
+   "code": "DOBRASIL20",
+   "id": "DOBRASIL20~R35",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 30.0,
+   "min": 200.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Novos usuários",
+   "code": "AFFNOVO30",
+   "id": "AFFNOVO30",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 25.0,
+   "min": 150.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Novos usuários",
+   "code": "AFFNOVO25",
+   "id": "AFFNOVO25",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "k": "cat",
+   "cat": "Novos usuários",
+   "off": 20.0,
+   "min": 60.0,
+   "boundary": "exclusive",
+   "note": "O mesmo código tem níveis: R$ 20 acima de R$ 60, R$ 35 acima de R$ 150.",
+   "code": "DOBRASIL20",
+   "id": "DOBRASIL20~R20",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  }
+ ],
+ "review": null,
+ "pages": [
+  "cuponomia",
+  "thiago",
+  "meliuz"
+ ],
+ "status": {
+  "cuponomia": "ok: 39 cupons",
+  "thiago": "ok: 41 cupons",
+  "meliuz": "ok: 29 cupons"
+ }
+}

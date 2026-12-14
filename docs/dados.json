@@ -485,6 +485,19 @@
   },
   {
    "off": 20.0,
+   "min": 199.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "GANHEDESCONTO",
+   "id": "GANHEDESCONTO",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 20.0,
    "min": 0.0,
    "boundary": "exclusive",
    "k": "site",
@@ -1048,6 +1061,6 @@
   "cuponomia": "ok: 28 cupons",
   "pelando": "falhou: não foi possível ler: HTTP Error 403: Forbidden",
   "thiago": "ok: 7 cupons",
-  "meliuz": "ok: 26 cupons"
+  "meliuz": "ok: 27 cupons"
  }
 }
