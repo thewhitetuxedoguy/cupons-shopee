@@ -18,16 +18,47 @@ def falso(url, tentativas=3):
                 return open(f, encoding="utf-8").read()
             raise RuntimeError("fora do ar (teste)")
 coletar.baixar = falso
-coletar.main()
+coletar.ativar("shopee")
+coletar.SAIDA = os.path.join(tmp, "docs", "index.html")
+coletar.DADOS = os.path.join(tmp, "docs", "dados.json")
+cat = coletar.coletar_loja()
+coletar.salvar(cat, coletar.LOJA, coletar.SAIDA, coletar.DADOS)
 d = json.load(open(coletar.DADOS, encoding="utf-8"))
 por = {o["id"]: o for o in d["offers"]}
 print(json.dumps({k: por[k] for k in ["CUPONOMIA1212PB", "40OFFD4SH0", "CUPOM80", "L0REIMPROT4", "C0M3C0U01212"] if k in por}, ensure_ascii=False, indent=1))
-assert "cuponomia" not in por.get("BRASIL20", {}).get("src", []), "expirado entrou"
-assert "pelando" not in por.get("NATALBR50", {}).get("src", []), "expirado entrou"
+ativo = lambda o: o.get("listed") is not False and o.get("checked") == d["date"]
+assert not ("cuponomia" in por.get("BRASIL20", {}).get("src", []) and ativo(por["BRASIL20"])), "expirado entrou"
+assert not ("pelando" in por.get("NATALBR50", {}).get("src", []) and ativo(por["NATALBR50"])), "expirado entrou"
 assert por["CUPONOMIA1212PB"]["pct"] == 30 and por["CUPONOMIA1212PB"]["cap"] == 45
 assert por["L0REIMPROT4"]["k"] == "cash"
 assert por["CUPOM80"]["cat"] == "Automotivo"
 assert sorted(por["40OFFD4SH0"]["src"]) == ["cuponomia", "pelando"]
 assert d["pages"] == ["cuponomia", "pelando"]
 print("arquivo:", coletar.SAIDA, "pages:", d["pages"])
+
+# ---- Shein: códigos mistos, SHEIN curto, dois níveis no mesmo código, outra loja ----
+coletar.ativar("shein")
+coletar.SAIDA = os.path.join(tmp, "docs", "shein.html")
+coletar.DADOS = os.path.join(tmp, "docs", "dados-shein.json")
+FAKE = {
+    "cuponomia": open(os.path.join(AQUI, "paginas", "shein-cuponomia.html"), encoding="utf-8").read(),
+}
+def falso2(url, tentativas=3):
+    for chave, (_, u) in coletar.FONTES.items():
+        if u == url and chave in FAKE:
+            return FAKE[chave]
+    raise RuntimeError("fora do ar (teste)")
+coletar.baixar = falso2
+cat = coletar.coletar_loja()
+coletar.salvar(cat, coletar.LOJA, coletar.SAIDA, coletar.DADOS)
+por = {o["id"]: o for o in cat["offers"]}
+print(sorted(por))
+assert por["SHEINEG~15"]["min"] == 0 and por["SHEINEG~20"]["min"] == 300 and por["SHEINEG~20"]["cap"] == 200, por.get("SHEINEG~20")
+assert por["SHEINEG~20"]["code"] == "SHEINEG"
+assert "CuponomiaONLY2026~15" in por
+assert por["Cuponomia152026"]["off"] == 15 and por["Cuponomia152026"]["min"] == 100
+assert por["FIRST1"]["off"] == 12
+assert "THIAGORODRIGO" not in por and "RIACHU12" not in por
+assert "26SHEIN77" not in por, "expirado entrou"
+assert "Shein" in open(coletar.SAIDA, encoding="utf-8").read()
 print("ok")

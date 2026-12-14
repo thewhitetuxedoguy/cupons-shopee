@@ -1,12 +1,13 @@
-# Cupons Shopee
+# Cupons Shopee e Shein
 
-Página com cupons da Shopee Brasil que se atualiza sozinha todo dia, por volta das 7h30 (horário de Brasília).
+Página com cupons da Shopee e da Shein (Brasil) que se atualiza sozinha todo dia, por volta das 7h30 (horário de Brasília). As duas lojas ficam em abas no topo da página: `index.html` é a Shopee e `shein.html` é a Shein.
 
 ## Como funciona
 
 1. Todo dia, uma rotina do GitHub Actions (`.github/workflows/atualizar.yml`) roda o coletor `coletor/coletar.py`.
-2. O coletor lê as páginas públicas de cupons da Shopee no Cuponomia, Pelando, Thiago Rodrigo, Méliuz e Cuponation.
-3. Ele junta os códigos, tira os que aparecem como expirados e escreve `docs/index.html` (a página) e `docs/dados.json` (os dados).
+2. O coletor lê as páginas públicas de cupons de cada loja: Shopee no Cuponomia, Pelando, Thiago Rodrigo e Méliuz; Shein no Cuponomia, Thiago Rodrigo e Méliuz. A lista de lojas e sites fica em `LOJAS`, no começo de `coletor/coletar.py`.
+3. Ele junta os códigos, tira os que aparecem como expirados e escreve uma página e um arquivo de dados por loja: `docs/index.html` e `docs/dados.json` (Shopee), `docs/shein.html` e `docs/dados-shein.json` (Shein).
+   Na Shein, um código com dois níveis ("15% sem mínimo ou 20% acima de R$ 300") aparece como duas ofertas, para a calculadora escolher o nível certo. Cupons só de frete grátis ficam de fora, porque a calculadora não estima frete.
 4. O GitHub Pages publica a pasta `docs` num link fixo.
 
 Não depende de ChatGPT, Claude nem de baixar arquivos: o próprio GitHub faz tudo.
@@ -15,7 +16,8 @@ Não depende de ChatGPT, Claude nem de baixar arquivos: o próprio GitHub faz tu
 
 - Se um site não abrir, os outros seguem. A página avisa quais fontes faltaram.
 - Os cupons que vinham desse site continuam por até 5 dias, marcados como "aguardando nova consulta".
-- Se nenhum site abrir, a página anterior fica como está e a rotina aparece com erro na aba **Actions**. O GitHub manda um e-mail avisando.
+- Cada loja é independente: se a Shein falhar inteira, a página da Shopee sai normalmente, e vice-versa.
+- Se nenhum site de nenhuma loja abrir, as páginas anteriores ficam como estão e a rotina aparece com erro na aba **Actions**. O GitHub manda um e-mail avisando.
 
 ## Ligar o GitHub Pages (uma vez só)
 

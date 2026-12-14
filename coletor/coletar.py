@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coleta cupons da Shopee Brasil em sites públicos de cupons e gera docs/index.html.
+"""Coleta cupons da Shopee e da Shein (Brasil) em sites públicos de cupons e gera as páginas em docs/.
 
 Só usa a biblioteca padrão do Python. Regras de segurança dos dados:
 - se uma fonte falha, as outras seguem e a página avisa qual faltou;
@@ -19,23 +19,28 @@ from zoneinfo import ZoneInfo
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELO = os.path.join(RAIZ, "modelo", "pagina.html")
-SAIDA = os.path.join(RAIZ, "docs", "index.html")
-DADOS = os.path.join(RAIZ, "docs", "dados.json")
 BRUTO = os.environ.get("SALVAR_BRUTO")
 DEPURAR = os.environ.get("DEPURAR") == "1"  # pasta para guardar o HTML lido (depuração)
 
-FONTES = {
-    "cuponomia": ["Cuponomia", "https://www.cuponomia.com.br/desconto/shopee"],
-    "pelando": ["Pelando", "https://www.pelando.com.br/cupons-de-descontos/shopee"],
-    "thiago": ["Thiago Rodrigo", "https://thiagorodrigo.com.br/cupom-desconto-shopee/"],
-    "meliuz": ["Méliuz", "https://www.meliuz.com.br/desconto/cupom-shopee"],
-}
 AGENTE = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 GUARDAR_DIAS = 5      # quanto tempo uma oferta de fonte que falhou continua na página
 ARQUIVO_DIAS = 3      # quanto tempo uma oferta que sumiu fica em "Fora das sugestões"
 
-CATEGORIAS = [
+PALAVRAS_NAO_CODIGO = {
+    "SHOPEE", "CUPOM", "CUPONS", "FRETE", "GRATIS", "GRÁTIS", "OFF", "PIX", "BRASIL",
+    "COPIAR", "VERCUPOM", "DESCONTO", "OFERTA", "OFERTAS", "NOVO", "HOJE", "EXCLUSIVO",
+    "VERIFICADO", "CASHBACK", "BLACKFRIDAY", "NATAL", "CODIGO", "CÓDIGO", "ATIVAR",
+    "RESGATAR", "SHOPEEPAY", "SPAY", "SPARCELADO", "LIVE", "LIVES", "FULL", "VIP",
+    "IPHONE", "SAMSUNG", "XIAOMI", "MOTOROLA", "APPLE", "HTTPS", "HTTP", "WWW",
+    "CUPONOMIA", "PELANDO", "MELIUZ", "MÉLIUZ", "CUPONATION", "THIAGORODRIGO",
+    "SHEIN", "SHEGLAM", "RIACHUELO", "ROMWE",
+}
+SECAO_EXPIRADA = re.compile(r"^(cupons?|ofertas?|c[óo]digos?|promo[çc][õo]es)\s+(expirad|encerrad|vencid|esgotad)", re.I)
+EXPIRADO = re.compile(r"expirad|esgotad|encerrad|vencid|indispon[ií]vel", re.I)
+
+
+CATEGORIAS_SHOPEE = [
     ("Automotivo", r"automotiv|auto\s*(e|&)\s*moto|carros?\b|motos?\b|pneus?"),
     ("Moda", r"\bmoda\b|roupas?|calçados?"),
     ("Esporte e lazer", r"esporte"),
@@ -48,17 +53,60 @@ CATEGORIAS = [
     ("Lojas oficiais", r"lojas?\s+oficia"),
     ("Itens Full", r"\bfull\b"),
 ]
-PALAVRAS_NAO_CODIGO = {
-    "SHOPEE", "CUPOM", "CUPONS", "FRETE", "GRATIS", "GRÁTIS", "OFF", "PIX", "BRASIL",
-    "COPIAR", "VERCUPOM", "DESCONTO", "OFERTA", "OFERTAS", "NOVO", "HOJE", "EXCLUSIVO",
-    "VERIFICADO", "CASHBACK", "BLACKFRIDAY", "NATAL", "CODIGO", "CÓDIGO", "ATIVAR",
-    "RESGATAR", "SHOPEEPAY", "SPAY", "SPARCELADO", "LIVE", "LIVES", "FULL", "VIP",
-    "IPHONE", "SAMSUNG", "XIAOMI", "MOTOROLA", "APPLE", "HTTPS", "HTTP", "WWW",
-    "CUPONOMIA", "PELANDO", "MELIUZ", "MÉLIUZ", "CUPONATION", "THIAGORODRIGO",
+CATEGORIAS_SHEIN = [
+    ("Infantil", r"infantil|kids\b|crian[çc]a"),
+    ("Moda praia", r"moda\s+praia|biqu[íi]ni|mai[ôo]s?\b|swim"),
+    ("Plus size", r"plus\s*size|\bcurve\b"),
+    ("Casa", r"\bcasa\b|decora"),
+    ("Beleza", r"beleza|maquiagem|sheglam"),
+]
+
+# Cada loja tem a própria página, os próprios dados e as próprias fontes.
+LOJAS = {
+    "shopee": {
+        "nome": "Shopee",
+        "pagina": "index.html",
+        "dados": "dados.json",
+        "fontes": {
+            "cuponomia": ["Cuponomia", "https://www.cuponomia.com.br/desconto/shopee"],
+            "pelando": ["Pelando", "https://www.pelando.com.br/cupons-de-descontos/shopee"],
+            "thiago": ["Thiago Rodrigo", "https://thiagorodrigo.com.br/cupom-desconto-shopee/"],
+            "meliuz": ["Méliuz", "https://www.meliuz.com.br/desconto/cupom-shopee"],
+        },
+        "categorias": CATEGORIAS_SHOPEE,
+        "outras": r"casas\s+bahia|\btemu\b|aliexpress|amazon|magalu|magazine\s+luiza|mercado\s+livre|shein|americanas",
+        "regras": 'Confira o <a href="https://help.shopee.com.br/portal/4/article/166089" target="_blank" rel="noopener noreferrer">regulamento da Shopee</a>.',
+        "codigos_mistos": False,
+        "faixas": False,
+    },
+    "shein": {
+        "nome": "Shein",
+        "pagina": "shein.html",
+        "dados": "dados-shein.json",
+        "fontes": {
+            "cuponomia": ["Cuponomia", "https://www.cuponomia.com.br/desconto/shein"],
+            "thiago": ["Thiago Rodrigo", "https://thiagorodrigo.com.br/cupom-desconto-shein"],
+            "meliuz": ["Méliuz", "https://www.meliuz.com.br/desconto/cupom-shein"],
+        },
+        "categorias": CATEGORIAS_SHEIN,
+        "outras": r"casas\s+bahia|\btemu\b|aliexpress|amazon|magalu|magazine\s+luiza|mercado\s+livre|shopee|americanas|riachuelo|renner",
+        "regras": "As regras de cada cupom aparecem no carrinho da Shein.",
+        "codigos_mistos": True,   # a Shein aceita códigos como CuponomiaONLY2026
+        "faixas": True,           # "15% sem mínimo ou 20% acima de R$ 300" vira duas ofertas
+    },
 }
-OUTRAS_LOJAS = re.compile(r"casas\s+bahia|\btemu\b|aliexpress|amazon|magalu|magazine\s+luiza|mercado\s+livre|shein|americanas", re.I)
-SECAO_EXPIRADA = re.compile(r"^(cupons?|ofertas?|c[óo]digos?|promo[çc][õo]es)\s+(expirad|encerrad|vencid|esgotad)", re.I)
-EXPIRADO = re.compile(r"expirad|esgotad|encerrad|vencid|indispon[ií]vel", re.I)
+LOJA = FONTES = CATEGORIAS = OUTRAS_LOJAS = SAIDA = DADOS = None
+
+
+def ativar(chave):
+    """Escolhe a loja que as funções abaixo vão usar."""
+    global LOJA, FONTES, CATEGORIAS, OUTRAS_LOJAS, SAIDA, DADOS
+    LOJA = dict(LOJAS[chave], chave=chave)
+    FONTES = LOJA["fontes"]
+    CATEGORIAS = LOJA["categorias"]
+    OUTRAS_LOJAS = re.compile(LOJA["outras"], re.I)
+    SAIDA = os.path.join(RAIZ, "docs", LOJA["pagina"])
+    DADOS = os.path.join(RAIZ, "docs", LOJA["dados"])
 
 
 def hoje_brasil():
@@ -255,6 +303,7 @@ def analisar_bloco(texto):
 
 
 RX_CODIGO = re.compile(r"(?<![A-Za-z0-9])([A-Z0-9]{5,20})(?![A-Za-z0-9])")
+RX_MISTO = re.compile(r"(?<![A-Za-z0-9$])([A-Za-z0-9]{6,20})(?![A-Za-z0-9])")
 
 
 def candidatos(texto):
@@ -265,9 +314,21 @@ def candidatos(texto):
             continue
         if re.fullmatch(r"\d+(OFF|X)", c):  # "70OFF" solto costuma ser título, não código
             continue
-        if c.isalpha() and len(c) < 8:  # palavra curta em maiúsculas (SUPER, LATAM) não é código
-            continue
+        if c.isalpha() and len(c) < 8 and not (LOJA["chave"] == "shein" and c.startswith("SHEIN") and len(c) >= 7):
+            continue  # palavra curta em maiúsculas (SUPER, LATAM) não é código; SHEINGI é
         achados.append(c)
+    if LOJA["codigos_mistos"]:
+        for m in RX_MISTO.finditer(texto):
+            c = m.group(1)
+            if c.isupper() or c.islower() or c in achados:
+                continue
+            # misto só vale com número e maiúscula (CuponomiaONLY2026, Maija20OFF, Cuponomia152026)
+            maius = len(re.findall(r"[A-Z]", c))
+            if not re.search(r"\d", c) or maius < 1 or (maius < 2 and len(c) < 10) or not re.search(r"[a-z]{2}", c):
+                continue
+            if re.fullmatch(r"\d+[a-zA-Z]{1,3}\d*", c):  # 23h59, 12x, 500ml
+                continue
+            achados.append(c)
     return achados
 
 
@@ -326,20 +387,57 @@ def ofertas_da_fonte(chave, pagina):
             print("   [bloco]", cod, "expirado" if (exp_secao or EXPIRADO.search(txt)) else "", "|", txt[:260])
         if exp_secao or EXPIRADO.search(txt):
             continue
-        if OUTRAS_LOJAS.search(txt) and not re.search(r"shopee", txt, re.I):
+        if OUTRAS_LOJAS.search(txt) and not re.search(LOJA["chave"], txt, re.I):
             continue
-        o = dict(inf)
-        o["code"] = cod
-        if cod in conflito:
-            continue
-        anterior = achadas.get(cod)
-        if anterior is not None and (anterior.get("off"), anterior.get("pct"), anterior.get("rate")) != (o.get("off"), o.get("pct"), o.get("rate")):
-            conflito.add(cod)
-            del achadas[cod]
-            continue
-        if anterior is None or len([v for v in o.values() if v is not None]) > len([v for v in anterior.values() if v is not None]):
-            achadas[cod] = o
+        for o in (faixas(txt, inf) if LOJA["faixas"] else [dict(inf)]):
+            o["code"] = cod
+            ident = cod + ("~%d" % o["pct"] if LOJA["faixas"] and o.get("pct") is not None else "")
+            o["id"] = ident
+            if ident in conflito:
+                continue
+            anterior = achadas.get(ident)
+            if anterior is not None and (anterior.get("off"), anterior.get("pct"), anterior.get("rate")) != (o.get("off"), o.get("pct"), o.get("rate")):
+                conflito.add(ident)
+                del achadas[ident]
+                continue
+            if anterior is None or len([v for v in o.values() if v is not None]) > len([v for v in anterior.values() if v is not None]):
+                achadas[ident] = o
     return list(achadas.values())
+
+
+RX_PCT = re.compile(r"(\d{1,2})\s*%\s*(?:OFF|de\s+desconto)", re.I)
+
+
+def faixas(txt, inf):
+    """Um código com dois níveis ("15% OFF sem mínimo; 20% OFF acima de R$ 300") vira uma oferta por nível."""
+    limpo = re.sub(r"(\+|até)\s*\d+(?:,\d+)?\s*%\s*(de\s*)?cashback", " ", limpa(txt), flags=re.I)
+    ms = list(RX_PCT.finditer(limpo))
+    if "pct" not in inf or len({m.group(1) for m in ms}) < 2:
+        return [dict(inf)]
+    saida, vistos = [], set()
+    for i, m in enumerate(ms):
+        if m.group(1) in vistos:
+            continue
+        fim = ms[i + 1].start() if i + 1 < len(ms) else len(limpo)
+        parte = analisar_bloco(limpo[m.start():fim])
+        if not parte or parte.get("pct") is None:
+            continue
+        vistos.add(m.group(1))
+        for campo in ("cap", "uncapped", "ends", "endsNote", "k", "cat"):
+            if parte.get(campo) is None and inf.get(campo) is not None:
+                parte[campo] = inf[campo]
+        if parte.get("min") is None:
+            parte["min"], parte["boundary"] = 0, "inclusive"
+        saida.append(parte)
+    if len(saida) < 2:
+        return [dict(inf)]
+    saida.sort(key=lambda o: o["pct"])
+    resumo = " ou ".join(
+        f"{o['pct']}% " + ("sem mínimo" if not o["min"] else ("a partir de" if o["boundary"] == "inclusive" else "acima de") + f" R$ {o['min']:.2f}".replace(".", ","))
+        for o in saida)
+    for o in saida:
+        o["note"] = "O mesmo código dá " + resumo + "."
+    return saida
 
 
 def juntar(por_fonte, dia):
@@ -347,7 +445,7 @@ def juntar(por_fonte, dia):
     juntas = {}
     for fonte, ofertas in por_fonte.items():
         for o in ofertas:
-            cod = o["code"]
+            cod = o.get("id") or o["code"]
             j = juntas.get(cod)
             if j is None:
                 j = dict(o)
@@ -412,15 +510,31 @@ def ordenar(ofertas):
     return sorted(ofertas, key=chave)
 
 
-def gerar_pagina(catalogo):
+def abas(atual):
+    """Links entre as páginas das lojas que já existem."""
+    itens = []
+    for chave, loja in LOJAS.items():
+        if chave != atual and not os.path.exists(os.path.join(RAIZ, "docs", loja["pagina"])):
+            continue
+        marca = ' aria-current="page"' if chave == atual else ""
+        itens.append(f'<a href="{loja["pagina"]}"{marca}>{loja["nome"]}</a>')
+    return "".join(itens) if len(itens) > 1 else ""
+
+
+def gerar_pagina(catalogo, loja=None):
+    loja = loja or LOJA
     modelo = open(MODELO, encoding="utf-8").read()
     js = json.dumps(catalogo, ensure_ascii=False, indent=1).replace("</", "<\\/")
     if "/*CATALOGO*/" not in modelo:
         raise RuntimeError("modelo sem o marcador /*CATALOGO*/")
-    return modelo.replace("/*CATALOGO*/", js)
+    return (modelo.replace("__ABAS__", abas(loja["chave"]))
+            .replace("__REGRAS__", loja["regras"])
+            .replace("__LOJA__", loja["nome"])
+            .replace("/*CATALOGO*/", js))
 
 
-def main():
+def coletar_loja():
+    """Lê as fontes da loja ativa e devolve o catálogo novo, ou None se nenhuma fonte pôde ser lida."""
     dia = hoje_brasil().isoformat()
     anterior = {}
     if os.path.exists(DADOS):
@@ -431,7 +545,7 @@ def main():
             pagina = baixar(url)
             if BRUTO:
                 os.makedirs(BRUTO, exist_ok=True)
-                open(os.path.join(BRUTO, chave + ".html"), "w", encoding="utf-8").write(pagina)
+                open(os.path.join(BRUTO, f"{LOJA['chave']}-{chave}.html"), "w", encoding="utf-8").write(pagina)
             ofertas = ofertas_da_fonte(chave, pagina)
             if not ofertas:
                 raise RuntimeError("página lida, mas nenhum cupom reconhecido")
@@ -439,14 +553,14 @@ def main():
             status[chave] = f"ok: {len(ofertas)} cupons"
         except Exception as e:  # noqa: BLE001
             status[chave] = f"falhou: {e}"
-        print(f"{nome}: {status[chave]}", flush=True)
+        print(f"{LOJA['nome']} / {nome}: {status[chave]}", flush=True)
     lidas = list(por_fonte)
     if not lidas:
-        print("Nenhuma fonte pôde ser lida. A página anterior foi mantida.", file=sys.stderr)
-        sys.exit(1)
+        print(f"{LOJA['nome']}: nenhuma fonte pôde ser lida. A página anterior foi mantida.", file=sys.stderr)
+        return None
     novas = juntar(por_fonte, dia)
     ofertas = ordenar(combinar(novas, anterior.get("offers", []), lidas, dia))
-    catalogo = {
+    return {
         "date": dia,
         "sources": FONTES,
         "offers": ofertas,
@@ -454,15 +568,40 @@ def main():
         "pages": lidas,
         "status": status,
     }
-    os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
-    pagina = gerar_pagina(catalogo)
-    with open(DADOS, "w", encoding="utf-8") as f:
-        json.dump(catalogo, f, ensure_ascii=False, indent=1)
-    with open(SAIDA, "w", encoding="utf-8") as f:
-        f.write(pagina)
-    ativos = sum(1 for o in ofertas if o.get("listed") is not False)
-    print(f"Página gerada com {ativos} cupons de {len(lidas)} fontes.")
 
+
+def salvar(catalogo, loja, saida, dados):
+    os.makedirs(os.path.dirname(saida), exist_ok=True)
+    with open(dados, "w", encoding="utf-8") as f:
+        json.dump(catalogo, f, ensure_ascii=False, indent=1)
+    with open(saida, "w", encoding="utf-8") as f:
+        f.write(gerar_pagina(catalogo, loja))
+
+
+def main(lojas=None):
+    novos = {}
+    for chave in lojas or LOJAS:
+        ativar(chave)
+        cat = coletar_loja()
+        if cat is not None:
+            novos[chave] = (cat, LOJA, SAIDA, DADOS)
+            salvar(cat, LOJA, SAIDA, DADOS)  # grava já, para as abas saberem que a página existe
+    if not novos:
+        print("Nenhuma loja pôde ser atualizada.", file=sys.stderr)
+        sys.exit(1)
+    # refaz as páginas para que todas tenham as abas de todas as lojas
+    for chave, (cat, loja, saida, dados) in novos.items():
+        salvar(cat, loja, saida, dados)
+        ativos = sum(1 for o in cat["offers"] if o.get("listed") is not False)
+        print(f"{loja['nome']}: página gerada com {ativos} cupons de {len(cat['pages'])} fontes.")
+    for chave, loja in LOJAS.items():
+        caminho = os.path.join(RAIZ, "docs", loja["pagina"])
+        if chave not in novos and os.path.exists(caminho) and os.path.exists(os.path.join(RAIZ, "docs", loja["dados"])):
+            cat = json.load(open(os.path.join(RAIZ, "docs", loja["dados"]), encoding="utf-8"))
+            salvar(cat, dict(loja, chave=chave), caminho, os.path.join(RAIZ, "docs", loja["dados"]))
+
+
+ativar("shopee")
 
 if __name__ == "__main__":
     main()
