@@ -66,7 +66,8 @@ assert "Shein" in open(coletar.SAIDA, encoding="utf-8").read()
 coletar.ativar("mercadolivre")
 coletar.SAIDA = os.path.join(tmp, "docs", "mercadolivre.html")
 coletar.DADOS = os.path.join(tmp, "docs", "dados-mercadolivre.json")
-FAKE = {"cuponomia": open(os.path.join(AQUI, "paginas", "ml-cuponomia.html"), encoding="utf-8").read()}
+FAKE = {"cuponomia": open(os.path.join(AQUI, "paginas", "ml-cuponomia.html"), encoding="utf-8").read(),
+        "thiago": open(os.path.join(AQUI, "paginas", "ml-thiago.html"), encoding="utf-8").read()}
 cat = coletar.coletar_loja()
 coletar.salvar(cat, coletar.LOJA, coletar.SAIDA, coletar.DADOS)
 por = {o["id"]: o for o in cat["offers"]}
@@ -76,6 +77,8 @@ assert por["MODA1212"]["cap"] == 15 and por["MODA1212"]["cat"] == "Moda"
 assert por["OFERTINHASML"]["pct"] == 20 and por["OFERTINHASML"]["cap"] == 20 and "off" not in por["OFERTINHASML"]
 assert por["MELI21"]["off"] == 20 and por["MELI21"]["min"] == 119 and por["MELI21"]["boundary"] == "inclusive"
 assert "SHOPEE10ML" not in por and "VELHOML30" not in por
+assert por["MELIGARNIER"]["k"] == "cat", "cupom de marca virou uso geral"
+assert por["DARROW20"]["k"] == "cat", "uma fonte diz que é de marca, a outra não: fica o mais cuidadoso"
 assert "Mercado Livre" in open(coletar.SAIDA, encoding="utf-8").read()
 
 # ---- AliExpress: código de 4 letras, "de economia", níveis em reais ----

@@ -70,14 +70,16 @@ CATEGORIAS_ML = [
     ("Beleza", r"beleza|maquiagem|perfum"),
     ("Saúde", r"sa[úu]de|bem[\s-]estar|suplement"),
     ("Tecnologia", r"tecnologia|eletr[ôo]nic|celular|smartphone|inform[áa]tica|games?\b"),
-    ("Casa", r"\bcasa\b|decora|m[óo]ve(l|is)|constru"),
+    ("Casa", r"\bcasa\b|decora|m[óo]ve(l|is)|\bconstru"),
     ("Bebês e brinquedos", r"beb[êe]s?\b|brinquedo"),
     ("Esporte", r"esporte"),
     ("Veículos", r"ve[íi]culo|automotiv|\bcarros?\b|\bmotos?\b|pneus?"),
     ("Supermercado", r"supermercado|bebidas?"),
     ("Pets", r"\bpets?\b"),
-    # marca ou lista sem categoria conhecida: não vale para o site todo
-    ("Itens selecionados", r"produtos\s+selecionados|itens\s+selecionados|\bda\s+marca\b"),
+    ("Assinantes e cartões", r"exclusivo\s+para\s+(?:membros|assinantes)|assinantes|\bcart[ãõ]o(?:es)?\s+(?!de\s+cr[ée]dito\s+ou)"),
+    # marca, coleção ou lista sem categoria conhecida: não vale para o site todo
+    ("Itens selecionados", r"(?:produtos|itens)\s+(?:[\w&'-]+\s+){0,3}(?:participantes|selecionad|eleg[íi]ve)|\bda\s+marca\b|cole[çc][ãa]o\s+[A-Z]|"
+                           r"(?:%|OFF|off)\s+em\s+(?!compras|pedidos|todo|toda|qualquer|itens\s+de|produtos\s+de)[A-ZÀ-Ú][\w&'-]*(?:\s+[A-ZÀ-Ú][\w&'-]*)*\s+no\s+(?:Mercado\s+Livre|Meli)"),
 ]
 
 CATEGORIAS_ALI = [
@@ -284,10 +286,10 @@ def analisar_bloco(texto):
     t2 = re.sub(r"(\+|até)\s*\d+(?:,\d+)?\s*%\s*(de\s*)?cashback", " ", t, flags=re.I)
     o = {}
     # "limitado a R$ 20 de desconto" é o teto, não o benefício
-    sem_teto = re.sub(r"(?:limitad[oa]\s+a|limite\s+(?:de\s+)?|teto\s+(?:de\s+)?|m[áa]ximo\s+(?:de\s+)?)\s*R\$\s*" + NUM, " ", t2, flags=re.I)
+    sem_teto = re.sub(r"(?:limitad[oa]\s+(?:a|de)|limite\s+(?:de\s+)?|teto\s+(?:de\s+)?|m[áa]ximo\s+(?:de\s+)?)\s*R\$\s*" + NUM, " ", t2, flags=re.I)
     m = (re.search(r"R\$\s*" + NUM + r"\s*(?:OFF|de\s+desconto|de\s+descontos?|de\s+economia|de\s+abatimento|a\s+menos)", sem_teto, re.I)
          or re.search(r"(?:economi[az]\w*|desconto(?:\s+\w+)?)\s+(?:de\s+)?R\$\s*" + NUM, sem_teto, re.I))
-    p = re.search(r"(\d{1,2})\s*%\s*(?:OFF|de\s+desconto|a\s+menos)", t2, re.I)
+    p = re.search(r"(\d{1,2})\s*%\s*(?:OFF|de\s+desconto|de\s+economia|a\s+menos)", t2, re.I)
     c = re.search(r"(\d{1,3})\s*%\s*(?:de\s+)?(?:cashback|de\s+volta|em\s+moedas|moedas)", t2, re.I)
     if m:
         o["off"] = valor(m.group(1))
@@ -298,11 +300,11 @@ def analisar_bloco(texto):
         o["k"] = "cash"
     else:
         return None
-    mi = re.search(r"(acima\s+de|a\s+partir\s+de|compras?\s+(?:m[ií]nima\s+)?de|m[ií]nimo(?:\s+de)?|pedidos?\s+(?:acima\s+)?de|em\s+compras\s+(?:acima\s+)?de)\s*R\$\s*" + NUM, t2, re.I)
+    mi = re.search(r"(acima\s+de|gastar\s+(?:pelo\s+menos|no\s+m[ií]nimo)|a\s+partir\s+de|compras?\s+(?:m[ií]nima\s+)?de|m[ií]nimo(?:\s+de)?|pedidos?\s+(?:acima\s+)?de|em\s+compras\s+(?:acima\s+)?de)\s*R\$\s*" + NUM, t2, re.I)
     if mi:
         o["min"] = valor(mi.group(2))
         palavra = mi.group(1).lower()
-        o["boundary"] = "exclusive" if "acima" in palavra else "inclusive" if "partir" in palavra else "unspecified"
+        o["boundary"] = "exclusive" if "acima" in palavra else "inclusive" if ("partir" in palavra or "gastar" in palavra) else "unspecified"
         if re.match(r"\s*(?:reais\s*)?ou\s+mais", t2[mi.end():], re.I):
             o["boundary"] = "inclusive"
     elif re.search(r"(?:compre|compras?\s+de|levar|levando)\s*(?:R\$\s*)?" + NUM + r"\s*(?:reais\s*)?ou\s+mais", t2, re.I):
@@ -310,7 +312,7 @@ def analisar_bloco(texto):
         o["min"], o["boundary"] = valor(mm.group(1)), "inclusive"
     elif re.search(r"sem\s+(valor\s+)?m[ií]nimo", t2, re.I):
         o["min"], o["boundary"] = 0, "inclusive"
-    te = re.search(r"(?:limitad[oa]\s+a|at[ée]|m[áa]ximo\s+(?:de\s+)?|teto\s+(?:de\s+)?|limite\s+(?:de\s+)?|m[áa]x\.?)\s*R\$\s*" + NUM, t2, re.I)
+    te = re.search(r"(?:limitad[oa]\s+(?:a|de)|at[ée]|m[áa]ximo\s+(?:de\s+)?|teto\s+(?:de\s+)?|limite\s+(?:de\s+)?|m[áa]x\.?)\s*R\$\s*" + NUM, t2, re.I)
     if te:
         v = valor(te.group(1))
         if "pct" in o:
@@ -558,6 +560,8 @@ def juntar(por_fonte, dia):
             for campo in mesmos:
                 if j.get(campo) is None and o.get(campo) is not None and tipo(o) == tipo(j):
                     j[campo] = o[campo]
+            if o.get("k") == "cat" and j.get("k") == "site":
+                j["k"], j["cat"] = "cat", o.get("cat")  # uma fonte diz que é restrito: vale a mais cuidadosa
             if o.get("min") is not None:
                 if j.get("min") is None:
                     j["min"], j["boundary"] = o["min"], o.get("boundary", "unspecified")
