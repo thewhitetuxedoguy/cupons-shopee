@@ -263,10 +263,11 @@ def analisar_bloco(texto):
         if mo:
             o["cash"] = valor(mo.group(1)) / 100
     if o.get("k") != "cash":
-        for nome, rx in CATEGORIAS:
-            if re.search(rx, t2, re.I):
-                o["k"], o["cat"] = "cat", nome
-                break
+        achadas = [nome for nome, rx in CATEGORIAS if re.search(rx, t2, re.I)]
+        if LOJA and LOJA["faixas"] and len(achadas) > 1:
+            achadas = []  # "Moda, Beleza, Casa e mais" é o site todo, não uma categoria
+        if achadas:
+            o["k"], o["cat"] = "cat", achadas[0]
         else:
             o["k"] = "site"
     camp = re.search(r"(?<![\d.,])(1[0-2]|[1-9])\.\1(?![\d,])|\bem\s+(\d{1,2})/(\d{1,2})\s*:", t2)
@@ -391,7 +392,11 @@ def ofertas_da_fonte(chave, pagina):
             continue
         for o in (faixas(txt, inf) if LOJA["faixas"] else [dict(inf)]):
             o["code"] = cod
-            ident = cod + ("~%d" % o["pct"] if LOJA["faixas"] and o.get("pct") is not None else "")
+            ident = cod
+            if LOJA["faixas"] and o.get("pct") is not None:
+                ident += "~%d" % o["pct"]
+            elif LOJA["faixas"] and "níveis" in (o.get("note") or ""):
+                ident += "~R%d" % o["off"]
             o["id"] = ident
             if ident in conflito:
                 continue
@@ -405,38 +410,63 @@ def ofertas_da_fonte(chave, pagina):
     return list(achadas.values())
 
 
-RX_PCT = re.compile(r"(\d{1,2})\s*%\s*(?:OFF|de\s+desconto)", re.I)
+RX_PCT = re.compile(r"(\d{1,2})\s*%(?!\s*(?:de\s+)?cashback)", re.I)
+RX_SEM_MIN = re.compile(r"sem\s+(?:valor\s+)?m[ií]nimo", re.I)
+RX_MIN = re.compile(r"(acima\s+de|a\s+partir\s+de)\s*R\$\s*" + NUM, re.I)
+RX_REAIS_FAIXA = re.compile(r"R\$\s*" + NUM + r"\s*(?:OFF\s*)?(?:de\s+desconto\s*)?(?:em\s+(?:compras|itens|pedidos)\s+)?(acima\s+de|a\s+partir\s+de)\s*R\$\s*" + NUM, re.I)
 
 
 def faixas(txt, inf):
-    """Um código com dois níveis ("15% OFF sem mínimo; 20% OFF acima de R$ 300") vira uma oferta por nível."""
-    limpo = re.sub(r"(\+|até)\s*\d+(?:,\d+)?\s*%\s*(de\s*)?cashback", " ", limpa(txt), flags=re.I)
-    ms = list(RX_PCT.finditer(limpo))
-    if "pct" not in inf or len({m.group(1) for m in ms}) < 2:
-        return [dict(inf)]
-    saida, vistos = [], set()
-    for i, m in enumerate(ms):
-        if m.group(1) in vistos:
+    """Um código com níveis ("15% OFF sem mínimo; 20% OFF acima de R$ 300") vira uma oferta por nível.
+
+    O texto é partido em trechos ("... sem mínimo" | "ou 20% acima de R$ 300") e, em cada trecho,
+    a condição (sem mínimo ou acima de R$ X) fica com o percentual mais próximo.
+    """
+    t = re.sub(r"(\+|até)\s*\d+(?:,\d+)?\s*%\s*(de\s*)?cashback|\(era\s*\d+%\)", " ", limpa(txt), flags=re.I)
+    base = dict(inf)
+    if base.get("pct") is not None and base["pct"] >= 50:
+        return []  # "até 90% OFF" é promoção de produtos, não desconto do cupom
+    # níveis em reais: "R$ 9 acima de R$ 99, R$ 18 acima de R$ 169 ou R$ 30 a partir de R$ 249"
+    reais = [(valor(m.group(1)), valor(m.group(3)), "inclusive" if "partir" in m.group(2).lower() else "exclusive")
+             for m in RX_REAIS_FAIXA.finditer(t)]
+    if len({r[0] for r in reais}) >= 2:
+        saida = []
+        for off, mn, fronteira in sorted(set(reais)):
+            o = {k: v for k, v in base.items() if k not in ("pct", "cap", "uncapped", "off", "min", "boundary")}
+            o.update(off=off, min=mn, boundary=fronteira)
+            saida.append(o)
+        resumo = ", ".join(f"R$ {o['off']:.0f} acima de R$ {o['min']:.0f}" for o in saida)
+        for o in saida:
+            o["note"] = "O mesmo código tem níveis: " + resumo + "."
+        return saida
+    if base.get("pct") is None:
+        return [base]
+    pares = {}
+    for trecho in re.split(r"[.;!?](?:\s+|$)|\s+(?:e|ou)\s+(?=(?:de\s+)?\d{1,2}\s*%)", t):
+        pcts = [(m.start(), int(m.group(1))) for m in RX_PCT.finditer(trecho)]
+        if not pcts:
             continue
-        fim = ms[i + 1].start() if i + 1 < len(ms) else len(limpo)
-        parte = analisar_bloco(limpo[m.start():fim])
-        if not parte or parte.get("pct") is None:
-            continue
-        vistos.add(m.group(1))
-        for campo in ("cap", "uncapped", "ends", "endsNote", "k", "cat"):
-            if parte.get(campo) is None and inf.get(campo) is not None:
-                parte[campo] = inf[campo]
-        if parte.get("min") is None:
-            parte["min"], parte["boundary"] = 0, "inclusive"
-        saida.append(parte)
-    if len(saida) < 2:
-        return [dict(inf)]
-    saida.sort(key=lambda o: o["pct"])
-    resumo = " ou ".join(
-        f"{o['pct']}% " + ("sem mínimo" if not o["min"] else ("a partir de" if o["boundary"] == "inclusive" else "acima de") + f" R$ {o['min']:.2f}".replace(".", ","))
-        for o in saida)
-    for o in saida:
-        o["note"] = "O mesmo código dá " + resumo + "."
+        ancoras = [(m.start(), 0.0, "inclusive") for m in RX_SEM_MIN.finditer(trecho)]
+        ancoras += [(m.start(), valor(m.group(2)), "inclusive" if "partir" in m.group(1).lower() else "exclusive")
+                    for m in RX_MIN.finditer(trecho)]
+        for pos, mn, fronteira in ancoras:
+            pct = min(pcts, key=lambda x: abs(x[0] - pos))[1]
+            if pct < 50 and pct not in pares:
+                pares[pct] = (mn, fronteira)
+    if not pares:
+        return [base]
+    saida = []
+    for pct, (mn, fronteira) in sorted(pares.items()):
+        o = dict(base)
+        o.update(pct=pct, min=mn, boundary=fronteira)
+        o.pop("note", None)
+        saida.append(o)
+    if len(saida) >= 2:
+        resumo = " ou ".join(
+            f"{o['pct']}% " + ("sem mínimo" if not o["min"] else ("a partir de" if o["boundary"] == "inclusive" else "acima de") + f" R$ {o['min']:.0f}")
+            for o in saida)
+        for o in saida:
+            o["note"] = "O mesmo código dá " + resumo + "."
     return saida
 
 
