@@ -440,22 +440,6 @@
    "ends": null
   },
   {
-   "pct": 90,
-   "k": "site",
-   "code": "INVERNO55",
-   "id": "INVERNO55~90",
-   "src": [
-    "cuponomia"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes.",
-   "listed": false,
-   "archiveReason": "Saiu das páginas consultadas"
-  },
-  {
    "off": 30.0,
    "k": "site",
    "code": "MELIUZONLY26",
@@ -580,21 +564,6 @@
    "note": "Teto do desconto não informado pelas fontes."
   },
   {
-   "off": 20.0,
-   "min": 169.0,
-   "boundary": "exclusive",
-   "k": "site",
-   "code": "QBBR0911169",
-   "id": "QBBR0911169",
-   "src": [
-    "thiago"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "listed": false,
-   "archiveReason": "Saiu das páginas consultadas"
-  },
-  {
    "k": "site",
    "off": 20.0,
    "min": 169.0,
@@ -663,22 +632,6 @@
    ],
    "checked": "2026-12-14",
    "ends": null
-  },
-  {
-   "pct": 20,
-   "k": "site",
-   "min": 0,
-   "boundary": "inclusive",
-   "note": "O mesmo código dá 15% sem mínimo ou 20% sem mínimo.",
-   "code": "SHEINXGAWXART",
-   "id": "SHEINXGAWXART~20",
-   "src": [
-    "thiago"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "listed": false,
-   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "k": "site",
@@ -775,23 +728,6 @@
    "checked": "2026-12-14",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
-  },
-  {
-   "pct": 15,
-   "min": 300.0,
-   "boundary": "exclusive",
-   "k": "site",
-   "cap": 200.0,
-   "note": "O mesmo código dá 15% acima de R$ 300,00 ou 20% sem mínimo.",
-   "code": "SHEINRAFA",
-   "id": "SHEINRAFA~15",
-   "src": [
-    "cuponomia"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "listed": false,
-   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 15,
@@ -935,22 +871,6 @@
    ],
    "checked": "2026-12-14",
    "ends": null
-  },
-  {
-   "off": 30.0,
-   "min": 99.0,
-   "boundary": "exclusive",
-   "k": "cat",
-   "cat": "Casa",
-   "code": "TUDO5",
-   "id": "TUDO5",
-   "src": [
-    "thiago"
-   ],
-   "checked": "2026-12-14",
-   "ends": null,
-   "listed": false,
-   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 20,
