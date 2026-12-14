@@ -21,7 +21,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELO = os.path.join(RAIZ, "modelo", "pagina.html")
 SAIDA = os.path.join(RAIZ, "docs", "index.html")
 DADOS = os.path.join(RAIZ, "docs", "dados.json")
-BRUTO = os.environ.get("SALVAR_BRUTO")  # pasta para guardar o HTML lido (depuração)
+BRUTO = os.environ.get("SALVAR_BRUTO")
+DEPURAR = os.environ.get("DEPURAR") == "1"  # pasta para guardar o HTML lido (depuração)
 
 FONTES = {
     "cuponomia": ["Cuponomia", "https://www.cuponomia.com.br/desconto/shopee"],
@@ -255,10 +256,12 @@ def blocos(raiz):
         """Devolve o conjunto de códigos já aceitos dentro deste nó."""
         if isinstance(no, str):
             return set()
-        if no.tag in ("h1", "h2", "h3", "h4"):
+        if no.tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             cab = limpa(no.texto())
             if len(cab) < 120:
                 secao_expirada[0] = bool(EXPIRADO.search(cab))
+                if DEPURAR:
+                    print("   [cabeçalho]", no.tag, cab[:100], "->", secao_expirada[0])
         aceitos = set()
         for f in no.filhos:
             aceitos |= anda(f)
@@ -288,6 +291,8 @@ def ofertas_da_fonte(chave, pagina):
     arv.feed(pagina)
     achadas = {}
     for cod, inf, txt, exp_secao in blocos(arv.raiz):
+        if DEPURAR:
+            print("   [bloco]", cod, "expirado" if (exp_secao or EXPIRADO.search(txt)) else "", "|", txt[:260])
         if exp_secao or EXPIRADO.search(txt):
             continue
         o = dict(inf)

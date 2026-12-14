@@ -32,6 +32,7 @@ jobs:
       - name: Coletar cupons e gerar a página
         env:
           SALVAR_BRUTO: ${{ vars.SALVAR_BRUTO }}
+          DEPURAR: ${{ github.event_name == 'push' && '1' || '' }}
         run: python coletor/coletar.py
 
       - name: Salvar a página nova
