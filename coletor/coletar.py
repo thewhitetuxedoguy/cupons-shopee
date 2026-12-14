@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""Coleta cupons da Shopee Brasil em sites públicos de cupons e gera docs/index.html.
+
+Só usa a biblioteca padrão do Python. Regras de segurança dos dados:
+- se uma fonte falha, as outras seguem e a página avisa qual faltou;
+- ofertas antigas de uma fonte que falhou continuam, marcadas como "aguardando nova consulta";
+- se nenhuma fonte puder ser lida, nada é alterado e o processo termina com erro.
+"""
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODELO = os.path.join(RAIZ, "modelo", "pagina.html")
+SAIDA = os.path.join(RAIZ, "docs", "index.html")
+DADOS = os.path.join(RAIZ, "docs", "dados.json")
+BRUTO = os.environ.get("SALVAR_BRUTO")  # pasta para guardar o HTML lido (depuração)
+
+FONTES = {
+    "cuponomia": ["Cuponomia", "https://www.cuponomia.com.br/desconto/shopee"],
+    "pelando": ["Pelando", "https://www.pelando.com.br/cupons-de-descontos/shopee"],
+    "thiago": ["Thiago Rodrigo", "https://thiagorodrigo.com.br/cupom-desconto-shopee/"],
+    "meliuz": ["Méliuz", "https://www.meliuz.com.br/desconto/cupom-shopee"],
+    "cuponation": ["Cuponation", "https://www.cuponation.com.br/cupom-shopee"],
+}
+AGENTE = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+GUARDAR_DIAS = 5      # quanto tempo uma oferta de fonte que falhou continua na página
+ARQUIVO_DIAS = 3      # quanto tempo uma oferta que sumiu fica em "Fora das sugestões"
+
+CATEGORIAS = [
+    ("Automotivo", r"automotiv|auto\s*(e|&)\s*moto|carros?\b|motos?\b|pneus?"),
+    ("Moda", r"\bmoda\b|roupas?|calçados?"),
+    ("Esporte e lazer", r"esporte"),
+    ("Tecnologia", r"tecnologia|eletrônic|celular|smartphone|informática|games?\b"),
+    ("Beleza", r"beleza|maquiagem|perfum"),
+    ("Casa", r"\bcasa\b|decora|móve(l|is)|construção"),
+    ("Supermercado", r"supermercado|mercado\b|bebidas?"),
+    ("Pets", r"\bpets?\b"),
+    ("Bebê", r"\bbebês?\b"),
+]
+PALAVRAS_NAO_CODIGO = {
+    "SHOPEE", "CUPOM", "CUPONS", "FRETE", "GRATIS", "GRÁTIS", "OFF", "PIX", "BRASIL",
+    "COPIAR", "VERCUPOM", "DESCONTO", "OFERTA", "OFERTAS", "NOVO", "HOJE", "EXCLUSIVO",
+    "VERIFICADO", "CASHBACK", "BLACKFRIDAY", "NATAL", "CODIGO", "CÓDIGO", "ATIVAR",
+    "RESGATAR", "SHOPEEPAY", "SPAY", "SPARCELADO", "LIVE", "LIVES", "FULL", "VIP",
+    "IPHONE", "SAMSUNG", "XIAOMI", "MOTOROLA", "APPLE", "HTTPS", "HTTP", "WWW",
+}
+EXPIRADO = re.compile(r"expirad|esgotad|encerrad|vencid|indispon[ií]vel", re.I)
+
+
+def hoje_brasil():
+    return dt.datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+
+
+def baixar(url, tentativas=3):
+    ultimo = None
+    for i in range(tentativas):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": AGENTE,
+                "Accept": "text/html,application/xhtml+xml",
+                "Accept-Language": "pt-BR,pt;q=0.9",
+            })
+            with urllib.request.urlopen(req, timeout=40) as r:
+                dados = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    import gzip
+                    dados = gzip.decompress(dados)
+                return dados.decode(r.headers.get_content_charset() or "utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            ultimo = e
+            time.sleep(3 * (i + 1))
+    raise RuntimeError(f"não foi possível ler: {ultimo}")
+
+
+# ---------- árvore HTML simples ----------
+class No:
+    __slots__ = ("tag", "attrs", "filhos", "pai")
+
+    def __init__(self, tag, attrs, pai):
+        self.tag, self.attrs, self.filhos, self.pai = tag, attrs, [], pai
+
+    def texto(self):
+        partes = []
+        for f in self.filhos:
+            partes.append(f if isinstance(f, str) else f.texto())
+        return " ".join(p for p in partes if p)
+
+
+VAZIAS = {"br", "img", "input", "meta", "link", "hr", "source", "wbr", "area", "col", "embed", "param", "track"}
+IGNORAR = {"script", "style", "noscript", "svg", "template", "head"}
+ATRIBUTOS_CODIGO = ("data-code", "data-coupon", "data-coupon-code", "data-clipboard-text", "data-cupom", "value")
+
+
+class Arvore(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.raiz = No("raiz", {}, None)
+        self.atual = self.raiz
+        self.pular = 0
+        self.json = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in IGNORAR:
+            if tag == "script":
+                tipo = dict(attrs).get("type", "")
+                self._script = "json" in tipo or dict(attrs).get("id") == "__NEXT_DATA__"
+            self.pular += 1
+            return
+        if self.pular:
+            return
+        no = No(tag, dict(attrs), self.atual)
+        self.atual.filhos.append(no)
+        for a in ATRIBUTOS_CODIGO:
+            v = no.attrs.get(a)
+            if v and a != "value":
+                no.filhos.append(" " + v + " ")
+        if tag not in VAZIAS:
+            self.atual = no
+
+    def handle_startendtag(self, tag, attrs):
+        if not self.pular and tag not in IGNORAR:
+            no = No(tag, dict(attrs), self.atual)
+            self.atual.filhos.append(no)
+
+    def handle_endtag(self, tag):
+        if tag in IGNORAR:
+            self.pular = max(0, self.pular - 1)
+            return
+        if self.pular or tag in VAZIAS:
+            return
+        n = self.atual
+        while n is not self.raiz and n.tag != tag:
+            n = n.pai
+        if n is not self.raiz:
+            self.atual = n.pai
+
+    def handle_data(self, data):
+        if self.pular:
+            if getattr(self, "_script", False):
+                self.json.append(data)
+            return
+        t = data.strip()
+        if t:
+            self.atual.filhos.append(t)
+
+
+def limpa(t):
+    return re.sub(r"\s+", " ", html.unescape(t)).strip()
+
+
+def valor(s):
+    s = s.replace(".", "").replace(",", ".")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+NUM = r"(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)"
+
+
+def analisar_bloco(texto):
+    """Extrai benefício, mínimo, teto, categoria e prazo de um trecho de texto."""
+    t = limpa(texto)
+    # tira o cashback do próprio site de cupons ("+ 1% cashback", "até 5% de cashback")
+    t2 = re.sub(r"(\+|até)\s*\d+(?:,\d+)?\s*%\s*(de\s*)?cashback", " ", t, flags=re.I)
+    o = {}
+    m = re.search(r"R\$\s*" + NUM + r"\s*(?:OFF|de\s+desconto|de\s+descontos?)", t2, re.I)
+    p = re.search(r"(\d{1,2})\s*%\s*(?:OFF|de\s+desconto)", t2, re.I)
+    c = re.search(r"(\d{1,3})\s*%\s*(?:de\s+)?(?:cashback|de\s+volta|em\s+moedas|moedas)", t2, re.I)
+    if m:
+        o["off"] = valor(m.group(1))
+    elif p:
+        o["pct"] = int(p.group(1))
+    elif c and re.search(r"moedas|cashback", t2, re.I):
+        o["rate"] = int(c.group(1))
+        o["k"] = "cash"
+    else:
+        return None
+    mi = re.search(r"(acima\s+de|a\s+partir\s+de|compras?\s+(?:m[ií]nima\s+)?de|m[ií]nimo(?:\s+de)?|pedidos?\s+(?:acima\s+)?de|em\s+compras\s+(?:acima\s+)?de)\s*R\$\s*" + NUM, t2, re.I)
+    if mi:
+        o["min"] = valor(mi.group(2))
+        palavra = mi.group(1).lower()
+        o["boundary"] = "exclusive" if "acima" in palavra else "inclusive" if "partir" in palavra else "unspecified"
+    elif re.search(r"sem\s+(valor\s+)?m[ií]nimo", t2, re.I):
+        o["min"], o["boundary"] = 0, "inclusive"
+    te = re.search(r"(?:limitad[oa]\s+a|at[ée]|m[áa]ximo\s+(?:de\s+)?|teto\s+(?:de\s+)?|m[áa]x\.?)\s*R\$\s*" + NUM, t2, re.I)
+    if te:
+        v = valor(te.group(1))
+        if "pct" in o:
+            o["cap"] = v
+        elif o.get("k") == "cash":
+            o["cash"] = v
+    if o.get("k") == "cash" and "cash" not in o:
+        mo = re.search(r"(\d{1,2}(?:\.\d{3})?)\s*moedas", t2, re.I)
+        if mo:
+            o["cash"] = valor(mo.group(1)) / 100
+    if o.get("k") != "cash":
+        for nome, rx in CATEGORIAS:
+            if re.search(rx, t2, re.I):
+                o["k"], o["cat"] = "cat", nome
+                break
+        else:
+            o["k"] = "site"
+    pr = re.search(r"(?:v[áa]lid[oa]\s+at[ée]|expira\s+em|at[ée]\s+o?\s*dia)\s*(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?", t2, re.I)
+    if pr:
+        hj = hoje_brasil()
+        ano = int(pr.group(3)) if pr.group(3) else hj.year
+        if ano < 100:
+            ano += 2000
+        try:
+            d = dt.date(ano, int(pr.group(2)), int(pr.group(1)))
+            if not pr.group(3) and d < hj - dt.timedelta(days=60):
+                d = d.replace(year=ano + 1)
+            o["ends"] = d.isoformat()
+        except ValueError:
+            pass
+    else:
+        dias = re.search(r"expira\s+em\s+(\d{1,3})\s+dias?", t2, re.I)
+        if dias:
+            o["ends"] = (hoje_brasil() + dt.timedelta(days=int(dias.group(1)))).isoformat()
+    return o
+
+
+RX_CODIGO = re.compile(r"(?<![A-Za-z0-9])([A-Z0-9]{5,20})(?![A-Za-z0-9])")
+
+
+def candidatos(texto):
+    achados = []
+    for m in RX_CODIGO.finditer(texto):
+        c = m.group(1)
+        if c in PALAVRAS_NAO_CODIGO or c.isdigit() or not re.search(r"[A-Z]", c):
+            continue
+        if re.fullmatch(r"\d+(OFF|X)", c):  # "70OFF" solto costuma ser título, não código
+            continue
+        achados.append(c)
+    return achados
+
+
+def blocos(raiz):
+    """Para cada código, devolve o menor bloco que o contém e que descreve um benefício."""
+    saida = []
+    secao_expirada = [False]
+
+    def anda(no):
+        """Devolve o conjunto de códigos já aceitos dentro deste nó."""
+        if isinstance(no, str):
+            return set()
+        if no.tag in ("h1", "h2", "h3", "h4"):
+            cab = limpa(no.texto())
+            if len(cab) < 120:
+                secao_expirada[0] = bool(EXPIRADO.search(cab))
+        aceitos = set()
+        for f in no.filhos:
+            aceitos |= anda(f)
+        if no.tag in ("raiz", "html", "body", "main"):
+            return aceitos
+        txt = limpa(no.texto())
+        if not (15 <= len(txt) <= 900):
+            return aceitos
+        cods = set(candidatos(txt))
+        if len(cods) != 1:
+            return aceitos
+        cod = next(iter(cods))
+        if cod in aceitos:
+            return aceitos
+        inf = analisar_bloco(txt)
+        if inf:
+            saida.append((cod, inf, txt, secao_expirada[0]))
+            aceitos.add(cod)
+        return aceitos
+
+    anda(raiz)
+    return saida
+
+
+def ofertas_da_fonte(chave, pagina):
+    arv = Arvore()
+    arv.feed(pagina)
+    achadas = {}
+    for cod, inf, txt, exp_secao in blocos(arv.raiz):
+        if exp_secao or EXPIRADO.search(txt):
+            continue
+        o = dict(inf)
+        o["code"] = cod
+        anterior = achadas.get(cod)
+        if anterior is None or len([v for v in o.values() if v is not None]) > len([v for v in anterior.values() if v is not None]):
+            achadas[cod] = o
+    return list(achadas.values())
+
+
+def juntar(por_fonte, dia):
+    """Une o mesmo código visto em várias fontes."""
+    juntas = {}
+    for fonte, ofertas in por_fonte.items():
+        for o in ofertas:
+            cod = o["code"]
+            j = juntas.get(cod)
+            if j is None:
+                j = dict(o)
+                j.update({"id": cod, "src": [fonte], "checked": dia, "ends": o.get("ends")})
+                j.setdefault("min", None)
+                j.setdefault("boundary", "unknown" if j["min"] is None else "unspecified")
+                juntas[cod] = j
+                continue
+            if fonte not in j["src"]:
+                j["src"].append(fonte)
+            for campo in ("off", "pct", "cap", "rate", "cash", "cat", "ends"):
+                if j.get(campo) is None and o.get(campo) is not None:
+                    j[campo] = o[campo]
+            if o.get("min") is not None:
+                if j.get("min") is None:
+                    j["min"], j["boundary"] = o["min"], o.get("boundary", "unspecified")
+                elif o["min"] != j["min"] or o.get("boundary") != j.get("boundary"):
+                    j["min"] = max(j["min"], o["min"])
+                    j["boundary"] = "disputed"
+                    j["note"] = "As fontes divergem sobre o valor mínimo. Confira no app."
+    for j in juntas.values():
+        if j.get("pct") is not None and j.get("cap") is None:
+            j.setdefault("note", "Teto do desconto não informado pelas fontes.")
+        if j.get("k") == "cash":
+            j.setdefault("note", "Moedas entram como saldo para a próxima compra. O valor em reais é aproximado.")
+    return juntas
+
+
+def combinar(novas, anteriores, lidas, dia):
+    hoje = dt.date.fromisoformat(dia)
+    saida = dict(novas)
+    for o in anteriores:
+        cod = o.get("id") or o.get("code")
+        if not cod or cod in saida:
+            continue
+        visto = dt.date.fromisoformat(o.get("checked", dia))
+        idade = (hoje - visto).days
+        fontes_falhas = [s for s in o.get("src", []) if s not in lidas]
+        if fontes_falhas and idade <= GUARDAR_DIAS and o.get("listed") is not False:
+            saida[cod] = o  # mantém, com a data antiga: a página mostra como "aguardando nova consulta"
+        elif not fontes_falhas and idade <= ARQUIVO_DIAS:
+            a = dict(o)
+            a["listed"] = False
+            a["archiveReason"] = "Saiu das páginas consultadas"
+            saida[cod] = a
+    return list(saida.values())
+
+
+def ordenar(ofertas):
+    def chave(o):
+        ganho = o.get("off") or (o.get("pct") or 0) or (o.get("rate") or 0)
+        return ({"site": 0, "cat": 1, "cash": 2}.get(o.get("k"), 3), -len(o.get("src", [])), -ganho, o.get("id", ""))
+    return sorted(ofertas, key=chave)
+
+
+def gerar_pagina(catalogo):
+    modelo = open(MODELO, encoding="utf-8").read()
+    js = json.dumps(catalogo, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    if "/*CATALOGO*/" not in modelo:
+        raise RuntimeError("modelo sem o marcador /*CATALOGO*/")
+    return modelo.replace("/*CATALOGO*/", js)
+
+
+def main():
+    dia = hoje_brasil().isoformat()
+    anterior = {}
+    if os.path.exists(DADOS):
+        anterior = json.load(open(DADOS, encoding="utf-8"))
+    por_fonte, status = {}, {}
+    for chave, (nome, url) in FONTES.items():
+        try:
+            pagina = baixar(url)
+            if BRUTO:
+                os.makedirs(BRUTO, exist_ok=True)
+                open(os.path.join(BRUTO, chave + ".html"), "w", encoding="utf-8").write(pagina)
+            ofertas = ofertas_da_fonte(chave, pagina)
+            if not ofertas:
+                raise RuntimeError("página lida, mas nenhum cupom reconhecido")
+            por_fonte[chave] = ofertas
+            status[chave] = f"ok: {len(ofertas)} cupons"
+        except Exception as e:  # noqa: BLE001
+            status[chave] = f"falhou: {e}"
+        print(f"{nome}: {status[chave]}", flush=True)
+    lidas = list(por_fonte)
+    if not lidas:
+        print("Nenhuma fonte pôde ser lida. A página anterior foi mantida.", file=sys.stderr)
+        sys.exit(1)
+    novas = juntar(por_fonte, dia)
+    ofertas = ordenar(combinar(novas, anterior.get("offers", []), lidas, dia))
+    catalogo = {
+        "date": dia,
+        "sources": FONTES,
+        "offers": ofertas,
+        "review": None,
+        "pages": lidas,
+        "status": status,
+    }
+    os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
+    pagina = gerar_pagina(catalogo)
+    with open(DADOS, "w", encoding="utf-8") as f:
+        json.dump(catalogo, f, ensure_ascii=False, indent=1)
+    with open(SAIDA, "w", encoding="utf-8") as f:
+        f.write(pagina)
+    ativos = sum(1 for o in ofertas if o.get("listed") is not False)
+    print(f"Página gerada com {ativos} cupons de {len(lidas)} fontes.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c6391b">
+<meta name="referrer" content="no-referrer">
+<title>Cupons Shopee • Calculadora de descontos</title>
+<style>
+:root{color-scheme:light;--bg:#faf8f6;--ink:#281b18;--soft:#685650;--line:#e6dcd7;--card:#fff;--orange:#b93619;--tint:#fff2eb;--green:#126242;--mint:#e5f5eb;--warn:#885000;--yellow:#fff2d8;--muted:#f3eeeb}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.48 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:3px}
+button,summary,select{cursor:pointer}
+button{min-height:44px;line-height:1.25;border:0;font-weight:650;border-radius:11px}
+button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #218acd;outline-offset:3px}
+.wrap{width:min(1100px,100% - 2 * clamp(16px,4.2vw,52px));margin:auto}
+header{background:#c6391b;color:#fff;padding:clamp(22px,3.8vw,42px) 0 28px}
+.brand,.row,.head,.copy,.tags,.chips,.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{justify-content:space-between;row-gap:8px}
+h1{font-size:clamp(29px,5vw,43px);letter-spacing:-.042em;line-height:1.08;font-weight:800}
+.brand svg{width:1.04em;height:1.04em;flex-shrink:0}
+.brand h1{display:flex;align-items:center;gap:.32em}
+#stamp{font-size:14px;font-weight:600}
+header .intro{margin:12px 0 18px;max-width:72ch}
+.calc{background:#fff;color:#281b18;display:grid;grid-template-columns:.87fr 1.13fr;gap:20px;border-radius:18px;padding:22px;box-shadow:0 7px 0 #64160938;align-items:stretch;color-scheme:light}
+label{display:block;font-size:15px;font-weight:650;margin-bottom:6px}
+.money,select{background:#fff;border:1.5px solid #9a8780;border-radius:10px;min-height:48px;width:100%}
+.money{display:flex;align-items:center;padding:0 13px;gap:8px;font-weight:750}
+.money:focus-within{outline:3px solid #e57c58;outline-offset:2px;border-color:#74230e}
+.money input{border:none;background:transparent;outline:none;font-size:22px;font-weight:750;width:100%;padding:7px 0;font-variant-numeric:tabular-nums}
+.money:has([aria-invalid=true]){border-color:#b93619}
+.nums{display:flex;flex-direction:column;justify-content:center;gap:10px}
+select{padding:7px 9px;font-size:16px}
+#catToggle{background:none;border:none;color:#a22d14;min-height:36px;text-align:left;font-size:14px;justify-self:start;padding:4px 0;border-radius:3px;align-self:flex-start}
+#catFields{display:grid;gap:9px}
+#best{background:#fff2eb;border-radius:13px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:5px;overflow-wrap:anywhere}
+#best .kicker{font-weight:700;font-size:13px;color:#923019}
+#best strong{font-size:clamp(22px,3vw,28px);letter-spacing:-.035em;line-height:1.18;color:#9e2d13}
+#best p{font-size:14px;color:#51413b}
+#best code{font-size:15px;font-weight:750;letter-spacing:0}
+#best button{padding:8px 13px;background:#ad3015;color:white;font-size:14px}
+#best .row{justify-content:space-between}
+#best.coins{background:#fff4cf}
+#best.wait{background:#f4f2ef}
+#best.wait strong,#best.wait .kicker{color:#513f38}
+#best.wait strong{font-size:19px}
+main{padding:24px 0}
+.chips{gap:8px;margin:0 0 14px}
+.chips button{font-size:14px;padding:9px 15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:25px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+#meta,#notice,.small,footer,details{font-size:14px;color:var(--soft)}
+#meta{margin-bottom:16px}
+#notice{margin:0 0 16px;padding:10px 13px;border-left:3px solid var(--warn);color:var(--warn);background:var(--yellow);border-radius:4px}
+.list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,318px),1fr))}
+.c{border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;flex-direction:column;padding:17px;gap:10px;overflow-wrap:anywhere}
+.c.top{border:2px solid var(--orange);padding:16px;background:var(--tint)}
+.head{justify-content:space-between;gap:5px}
+.tag{padding:4px 9px;border-radius:6px;background:var(--muted);font-size:12px;font-weight:650;line-height:1.4;color:var(--soft)}
+.tag.mark{background:var(--mint);color:var(--green)}
+.tag.warn{background:var(--yellow);color:var(--warn)}
+.tag.pick{background:var(--orange);color:var(--card)}
+.val{color:var(--orange);font-size:26px;letter-spacing:-.035em;line-height:1.15}
+.cond{font-size:15px}
+.gain{color:var(--green);font-weight:700;font-size:15px}
+.copy{gap:7px;align-items:stretch;margin-top:auto;padding-top:3px}
+.copy code{font:700 16px/1.32 ui-monospace,Consolas,monospace;background:var(--card);padding:11px 10px;border:1.5px dashed var(--orange);border-radius:9px;flex:1 1 151px;overflow-wrap:anywhere;user-select:all}
+.copy button{padding:8px 14px;font-size:14px;background:var(--orange);color:var(--card)}
+.off .val{color:var(--soft)}
+.off .copy button{background:var(--muted);color:var(--ink)}
+.foot{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--soft)}
+.foot a{color:var(--ink)}
+.empty{color:var(--soft);border-radius:12px;border:1px dashed var(--line);padding:24px;grid-column:1/-1}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+summary{font-weight:650;padding:10px 0;color:var(--ink)}
+details p{padding:4px 0}
+footer{padding:0 0 36px}
+footer p{max-width:85ch;margin-top:8px}
+footer h2{font-size:19px;color:var(--ink)}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:10px;font-size:14px;z-index:10;box-shadow:0 4px 18px #0002}
+#toast:empty{display:none}
+@media(max-width:700px){
+ .calc{grid-template-columns:1fr;gap:12px;padding:15px;border-radius:15px}
+ #best{padding:13px 14px}
+ .nums{gap:6px}
+ .chips button{padding:8px 12px;font-size:14px}
+ header{padding-bottom:20px}
+ header .intro{font-size:15px;margin:9px 0 15px}
+ .chips{gap:6px}
+ main{padding-top:19px}
+ .brand{gap:7px}
+ .wrap{width:calc(100% - 32px)}
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--bg:#181311;--ink:#fcf3ee;--soft:#d3c1ba;--line:#4c3a34;--card:#241c19;--orange:#ff9879;--tint:#35211b;--green:#86e2ad;--mint:#143728;--warn:#ffd387;--yellow:#412e12;--muted:#3a2f2b}
+}
+.fieldHelp{font-size:13px;line-height:1.4;color:#922915;margin-top:5px}
+.money.error{border-color:#b93619}
+.foot .sources{line-height:1.6}
+.foot .sources a{font-weight:600}
+.count{font-weight:700;color:var(--ink)}
+.foot .stale{color:var(--warn)}
+.foot .fresh{color:var(--green)}
+.c .caution{font-size:14px;color:var(--warn);border-left:2px solid currentColor;padding-left:10px}
+#best .evidence{font-size:13px;line-height:1.5}
+#best .evidence a{text-decoration-thickness:1px}
+#meta{line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="brand">
+   <h1><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h24a1 1 0 0 1 1 1v5a4 4 0 0 0 0 8v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a4 4 0 0 0 0-8V7a1 1 0 0 1 1-1Z"/><path d="m12 20 8-8"/><circle cx="12" cy="12" r="1"/><circle cx="20" cy="20" r="1"/></svg>Cupons Shopee</h1>
+   <div class="row">
+    <p id="stamp"></p>
+   </div>
+  </div>
+  <p class="intro">Compare as ofertas pelo valor dos produtos. Confirme o desconto na Shopee antes de pagar.</p>
+  <div class="calc">
+   <div class="nums">
+    <div><label for="total">Valor dos produtos sem frete</label>
+     <div class="money"><span>R$</span><input id="total" type="text" inputmode="decimal" value="200,00" placeholder="0,00" autocomplete="off" aria-describedby="totalHelp best"></div>
+     <p class="fieldHelp" id="totalHelp" hidden></p>
+    </div>
+    <button id="catToggle" type="button" aria-controls="catFields" aria-expanded="false">+ Incluir uma categoria</button>
+    <div id="catFields" hidden>
+     <div><label for="category">Categoria dos itens participantes</label>
+      <select id="category"><option value="">Escolha a categoria</option></select>
+     </div>
+     <div id="subRow" hidden><label for="subtotal">Subtotal dos itens participantes</label>
+      <div class="money"><span>R$</span><input id="subtotal" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" aria-describedby="subtotalHelp best"></div>
+     <p class="fieldHelp" id="subtotalHelp" hidden></p>
+     </div>
+    </div>
+   </div>
+   <div id="best" aria-live="polite" aria-atomic="true"></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="chips" role="group" aria-label="Filtrar cupons">
+  <button type="button" id="f-all" data-f="all" aria-pressed="true">Todos</button>
+  <button type="button" id="f-site" data-f="site" aria-pressed="false">Uso geral</button>
+  <button type="button" id="f-cat" data-f="cat" aria-pressed="false">Só uma categoria</button>
+  <button type="button" id="f-cash" data-f="cash" aria-pressed="false">Moedas de volta</button>
+  <button type="button" id="f-ok" data-f="ok" aria-pressed="false">Em 2 ou mais fontes</button>
+ </div>
+ <p id="notice" hidden></p>
+ <p id="meta" aria-live="polite"></p>
+ <noscript>Ative o JavaScript no navegador para calcular os descontos.</noscript>
+ <div id="list" class="list"></div>
+ <details id="archived" hidden><summary id="archiveTitle"></summary><div id="archiveBody"></div></details>
+</main>
+<footer class="wrap">
+ <h2>Antes de usar</h2>
+ <p>O valor mínimo é apenas um dos requisitos. O desconto pode depender da conta, do produto, da forma de pagamento e da quantidade de resgates. Confira o <a href="https://help.shopee.com.br/portal/4/article/166089" target="_blank" rel="noopener noreferrer">regulamento da Shopee</a>.</p>
+ <p>“Em 2 ou mais fontes” reúne códigos encontrados em pelo menos dois sites na mesma consulta. Eles podem discordar sobre as regras. O comparador dá preferência ao maior desconto e usa o número de fontes para desempatar.</p>
+ <p>“Acima de” exige ao menos um centavo a mais. “A partir de” inclui o valor indicado. Quando as fontes divergem sobre o mínimo, a calculadora aguarda um centavo a mais para estimar o benefício.</p>
+ <p id="method"></p>
+ <p>O último total válido fica salvo neste navegador, quando possível. Limpe o campo para apagar o valor salvo. O subtotal não é armazenado.</p>
+</footer>
+<div id="toast" role="status"></div>
+<script id="catalog" type="application/json">
+{
+ "date": "2026-12-14",
+ "sources": {
+  "cuponomia": [
+   "Cuponomia",
+   "https://www.cuponomia.com.br/desconto/shopee"
+  ],
+  "pelando": [
+   "Pelando",
+   "https://www.pelando.com.br/cupons-de-descontos/shopee"
+  ],
+  "thiago": [
+   "Thiago Rodrigo",
+   "https://thiagorodrigo.com.br/cupom-desconto-shopee/"
+  ],
+  "meliuz": [
+   "Méliuz",
+   "https://www.meliuz.com.br/desconto/cupom-shopee"
+  ],
+  "cuponation": [
+   "Cuponation",
+   "https://www.cuponation.com.br/cupom-shopee"
+  ]
+ },
+ "offers": [
+  {
+   "code": "CUPONOMIA1212PB",
+   "pct": 30,
+   "cap": 45,
+   "min": 149,
+   "k": "site",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "CUPONOMIA1212PB",
+   "note": "Campanha 12.12. Confira se ainda há resgates disponíveis.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "also": "cuponation",
+   "boundary": "exclusive"
+  },
+  {
+   "code": "70D3D3SC0NT0",
+   "off": 70,
+   "min": 399,
+   "k": "site",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "id": "70D3D3SC0NT0",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "40OFFD4SH0",
+   "off": 40,
+   "min": 199,
+   "k": "site",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "40OFFD4SH0",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "99N4SH0",
+   "off": 35,
+   "min": 175,
+   "k": "site",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "id": "99N4SH0",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "OFERTAS10",
+   "pct": 10,
+   "cap": 50,
+   "min": 59,
+   "k": "site",
+   "src": [
+    "cuponomia",
+    "thiago",
+    "meliuz"
+   ],
+   "id": "OFERTAS10",
+   "note": "Cuponomia e Méliuz incluem R$ 59,00. Thiago Rodrigo exige mais de R$ 59,00 e informa o teto de R$ 50,00.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "disputed"
+  },
+  {
+   "code": "CUPONOMIABF10PB",
+   "off": 10,
+   "min": 40,
+   "k": "site",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "CUPONOMIABF10PB",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "CUP0N0M1A1111PB",
+   "off": 30,
+   "min": 100,
+   "k": "site",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "CUP0N0M1A1111PB",
+   "note": "Código de uma campanha anterior.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "CUPONOMIA20OFFPB",
+   "pct": 20,
+   "cap": 5,
+   "min": 25,
+   "k": "site",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "CUPONOMIA20OFFPB",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "CUP0N0MIA0202PB",
+   "off": 20,
+   "min": 100,
+   "k": "site",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "CUP0N0MIA0202PB",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "CUPON0MIA0404PB",
+   "off": 20,
+   "min": 99,
+   "k": "site",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "CUPON0MIA0404PB",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "CUP0N0M1A2810PB",
+   "off": 15,
+   "min": 75,
+   "k": "site",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "CUP0N0M1A2810PB",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "CUPOM10",
+   "off": 10,
+   "min": 89,
+   "k": "site",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "CUPOM10",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "BEMVINDO10",
+   "off": 10,
+   "min": 40,
+   "k": "site",
+   "src": [
+    "thiago"
+   ],
+   "id": "BEMVINDO10",
+   "note": "Confirme se há restrição de primeira compra.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "CUPOM80",
+   "off": 80,
+   "min": 549,
+   "k": "cat",
+   "cat": "Automotivo",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "CUPOM80",
+   "note": "Apenas para produtos automotivos selecionados.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "DEZESPORTE15OFF",
+   "off": 15,
+   "min": 89,
+   "k": "cat",
+   "cat": "Esporte e lazer",
+   "src": [
+    "pelando"
+   ],
+   "id": "DEZESPORTE15OFF",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "unspecified",
+   "note": "O Pelando informa R$ 89,00 como referência, sem esclarecer se o valor exato é aceito."
+  },
+  {
+   "code": "NASCAR2026",
+   "off": 30,
+   "min": 120,
+   "k": "cat",
+   "cat": "Auto e moto",
+   "src": [
+    "pelando"
+   ],
+   "id": "NASCAR2026",
+   "note": "Prazo divulgado pelo Nerd Ofertas. Não há confirmação de renovação.",
+   "checked": "2026-12-13",
+   "ends": "2026-12-06",
+   "expiryRef": "https://nerdofertas.com/cupom/2949/shopee-nascar2026",
+   "archivalURL": "https://www.pelando.com.br/d/cupom-shopee-rdollar20-off-acima-de-rdollar159-26-nov-2026-1d70",
+   "boundary": "exclusive"
+  },
+  {
+   "code": "CHOICE40",
+   "pct": 40,
+   "min": null,
+   "k": "cat",
+   "cat": "Itens Choice",
+   "src": [
+    "cuponomia"
+   ],
+   "id": "CHOICE40",
+   "note": "A Cuponomia cita 40%, mas não informa o mínimo nem o teto. Confira os produtos participantes.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "cap": null,
+   "boundary": "unknown"
+  },
+  {
+   "code": "",
+   "off": 100,
+   "min": 999,
+   "k": "cat",
+   "cat": "Tecnologia",
+   "src": [
+    "cuponation"
+   ],
+   "id": "TECNOLOGIA_LINK",
+   "note": "Resgate no Espaço Tecnologia pelo link da fonte.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "M4RCIASENSITIVA",
+   "cash": 10,
+   "min": 40,
+   "k": "cash",
+   "src": [
+    "thiago",
+    "pelando"
+   ],
+   "id": "M4RCIASENSITIVA",
+   "note": "O Pelando cita 25% em R$ 40,00. Thiago Rodrigo indica 50% acima desse valor. Os dois indicam o teto de R$ 10,00 em moedas.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "rate": 25,
+   "boundary": "disputed",
+   "rates": {
+    "pelando": 25,
+    "thiago": 50
+   }
+  },
+  {
+   "code": "SASH4VILELA",
+   "cash": 10,
+   "min": 40,
+   "k": "cash",
+   "src": [
+    "thiago"
+   ],
+   "id": "SASH4VILELA",
+   "note": "A fonte indica mil moedas como teto. O equivalente em reais é aproximado.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "rate": 50,
+   "boundary": "inclusive"
+  },
+  {
+   "code": "L0REIMPROT4",
+   "cash": 10,
+   "min": 40,
+   "k": "cash",
+   "src": [
+    "pelando"
+   ],
+   "id": "L0REIMPROT4",
+   "note": "Resgate vinculado a uma live.",
+   "checked": "2026-12-14",
+   "ends": null,
+   "rate": 50,
+   "boundary": "exclusive"
+  },
+  {
+   "code": "CUP0N0M1A1010PB",
+   "id": "CUP0N0M1A1010PB",
+   "k": "site",
+   "min": 110,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 20
+  },
+  {
+   "code": "CUP0N0M1A2309PB",
+   "id": "CUP0N0M1A2309PB",
+   "k": "site",
+   "min": 50,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 10
+  },
+  {
+   "code": "CUP0N0M1A0909PB",
+   "id": "CUP0N0M1A0909PB",
+   "k": "site",
+   "min": 100,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 30
+  },
+  {
+   "code": "CUP0N0M1A2608PB",
+   "id": "CUP0N0M1A2608PB",
+   "k": "site",
+   "min": 65,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 15
+  },
+  {
+   "code": "CUP0N0MI408PB",
+   "id": "CUP0N0MI408PB",
+   "k": "site",
+   "min": 70,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 10
+  },
+  {
+   "code": "CUP0N0M1A0808PB",
+   "id": "CUP0N0M1A0808PB",
+   "k": "site",
+   "min": 149,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 25
+  },
+  {
+   "code": "CUP0N0M1A1706PB",
+   "id": "CUP0N0M1A1706PB",
+   "k": "site",
+   "min": 89,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 20
+  },
+  {
+   "code": "CUP0N0MIA70707SHOPB",
+   "id": "CUP0N0MIA70707SHOPB",
+   "k": "site",
+   "min": 100,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 30
+  },
+  {
+   "code": "CUP0N0M1A0606PB",
+   "id": "CUP0N0M1A0606PB",
+   "k": "site",
+   "min": 69,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 15
+  },
+  {
+   "code": "CUP0N0M1A2005PB",
+   "id": "CUP0N0M1A2005PB",
+   "k": "site",
+   "min": 70,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 10
+  },
+  {
+   "code": "CUP0N0MIA2204PB",
+   "id": "CUP0N0MIA2204PB",
+   "k": "site",
+   "min": 89,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 15
+  },
+  {
+   "code": "CUP0N0MIA2503PB",
+   "id": "CUP0N0MIA2503PB",
+   "k": "site",
+   "min": 100,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 15
+  },
+  {
+   "code": "CUP0N0MI41503PB",
+   "id": "CUP0N0MI41503PB",
+   "k": "site",
+   "min": 90,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 20
+  },
+  {
+   "code": "CUP0N0MIA2502PB",
+   "id": "CUP0N0MIA2502PB",
+   "k": "site",
+   "min": 60,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "cuponomia"
+   ],
+   "off": 10
+  },
+  {
+   "code": "QUERO10",
+   "id": "QUERO10",
+   "k": "site",
+   "min": 89,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 10
+  },
+  {
+   "code": "MODA25",
+   "id": "MODA25",
+   "k": "cat",
+   "min": 299,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 25,
+   "cat": "Moda"
+  },
+  {
+   "code": "MOVEIS140",
+   "id": "MOVEIS140",
+   "k": "cat",
+   "min": 1500,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 140,
+   "cat": "Móveis"
+  },
+  {
+   "code": "OBRA50",
+   "id": "OBRA50",
+   "k": "cat",
+   "min": 499,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 50,
+   "cat": "Construção e ferramentas"
+  },
+  {
+   "code": "APROVEITA50",
+   "id": "APROVEITA50",
+   "k": "site",
+   "min": 389,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 50
+  },
+  {
+   "code": "CASA40",
+   "id": "CASA40",
+   "k": "cat",
+   "min": 499,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 40,
+   "cat": "Casa e decoração"
+  },
+  {
+   "code": "MEGA100",
+   "id": "MEGA100",
+   "k": "site",
+   "min": 729,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 100
+  },
+  {
+   "code": "AUTO80",
+   "id": "AUTO80",
+   "k": "cat",
+   "min": 549,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 80,
+   "cat": "Automotivo"
+  },
+  {
+   "code": "OFF30",
+   "id": "OFF30",
+   "k": "site",
+   "min": 249,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 30
+  },
+  {
+   "code": "GANHE20",
+   "id": "GANHE20",
+   "k": "site",
+   "min": 159,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 20
+  },
+  {
+   "code": "3U4M0C0MPR4R",
+   "id": "3U4M0C0MPR4R",
+   "k": "site",
+   "min": 120,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 50,
+   "note": "Confira os itens participantes na sacola."
+  },
+  {
+   "code": "ULT1M0D0D1A",
+   "id": "ULT1M0D0D1A",
+   "k": "site",
+   "min": 79,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 15
+  },
+  {
+   "code": "3C0N0M1Z370",
+   "id": "3C0N0M1Z370",
+   "k": "site",
+   "min": 399,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 70
+  },
+  {
+   "code": "GK15OUT",
+   "id": "GK15OUT",
+   "k": "site",
+   "min": 69,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 15
+  },
+  {
+   "code": "GANHE20MODA",
+   "id": "GANHE20MODA",
+   "k": "cat",
+   "min": 199,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 20,
+   "cat": "Moda em lojas oficiais"
+  },
+  {
+   "code": "NVGFYGWWQC",
+   "id": "NVGFYGWWQC",
+   "k": "site",
+   "min": 40,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "off": 10
+  },
+  {
+   "code": "FULL30",
+   "id": "FULL30",
+   "k": "cat",
+   "min": 20,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "meliuz"
+   ],
+   "uncapped": true,
+   "pct": 30,
+   "cat": "Full",
+   "note": "Somente itens participantes da modalidade Full."
+  },
+  {
+   "code": "NATALBR50",
+   "id": "NATALBR50",
+   "k": "site",
+   "min": 249,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "thiago"
+   ],
+   "off": 50,
+   "note": "Confira os produtos participantes."
+  },
+  {
+   "code": "BORACOMPR4RAF",
+   "id": "BORACOMPR4RAF",
+   "k": "site",
+   "min": 249,
+   "boundary": "inclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "thiago"
+   ],
+   "off": 60,
+   "note": "Confira os produtos participantes."
+  },
+  {
+   "code": "PRIEVELLYN4",
+   "id": "PRIEVELLYN4",
+   "k": "cash",
+   "min": 40,
+   "boundary": "exclusive",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "pelando"
+   ],
+   "rate": 25,
+   "cash": 10,
+   "note": "Teto de mil moedas. O valor em reais é aproximado."
+  },
+  {
+   "code": "N4HCARDOSO",
+   "id": "N4HCARDOSO",
+   "k": "cash",
+   "min": 40,
+   "boundary": "unspecified",
+   "ends": null,
+   "checked": "2026-12-14",
+   "src": [
+    "pelando"
+   ],
+   "rate": 25,
+   "cash": 10,
+   "note": "Confira o resgate da oferta e o valor mínimo no app."
+  }
+ ],
+ "review": null,
+ "pages": [
+  "cuponomia",
+  "pelando",
+  "thiago",
+  "meliuz",
+  "cuponation"
+ ]
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const DATA=JSON.parse($('catalog').textContent);
+const money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const brl=n=>money.format(n/100);
+const dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'});
+function brazilDay(now=new Date()){
+ const p=Object.fromEntries(dayFmt.formatToParts(now).map(x=>[x.type,x.value]));
+ return p.year+'-'+p.month+'-'+p.day;
+}
+const fmt=d=>d.split('-').reverse().join('/');
+const escapeText=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const channel={site:'Uso geral',cash:'Moedas de volta',cat:'Categoria'};
+// O campo de texto permite vírgula, ponto decimal e valores colados em reais.
+// A comparação, os limites e os descontos usam inteiros em centavos.
+const cents=n=>Math.round(n*100);
+function readMoney(raw){
+ let s=String(raw??'').trim().replace(/^R\$\s*/i,'');
+ if(!s || s.length>24)return null;
+ if(/^[1-9]\d{0,2}(?:\.\d{3})+(?:,\d{1,2})?$/.test(s))s=s.replace(/\./g,'');
+ if(!/^\d{1,9}(?:[,.]\d{1,2})?$/.test(s))return null;
+ const [a,b='']=s.split(/[,.]/);
+ return Number(a)*100+Number(b.padEnd(2,'0'));
+}
+function decimalString(n,sep=','){
+ return String(Math.floor(n/100))+sep+String(n%100).padStart(2,'0');
+}
+function amountMessage(raw,n){
+ if(!raw.trim())return '';
+ if(/^(-|−|R\$\s*[-−])/i.test(raw.trim())||n===0)return 'Informe um valor maior que zero.';
+ if(n==null)return 'Use até 9 dígitos antes da vírgula e até 2 casas decimais. Por exemplo, 199,90.';
+ return '';
+}
+function fieldFeedback(el,message){
+ const help=$(el.id+'Help');
+ help.textContent=message;
+ help.hidden=!message;
+ el.setAttribute('aria-invalid',String(!!message));
+ el.parentNode.classList.toggle('error',!!message);
+}
+function stale(c){
+ return !DATA.review && (c.checked < DATA.date || c.pending === true);
+}
+function pending(c){
+ if(stale(c))return true;
+ if(c.min==null||c.boundary==='unknown')return true;
+ if(c.k==='cash')return c.rate==null||c.cash==null;
+ if(c.pct!=null)return c.cap==null&&c.uncapped!==true;
+ return c.off==null;
+}
+function expired(c,day){return !!c.ends && day>c.ends}
+function removed(c,day){return expired(c,day)||c.listed===false}
+function sourceKeys(c){
+ // Não somar resultados de consultas diferentes ou de páginas ilegíveis.
+ if(stale(c))return [];
+ const ids=DATA.review?(c.seen||[]):c.src;
+ return [...new Set(ids)].filter(s=>DATA.sources[s]&&c.src.includes(s));
+}
+function allowed(c,f){
+ return f==='all'||(f==='ok'?sourceKeys(c).length>=2:c.k===f);
+}
+const uncertainLimit=c=>['disputed','unspecified'].includes(c.boundary);
+function estimate(c,total,cat,part){
+ const row={c,g:0,state:'wait',detail:'Informe o valor da compra.'};
+ if(stale(c))return {...row,state:'unknown',detail:'Aguardando nova consulta. Fora do cálculo.'};
+ if(pending(c))return {...row,state:'unknown',detail:'Regras incompletas. Fora do cálculo.'};
+ if(!Number.isSafeInteger(total)||total<=0)return row;
+ let base=total;
+ if(c.k==='cat'){
+  if(!cat||cat!==c.cat)return {...row,detail:'Calcule com o subtotal de '+c.cat+'.'};
+  if(!Number.isSafeInteger(part)||part<=0||part>total)return {...row,detail:'Confira o subtotal dos itens participantes.'};
+  base=part;
+ }
+ const threshold=cents(c.min);
+ if(uncertainLimit(c)&&base===threshold){
+  return {...row,state:'boundary',detail:'Confirme se '+brl(threshold)+' é suficiente. A estimativa começa em '+brl(threshold+1)+'.'};
+ }
+ const limit=threshold+(c.boundary==='inclusive'?0:1);
+ if(base<limit){
+  const delta=limit-base;
+  return {...row,state:'low',detail:(delta===1?'Falta ':'Faltam ')+brl(delta)+(c.k==='cat'?' em itens participantes':'')+(uncertainLimit(c)?' para a estimativa.':' para atingir o mínimo.')};
+ }
+ let g=0;
+ if(c.k==='cash'){
+  const amounts=Object.values(c.rates||{source:c.rate}).map(rate=>Math.min(cents(c.cash),Math.floor(base*rate/100)));
+  if(new Set(amounts).size!==1)return {...row,state:'unknown',detail:'As fontes indicam retornos diferentes. Confira a oferta no app.'};
+  g=amounts[0];
+ }else if(c.off!=null)g=Math.min(base,cents(c.off));
+ else if(c.pct!=null)g=Math.min(c.cap==null?base:cents(c.cap),Math.floor((base*c.pct+50)/100));
+ if(!(g>0))return {...row,state:'unknown',detail:'Sem estimativa disponível.'};
+ return {c,g,state:'match',detail:c.k==='cash'?'Até '+brl(g)+' em moedas para depois.':'Desconto estimado de '+brl(g)+'.'};
+}
+function calculate({total,filter,category='',subtotal=null,day},offers=DATA.offers){
+ const off=[],rows=[];
+ for(const c of offers){
+  if(!allowed(c,filter))continue;
+  if(filter==='cat' && category && c.cat!==category)continue;
+  if(removed(c,day)){off.push(c);continue}
+  rows.push(estimate(c,total,category,subtotal));
+ }
+ const order={match:0,boundary:1,low:2,wait:3,unknown:4};
+ rows.sort((a,b)=>order[a.state]-order[b.state]||Number(a.c.k==='cash')-Number(b.c.k==='cash')||b.g-a.g||sourceKeys(b.c).length-sourceKeys(a.c).length);
+ const disc=rows.filter(r=>r.state==='match' && r.c.k!=='cash');
+ const coins=rows.filter(r=>r.state==='match' && r.c.k==='cash');
+ const best=disc[0]||coins[0]||null;
+ return {rows,off,disc,coins,best};
+}
+const link=(url,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeText(url)+'">'+escapeText(name)+'</a>';
+const source=s=>link(DATA.sources[s][1],DATA.sources[s][0]);
+function codeField(c,small=false){
+ if(!c.code)return '<b>'+link(DATA.sources[c.src[0]][1],'Ver oferta em '+DATA.sources[c.src[0]][0])+'</b>';
+ return '<div class="'+(small?'row':'copy')+'"><code>'+escapeText(c.code)+'</code><button type="button" data-code="'+escapeText(c.code)+'" aria-label="Copiar '+escapeText(c.code)+'">Copiar</button></div>';
+}
+function termMin(c){
+ if(c.min==null||c.boundary==='unknown')return 'Mínimo não informado';
+ const value=brl(cents(c.min));
+ if(c.boundary==='inclusive')return 'A partir de '+value;
+ if(c.boundary==='exclusive')return 'Acima de '+value;
+ return 'Referência de '+value+' · Estimativa a partir de '+brl(cents(c.min)+1);
+}
+function terms(c){
+ const min=termMin(c);
+ if(c.pct)return min+(c.cap!=null?' · Até '+brl(cents(c.cap)):c.uncapped?' · Sem teto segundo a fonte':' · Teto não informado');
+ if(c.k==='cash')return min+(c.cash!=null?' · Até '+brl(cents(c.cash))+' em moedas':' · Teto não informado');
+ return min;
+}
+function evidence(c,compact=false){
+ const ids=sourceKeys(c);
+ if(stale(c)){
+  return '<span>Último registro em '+fmt(c.checked)+' · '+c.src.map(source).join(', ')+'</span>';
+ }
+ const when=fmt(DATA.review?.date||c.checked);
+ const count=ids.length===1?'1 fonte':ids.length+' fontes';
+ const primary=ids.length?'<b>'+count+' em '+when+'</b> · '+ids.map(source).join(', '):'Sem confirmação na consulta de '+when+'.';
+ if(compact)return '<p class="evidence">'+primary+'</p>';
+ const lines=['<span class="sources">'+primary+'</span>'];
+ if(DATA.review){
+  const unavailable=c.src.filter(s=>!DATA.review.readable.includes(s));
+  const missing=c.src.filter(s=>DATA.review.readable.includes(s)&&!ids.includes(s));
+  if(unavailable.length)lines.push('<span class="stale">Sem leitura de '+unavailable.map(source).join(', ')+'.</span>');
+  if(missing.length)lines.push('<span>Não localizado em '+missing.map(source).join(', ')+'.</span>');
+  lines.push('<span>Regras coletadas em '+fmt(c.checked)+' · '+c.src.map(source).join(', ')+'</span>');
+ }
+ if(c.also)lines.push('<span>'+source(c.also)+' anuncia a promoção sem exibir o código.</span>');
+ return lines.join('');
+}
+function renderCard(r,selected){
+ const {c,state,detail}=r;
+ const match=state==='match';
+ const rate=c.rates?[...new Set(Object.values(c.rates))].sort((a,b)=>a-b).join('% ou '):c.rate;
+ const label=c.off?brl(cents(c.off))+' OFF':c.pct?c.pct+'% OFF':rate+'% em moedas';
+ const status=selected?'Sugestão':match?'Atinge o mínimo':state==='low'?'Abaixo do mínimo':state==='boundary'?'Confirme o mínimo':state==='unknown'?'Para consulta':'A calcular';
+ const validity=c.ends?'Prazo informado até '+fmt(c.ends):'Validade não informada';
+ const note=c.note?'<p class="'+(uncertainLimit(c)||pending(c)?'caution':'small')+'">'+escapeText(c.note)+'</p>':'';
+ return '<article class="c'+(selected?' top':'')+(!match?' off':'')+'" data-offer="'+escapeText(c.id)+'">'+
+  '<div class="head"><span class="tag">'+escapeText(c.cat||channel[c.k])+'</span><span class="tag '+(selected?'pick':match?'mark':state==='unknown'||state==='boundary'?'warn':'')+'">'+status+'</span></div>'+
+  '<h2 class="val">'+escapeText(label)+'</h2><p class="cond">'+escapeText(terms(c))+'</p>'+
+  '<p class="'+(match?'gain':'small')+'">'+escapeText(detail)+'</p>'+note+
+  (c.code?codeField(c):'<div class="copy">'+link(DATA.sources[c.src[0]][1],'Ver oferta na '+DATA.sources[c.src[0]][0])+'</div>')+
+  '<div class="foot">'+evidence(c)+'<span>'+validity+'</span></div></article>';
+}
+function summary(result,input){
+ const {total,filter,category,subtotal}=input,{best,coins}=result;
+ const restricted=filter==='cat';
+ const wait=(title,msg)=>({style:'wait',html:'<strong>'+escapeText(title)+'</strong><p>'+escapeText(msg)+'</p>'});
+ if(total==null||total<=0)return wait('Informe o valor dos produtos','Use um valor maior que zero, como R$ 199,90.');
+ if(restricted && !category && result.rows.length)return wait('Escolha uma categoria','Informe quanto vai gastar apenas nos itens que participam da oferta.');
+ if(category && !pendingCategory(category,input.day)){
+  if(subtotal==null || subtotal<=0 || subtotal>total){
+   const hint=subtotal>total?'O subtotal não pode ultrapassar o valor dos produtos.':'Digite um subtotal maior que zero.';
+   if(restricted)return wait('Confira o subtotal',hint);
+  }
+ }
+ if(!best){
+  const boundary=result.rows.find(r=>r.state==='boundary');
+  if(boundary)return wait('Confirme o valor mínimo',boundary.detail);
+  if(!result.rows.length)return wait('Sem ofertas neste filtro','Tente outra categoria ou consulte a lista completa.');
+  if(result.rows.every(r=>r.state==='unknown'))return wait('Só para consulta','As regras disponíveis não permitem calcular o benefício.');
+  return wait('Nenhuma estimativa neste filtro','Confira os valores mínimos e as condições da lista.');
+ }
+ const c=best.c,coin=c.k==='cash';
+ const same=coin && coins.filter(r=>r.g===best.g).length>1;
+ const kicker=coin?'Saldo para outra compra':c.k==='cat'?'Estimativa para '+c.cat:filter==='ok'?'Melhor desconto entre os códigos em 2 ou mais fontes':'Melhor estimativa entre os cupons gerais';
+ const price=coin?'Até '+brl(best.g)+' em moedas':brl(best.g)+' de desconto';
+ const desc=coin?'Para usar depois. O valor desta compra não muda.':('Total estimado de '+brl(total-best.g)+' sem frete.');
+ const action=same?'<p>'+coins.filter(r=>r.g===best.g).length+' ofertas com o mesmo teto. Escolha um código abaixo.</p>':codeField(c,true);
+ const warning=c.ends?'Prazo informado até '+fmt(c.ends)+'.':'Validade não informada. Confirme no app.';
+ return {style:coin?'coins':'',html:'<span class="kicker">'+escapeText(kicker)+'</span><strong>'+escapeText(price)+'</strong><p>'+escapeText(desc)+'</p>'+action+(same?'':evidence(c,true))+'<p>'+escapeText(warning)+'</p>'};
+}
+function pendingCategory(name,day){
+ return DATA.offers.filter(c=>c.cat===name&&!removed(c,day)).every(pending);
+}
+let filter='all',includeCategory=false,shownDay='',toastTimer;
+const totalInput=$('total'),subInput=$('subtotal'),catInput=$('category');
+function draw(){
+ const day=brazilDay();
+ if(day!==shownDay){
+  const before=catInput.value;
+  const cats=[...new Set(DATA.offers.filter(c=>c.k==='cat'&&!removed(c,day)).map(c=>c.cat))];
+  catInput.innerHTML='<option value="">Escolha a categoria</option>'+cats.map(x=>'<option value="'+escapeText(x)+'">'+escapeText(x)+'</option>').join('');
+  if(cats.includes(before))catInput.value=before;
+  else subInput.value='';
+  shownDay=day;
+ }
+ const catMode=filter==='cat'||(filter==='all'&&includeCategory);
+ const category=catMode?catInput.value:'';
+ const needsPart=!!category&&!pendingCategory(category,day);
+ $('catToggle').hidden=filter!=='all';
+ $('catToggle').setAttribute('aria-expanded',String(catMode));
+ $('catToggle').textContent=includeCategory?'− Comparar só pelo valor total':'+ Incluir uma categoria';
+ $('catFields').hidden=!catMode;
+ $('subRow').hidden=!needsPart;
+ const total=readMoney(totalInput.value);
+ const subtotal=needsPart?readMoney(subInput.value):null;
+ const badSub=needsPart && total>0 && !(subtotal>0 && subtotal<=total);
+ fieldFeedback(totalInput,amountMessage(totalInput.value,total));
+ fieldFeedback(subInput,!needsPart?'':(amountMessage(subInput.value,subtotal)||(subtotal>total&&total>0?'O subtotal não pode ultrapassar o total de '+brl(total)+'.':'')));
+ const input={total,filter,category,subtotal,day};
+ const result=calculate(input),{rows,off,best,coins,disc}=result;
+ const message=summary(result,input);
+ $('best').className=message.style;
+ $('best').innerHTML=message.html;
+ const checkedDay=DATA.review?.date||DATA.date;
+ $('stamp').textContent='Consulta de '+fmt(checkedDay);
+ const msg=[];
+ if(day>checkedDay)msg.push('Os cupons são da consulta de '+fmt(checkedDay)+'. A atualização automática roda todo dia por volta das 7h30 (Brasília), e a de hoje ainda não aconteceu ou não conseguiu ler os sites.');
+ if(DATA.pages && DATA.pages.length<Object.keys(DATA.sources).length){
+  const missing=Object.keys(DATA.sources).filter(key=>!DATA.pages.includes(key));
+  msg.push('Consulta parcial. Fontes indisponíveis nesta edição — '+missing.map(key=>DATA.sources[key][0]).join(', ')+'.');
+ }
+ if(DATA.review)msg.push('Na consulta de '+fmt(DATA.review.date)+', '+DATA.review.found+' ofertas apareceram nas fontes. '+DATA.review.pages+' de 5 páginas puderam ser lidas. A consulta não confirma as regras nem o resgate.');
+ if(badSub && filter==='all')msg.push('Categoria fora da comparação. Informe um subtotal maior que zero e até o valor dos produtos.');
+ if(filter==='ok')msg.push('Cada código aparece em pelo menos dois sites. Confira possíveis diferenças nas condições de uso.');
+ $('notice').textContent=msg.join(' ');
+ $('notice').hidden=!msg.length;
+ const info=[rows.length===1?'1 oferta na lista':rows.length+' ofertas na lista'];
+ if(total>0){
+  if(filter!=='cash')info.push(disc.length===1?'1 desconto estimado':disc.length+' descontos estimados');
+  if(filter==='cash'||filter==='all'||(filter==='ok'&&rows.some(r=>r.c.k==='cash')))info.push(coins.length===1?'1 opção de moedas':coins.length+' opções de moedas');
+  const borderCount=rows.filter(r=>r.state==='boundary').length;
+  if(borderCount)info.push(borderCount===1?'1 mínimo a confirmar':borderCount+' mínimos a confirmar');
+  if(filter==='all'&&!category&&rows.some(x=>x.c.k==='cat'&&x.state==='wait'))info.push('Para comparar categorias, informe um subtotal');
+ }else{info.length=0;info.push('Informe um valor acima de zero para calcular as ofertas')}
+ $('meta').textContent=info.join(' · ')+'.';
+ $('list').innerHTML=rows.length?rows.map(r=>renderCard(r,r===best&&!(r.c.k==='cash'&&coins.filter(x=>x.g===r.g).length>1))).join(''):'<p class="empty">Nenhuma oferta disponível para estimar neste filtro.</p>';
+ $('archived').hidden=!off.length;
+ $('archiveTitle').textContent='Fora das sugestões ('+off.length+')';
+ $('archiveBody').innerHTML=off.map(c=>{
+  const title='<b>'+escapeText(c.code||c.cat)+'</b>';
+  const checkDate=fmt(DATA.review?.date||DATA.date);
+  if(expired(c,day)){
+   const details=[c.expiryRef && link(c.expiryRef,'Consultar prazo'),
+                  c.archivalURL && link(c.archivalURL,'Registro histórico do Pelando')];
+   return '<p>'+title+' — Prazo informado até '+fmt(c.ends)+'. '+details.filter(Boolean).join(' · ')+'</p>';
+  }
+  const reason=escapeText(c.archiveReason || 'Oferta ausente das páginas consultadas');
+  return '<p>'+title+' — '+reason+' · '+checkDate+' · '+c.src.map(source).join(', ')+'</p>';
+ }).join('');
+ $('method').textContent='Esta página se atualiza sozinha todo dia por volta das 7h30 (Brasília): uma rotina no GitHub lê os sites de cupons listados e refaz a lista. A data no topo mostra a última consulta. A Shopee confirma o desconto no fechamento da compra.';
+}
+function toast(s){
+ clearTimeout(toastTimer);$('toast').textContent=s;
+ toastTimer=setTimeout(()=>{$('toast').textContent=''},3500);
+}
+async function copy(e){
+ const button=e.target.closest('button[data-code]');
+ if(!button)return;
+ const code=button.dataset.code;
+ try{await navigator.clipboard.writeText(code);toast('Código '+code+' copiado.');return}catch{}
+ try{
+  const range=document.createRange(),sel=window.getSelection();
+  range.selectNodeContents(button.parentNode.querySelector('code'));
+  sel.removeAllRanges();sel.addRange(range);
+  if(document.execCommand && document.execCommand('copy')){sel.removeAllRanges();toast('Código '+code+' copiado.');return}
+ }catch{}
+ toast('Toque e segure o código para copiá-lo.');
+}
+try{
+ const old=localStorage.getItem('cupons-total');
+ const value=readMoney(old);
+ if(value>0)totalInput.value=decimalString(value);
+ else if(old!=null)localStorage.removeItem('cupons-total');
+}catch{}
+function saveTotal(){
+ const n=readMoney(totalInput.value);
+ try{
+  if(n>0)localStorage.setItem('cupons-total',decimalString(n,'.'));
+  else if(!totalInput.value.trim())localStorage.removeItem('cupons-total');
+ }catch{}
+}
+function formatInput(e){
+ const el=e.target,n=readMoney(el.value);
+ if(n>0)el.value=decimalString(n);
+ if(el===totalInput)saveTotal();
+}
+totalInput.addEventListener('input',draw);
+totalInput.addEventListener('change',formatInput);
+subInput.addEventListener('change',formatInput);
+window.addEventListener('pagehide',saveTotal);
+subInput.addEventListener('input',draw);
+catInput.addEventListener('change',()=>{subInput.value='';draw()});
+$('catToggle').addEventListener('click',()=>{includeCategory=!includeCategory;draw();if(includeCategory)catInput.focus()});
+const chips=document.querySelector('.chips');
+chips.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-f]');
+ if(!b)return;
+ filter=b.dataset.f;
+ chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ draw();
+ if(window.matchMedia('(max-width:700px)').matches && $('best').getBoundingClientRect().top<0){
+  (filter==='cat'?$('catFields'):$('best')).scrollIntoView({block:'center'});
+ }
+});
+$('list').addEventListener('click',copy);
+$('best').addEventListener('click',copy);
+function updateClock(){if(brazilDay()!==shownDay)draw()}
+window.addEventListener('pageshow',updateClock);
+document.addEventListener('visibilitychange',updateClock);
+window.addEventListener('focus',updateClock);
+setInterval(updateClock,30000);
+draw();
+</script>
+</body>
+</html>

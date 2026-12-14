@@ -1,0 +1,48 @@
+name: Atualizar cupons
+
+on:
+  schedule:
+    - cron: "30 10 * * *"   # 7h30 em Brasília (UTC-3)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "coletor/**"
+      - "modelo/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-cupons
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Coletar cupons e gerar a página
+        env:
+          SALVAR_BRUTO: ${{ vars.SALVAR_BRUTO }}
+        run: python coletor/coletar.py
+
+      - name: Salvar a página nova
+        run: |
+          git config user.name "atualizador-de-cupons"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if [ -n "${{ vars.SALVAR_BRUTO }}" ] && [ -d "${{ vars.SALVAR_BRUTO }}" ]; then git add -f "${{ vars.SALVAR_BRUTO }}"; fi
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Cupons de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+            git push
+          fi
