@@ -1213,7 +1213,7 @@ function calculate({total,filter,category='',subtotal=null,day},offers=DATA.offe
   if(removed(c,day)){off.push(c);continue}
   rows.push(estimate(c,total,category,subtotal));
  }
- const order={match:0,boundary:1,low:2,wait:3,unknown:4};
+ const order={match:0,boundary:1,low:2,wait:2,unknown:4};
  const minOf=c=>c.min==null||c.boundary==='unknown'?Infinity:cents(c.min);
  const better=(a,b)=>b.g-a.g||sourceKeys(b.c).length-sourceKeys(a.c).length;
  rows.sort((a,b)=>order[a.state]-order[b.state]||Number(a.c.k==='cash')-Number(b.c.k==='cash')||minOf(a.c)-minOf(b.c)||better(a,b));
