@@ -45,6 +45,8 @@ CATEGORIAS = [
     ("Supermercado", r"supermercado|mercado\b|bebidas?"),
     ("Pets", r"\bpets?\b"),
     ("Bebê", r"\bbebês?\b"),
+    ("Lojas oficiais", r"lojas?\s+oficia"),
+    ("Itens Full", r"\bfull\b"),
 ]
 PALAVRAS_NAO_CODIGO = {
     "SHOPEE", "CUPOM", "CUPONS", "FRETE", "GRATIS", "GRÁTIS", "OFF", "PIX", "BRASIL",
