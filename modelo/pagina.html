@@ -320,7 +320,7 @@ function renderCard(r,selected){
  const rate=c.rates?[...new Set(Object.values(c.rates))].sort((a,b)=>a-b).join('% ou '):c.rate;
  const label=c.off?brl(cents(c.off))+' OFF':c.pct?c.pct+'% OFF':rate+'% em moedas';
  const status=selected?'Sugestão':match?'Atinge o mínimo':state==='low'?'Abaixo do mínimo':state==='boundary'?'Confirme o mínimo':state==='unknown'?'Para consulta':'A calcular';
- const validity=c.ends?'Prazo informado até '+fmt(c.ends):'Validade não informada';
+ const validity=c.endsNote?c.endsNote:c.ends?'Prazo informado até '+fmt(c.ends):'Validade não informada';
  const note=c.note?'<p class="'+(uncertainLimit(c)||pending(c)?'caution':'small')+'">'+escapeText(c.note)+'</p>':'';
  return '<article class="c'+(selected?' top':'')+(!match?' off':'')+'" data-offer="'+escapeText(c.id)+'">'+
   '<div class="head"><span class="tag">'+escapeText(c.cat||channel[c.k])+'</span><span class="tag '+(selected?'pick':match?'mark':state==='unknown'||state==='boundary'?'warn':'')+'">'+status+'</span></div>'+
@@ -421,7 +421,7 @@ function draw(){
   if(expired(c,day)){
    const details=[c.expiryRef && link(c.expiryRef,'Consultar prazo'),
                   c.archivalURL && link(c.archivalURL,'Registro histórico do Pelando')];
-   return '<p>'+title+' — Prazo informado até '+fmt(c.ends)+'. '+details.filter(Boolean).join(' · ')+'</p>';
+   return '<p>'+title+' — '+escapeText(c.endsNote||('Prazo informado até '+fmt(c.ends)+'.'))+' '+details.filter(Boolean).join(' · ')+'</p>';
   }
   const reason=escapeText(c.archiveReason || 'Oferta ausente das páginas consultadas');
   return '<p>'+title+' — '+reason+' · '+checkDate+' · '+c.src.map(source).join(', ')+'</p>';

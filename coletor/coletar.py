@@ -29,7 +29,6 @@ FONTES = {
     "pelando": ["Pelando", "https://www.pelando.com.br/cupons-de-descontos/shopee"],
     "thiago": ["Thiago Rodrigo", "https://thiagorodrigo.com.br/cupom-desconto-shopee/"],
     "meliuz": ["Méliuz", "https://www.meliuz.com.br/desconto/cupom-shopee"],
-    "cuponation": ["Cuponation", "https://www.cuponation.com.br/cupom-shopee"],
 }
 AGENTE = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
@@ -53,7 +52,10 @@ PALAVRAS_NAO_CODIGO = {
     "VERIFICADO", "CASHBACK", "BLACKFRIDAY", "NATAL", "CODIGO", "CÓDIGO", "ATIVAR",
     "RESGATAR", "SHOPEEPAY", "SPAY", "SPARCELADO", "LIVE", "LIVES", "FULL", "VIP",
     "IPHONE", "SAMSUNG", "XIAOMI", "MOTOROLA", "APPLE", "HTTPS", "HTTP", "WWW",
+    "CUPONOMIA", "PELANDO", "MELIUZ", "MÉLIUZ", "CUPONATION", "THIAGORODRIGO",
 }
+OUTRAS_LOJAS = re.compile(r"casas\s+bahia|\btemu\b|aliexpress|amazon|magalu|magazine\s+luiza|mercado\s+livre|shein|americanas", re.I)
+SECAO_EXPIRADA = re.compile(r"^(cupons?|ofertas?|c[óo]digos?|promo[çc][õo]es)\s+(expirad|encerrad|vencid|esgotad)", re.I)
 EXPIRADO = re.compile(r"expirad|esgotad|encerrad|vencid|indispon[ií]vel", re.I)
 
 
@@ -192,6 +194,9 @@ def analisar_bloco(texto):
         o["min"] = valor(mi.group(2))
         palavra = mi.group(1).lower()
         o["boundary"] = "exclusive" if "acima" in palavra else "inclusive" if "partir" in palavra else "unspecified"
+    elif re.search(r"(?:compre|compras?\s+de)\s*(?:R\$\s*)?" + NUM + r"\s*(?:reais\s*)?ou\s+mais", t2, re.I):
+        mm = re.search(r"(?:compre|compras?\s+de)\s*(?:R\$\s*)?" + NUM + r"\s*(?:reais\s*)?ou\s+mais", t2, re.I)
+        o["min"], o["boundary"] = valor(mm.group(1)), "inclusive"
     elif re.search(r"sem\s+(valor\s+)?m[ií]nimo", t2, re.I):
         o["min"], o["boundary"] = 0, "inclusive"
     te = re.search(r"(?:limitad[oa]\s+a|at[ée]|m[áa]ximo\s+(?:de\s+)?|teto\s+(?:de\s+)?|m[áa]x\.?)\s*R\$\s*" + NUM, t2, re.I)
@@ -201,6 +206,8 @@ def analisar_bloco(texto):
             o["cap"] = v
         elif o.get("k") == "cash":
             o["cash"] = v
+    if "pct" in o and "cap" not in o and re.search(r"sem\s+limite\s+m[áa]ximo|sem\s+teto", t2, re.I):
+        o["uncapped"] = True
     if o.get("k") == "cash" and "cash" not in o:
         mo = re.search(r"(\d{1,2}(?:\.\d{3})?)\s*moedas", t2, re.I)
         if mo:
@@ -212,6 +219,19 @@ def analisar_bloco(texto):
                 break
         else:
             o["k"] = "site"
+    camp = re.search(r"(?<![\d.,])(1[0-2]|[1-9])\.\1(?![\d,])|\bem\s+(\d{1,2})/(\d{1,2})\s*:", t2)
+    if camp:
+        hj = hoje_brasil()
+        dd, mm = (int(camp.group(1)),) * 2 if camp.group(1) else (int(camp.group(2)), int(camp.group(3)))
+        try:
+            d = dt.date(hj.year, mm, dd)
+            if d > hj + dt.timedelta(days=200):
+                d = d.replace(year=hj.year - 1)
+            nome = f"{dd}.{mm}" if camp.group(1) else f"de {dd:02d}/{mm:02d}"
+            o["ends"] = (d + dt.timedelta(days=1)).isoformat()
+            o["endsNote"] = f"Cupom da campanha {nome}, com prazo estimado até {(d + dt.timedelta(days=1)).strftime('%d/%m')}."
+        except ValueError:
+            pass
     pr = re.search(r"(?:v[áa]lid[oa]\s+at[ée]|expira\s+em|at[ée]\s+o?\s*dia)\s*(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?", t2, re.I)
     if pr:
         hj = hoje_brasil()
@@ -243,6 +263,8 @@ def candidatos(texto):
             continue
         if re.fullmatch(r"\d+(OFF|X)", c):  # "70OFF" solto costuma ser título, não código
             continue
+        if c.isalpha() and len(c) < 8:  # palavra curta em maiúsculas (SUPER, LATAM) não é código
+            continue
         achados.append(c)
     return achados
 
@@ -264,6 +286,10 @@ def blocos(raiz):
                     print("   [cabeçalho]", no.tag, cab[:100], "->", secao_expirada[0])
         aceitos = set()
         for f in no.filhos:
+            if isinstance(f, str) and len(f) < 80 and SECAO_EXPIRADA.search(f.strip()):
+                secao_expirada[0] = True
+                if DEPURAR:
+                    print("   [seção expirada]", f.strip()[:80])
             aceitos |= anda(f)
         if no.tag in ("raiz", "html", "body", "main"):
             return aceitos
@@ -289,15 +315,23 @@ def blocos(raiz):
 def ofertas_da_fonte(chave, pagina):
     arv = Arvore()
     arv.feed(pagina)
-    achadas = {}
+    achadas, conflito = {}, set()
     for cod, inf, txt, exp_secao in blocos(arv.raiz):
         if DEPURAR:
             print("   [bloco]", cod, "expirado" if (exp_secao or EXPIRADO.search(txt)) else "", "|", txt[:260])
         if exp_secao or EXPIRADO.search(txt):
             continue
+        if OUTRAS_LOJAS.search(txt) and not re.search(r"shopee", txt, re.I):
+            continue
         o = dict(inf)
         o["code"] = cod
+        if cod in conflito:
+            continue
         anterior = achadas.get(cod)
+        if anterior is not None and (anterior.get("off"), anterior.get("pct"), anterior.get("rate")) != (o.get("off"), o.get("pct"), o.get("rate")):
+            conflito.add(cod)
+            del achadas[cod]
+            continue
         if anterior is None or len([v for v in o.values() if v is not None]) > len([v for v in anterior.values() if v is not None]):
             achadas[cod] = o
     return list(achadas.values())
@@ -319,8 +353,12 @@ def juntar(por_fonte, dia):
                 continue
             if fonte not in j["src"]:
                 j["src"].append(fonte)
-            for campo in ("off", "pct", "cap", "rate", "cash", "cat", "ends"):
-                if j.get(campo) is None and o.get(campo) is not None:
+            tipo = lambda x: "off" if x.get("off") is not None else "pct" if x.get("pct") is not None else "rate"
+            mesmos = ("cat", "ends", "endsNote") + (("cap", "uncapped") if tipo(j) == "pct" else ("cash",) if tipo(j) == "rate" else ())
+            if tipo(o) != tipo(j) or o.get(tipo(j)) != j.get(tipo(j)):
+                j["note"] = "As fontes descrevem o benefício de jeitos diferentes. Confira no app."
+            for campo in mesmos:
+                if j.get(campo) is None and o.get(campo) is not None and tipo(o) == tipo(j):
                     j[campo] = o[campo]
             if o.get("min") is not None:
                 if j.get("min") is None:
@@ -343,6 +381,11 @@ def combinar(novas, anteriores, lidas, dia):
     for o in anteriores:
         cod = o.get("id") or o.get("code")
         if not cod or cod in saida:
+            continue
+        o = dict(o, src=[f for f in o.get("src", []) if f in FONTES])
+        if o.get("also") not in FONTES:
+            o.pop("also", None)
+        if not o["src"]:
             continue
         visto = dt.date.fromisoformat(o.get("checked", dia))
         idade = (hoje - visto).days
