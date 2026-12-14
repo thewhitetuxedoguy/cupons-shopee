@@ -1,0 +1,865 @@
+{
+ "date": "2026-12-14",
+ "sources": {
+  "cuponomia": [
+   "Cuponomia",
+   "https://www.cuponomia.com.br/desconto/shein"
+  ],
+  "thiago": [
+   "Thiago Rodrigo",
+   "https://thiagorodrigo.com.br/cupom-desconto-shein"
+  ],
+  "meliuz": [
+   "Méliuz",
+   "https://www.meliuz.com.br/desconto/cupom-shein"
+  ]
+ },
+ "offers": [
+  {
+   "pct": 20,
+   "k": "site",
+   "cap": 200.0,
+   "min": 300.0,
+   "boundary": "disputed",
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app.",
+   "code": "SHEINEG",
+   "id": "SHEINEG~20",
+   "src": [
+    "cuponomia",
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "cap": 200.0,
+   "min": 400.0,
+   "boundary": "disputed",
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app.",
+   "code": "SHEINGIO",
+   "id": "SHEINGIO~20",
+   "src": [
+    "cuponomia",
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "cap": 200.0,
+   "min": 400.0,
+   "boundary": "disputed",
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app.",
+   "code": "SHEINGI",
+   "id": "SHEINGI~20",
+   "src": [
+    "cuponomia",
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "min": 300.0,
+   "boundary": "disputed",
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app.",
+   "code": "SHEINLUD",
+   "id": "SHEINLUD~20",
+   "src": [
+    "cuponomia",
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "min": 0,
+   "boundary": "inclusive",
+   "note": "O mesmo código dá 15% acima de R$ 300,00 ou 20% sem mínimo.",
+   "code": "SHEINLUISA",
+   "id": "SHEINLUISA~20",
+   "src": [
+    "cuponomia",
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "min": 300.0,
+   "boundary": "disputed",
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app.",
+   "code": "SHEINTATA",
+   "id": "SHEINTATA~20",
+   "src": [
+    "cuponomia",
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 12.0,
+   "min": 80.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "FIRST1",
+   "id": "FIRST1",
+   "src": [
+    "cuponomia",
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "cap": 200.0,
+   "min": 400.0,
+   "boundary": "disputed",
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app.",
+   "code": "LARIEANDRE",
+   "id": "LARIEANDRE~20",
+   "src": [
+    "cuponomia",
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "min": 0,
+   "boundary": "inclusive",
+   "note": "O mesmo código dá 10% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEIN25BH",
+   "id": "SHEIN25BH~20",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "min": 399.0,
+   "boundary": "exclusive",
+   "cap": 200.0,
+   "k": "site",
+   "code": "SHEINBELEM",
+   "id": "SHEINBELEM~20",
+   "src": [
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "cap": 200.0,
+   "min": 0,
+   "boundary": "inclusive",
+   "note": "O mesmo código dá 10% acima de R$ 399,00 ou 20% sem mínimo.",
+   "code": "SHEINCCXP",
+   "id": "SHEINCCXP~20",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "cap": 200.0,
+   "min": 0,
+   "boundary": "inclusive",
+   "note": "O mesmo código dá 10% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEINFLORIPA",
+   "id": "SHEINFLORIPA~20",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "min": 300.0,
+   "boundary": "disputed",
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app.",
+   "code": "SHEINGOL",
+   "id": "SHEINGOL~20",
+   "src": [
+    "cuponomia",
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "cap": 200.0,
+   "min": 400.0,
+   "boundary": "disputed",
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app.",
+   "code": "SHEINLORE",
+   "id": "SHEINLORE~20",
+   "src": [
+    "cuponomia",
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "min": 400.0,
+   "boundary": "exclusive",
+   "cap": 200.0,
+   "k": "site",
+   "code": "SHEINMEL",
+   "id": "SHEINMEL~20",
+   "src": [
+    "cuponomia",
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "min": 300.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "note": "O mesmo código dá 15% acima de R$ 300,00 ou 20% sem mínimo.",
+   "code": "SHEINIZA",
+   "id": "SHEINIZA~15",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "min": 300.0,
+   "boundary": "disputed",
+   "k": "site",
+   "note": "As fontes divergem sobre o valor mínimo. Confira no app.",
+   "code": "SHEINLUISA",
+   "id": "SHEINLUISA~15",
+   "src": [
+    "cuponomia",
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "min": 300.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "note": "O mesmo código dá 15% acima de R$ 300,00 ou 20% sem mínimo.",
+   "code": "SHEINTATA",
+   "id": "SHEINTATA~15",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 12.0,
+   "min": 80.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "PRIMEIRA",
+   "id": "PRIMEIRA",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "k": "site",
+   "code": "LINHA10",
+   "id": "LINHA10~10",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 90,
+   "k": "site",
+   "code": "INVERNO55",
+   "id": "INVERNO55~90",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 30.0,
+   "k": "site",
+   "code": "MELIUZONLY26",
+   "id": "MELIUZONLY26",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 25.0,
+   "k": "site",
+   "code": "PRO30S11",
+   "id": "PRO30S11",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 20,
+   "min": 129.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "ALORUH20OFF",
+   "id": "ALORUH20OFF~20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "min": 129.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "ANEWSTA20OFF",
+   "id": "ANEWSTA20OFF~20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "min": 0,
+   "boundary": "inclusive",
+   "note": "O mesmo código dá 10% sem mínimo ou 20% sem mínimo.",
+   "code": "ANITTAMODA",
+   "id": "ANITTAMODA~20",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "min": 129.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "MISSGUIDED20OFF",
+   "id": "MISSGUIDED20OFF~20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "min": 129.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "MUSERA20OFF",
+   "id": "MUSERA20OFF~20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "min": 280.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "Maija20OFF",
+   "id": "Maija20OFF~20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 20.0,
+   "min": 169.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "QBBR0911169",
+   "id": "QBBR0911169",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "min": 129.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "SHEINBAE20OFF",
+   "id": "SHEINBAE20OFF~20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "min": 400.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "SHEINCLEO",
+   "id": "SHEINCLEO~20",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "min": 0,
+   "boundary": "inclusive",
+   "note": "O mesmo código dá 15% acima de R$ 300,00 ou 20% sem mínimo.",
+   "code": "SHEINIZA",
+   "id": "SHEINIZA~20",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "cap": 200.0,
+   "min": 0,
+   "boundary": "inclusive",
+   "note": "O mesmo código dá 15% acima de R$ 300,00 ou 20% sem mínimo.",
+   "code": "SHEINRAFA",
+   "id": "SHEINRAFA~20",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "site",
+   "min": 0,
+   "boundary": "inclusive",
+   "note": "O mesmo código dá 15% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEINXGAWXART",
+   "id": "SHEINXGAWXART~20",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "k": "site",
+   "code": "BR15APP",
+   "id": "BR15APP~15",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 15.0,
+   "min": 100.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "BR365",
+   "id": "BR365",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "min": 79.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "COZYPIXIES15OFF",
+   "id": "COZYPIXIES15OFF~15",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 15.0,
+   "min": 100.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "Cuponomia152026",
+   "id": "Cuponomia152026",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "k": "site",
+   "code": "CuponomiaONLY2026",
+   "id": "CuponomiaONLY2026~15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 15,
+   "min": 280.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "MOTFBR15OFF",
+   "id": "MOTFBR15OFF~15",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 15,
+   "min": 300.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "cap": 200.0,
+   "note": "O mesmo código dá 15% acima de R$ 300,00 ou 20% sem mínimo.",
+   "code": "SHEINEG",
+   "id": "SHEINEG~15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "min": 0,
+   "boundary": "inclusive",
+   "k": "site",
+   "note": "O mesmo código dá 15% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEINGOL",
+   "id": "SHEINGOL~15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "min": 0,
+   "boundary": "inclusive",
+   "k": "site",
+   "note": "O mesmo código dá 15% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEINLUD",
+   "id": "SHEINLUD~15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "min": 300.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "cap": 200.0,
+   "note": "O mesmo código dá 15% acima de R$ 300,00 ou 20% sem mínimo.",
+   "code": "SHEINRAFA",
+   "id": "SHEINRAFA~15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "min": 0,
+   "boundary": "inclusive",
+   "k": "site",
+   "note": "O mesmo código dá 15% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEINXGAWXART",
+   "id": "SHEINXGAWXART~15",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "k": "site",
+   "code": "AMANDACADA10",
+   "id": "AMANDACADA10~10",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 10,
+   "min": 0,
+   "boundary": "inclusive",
+   "k": "site",
+   "note": "O mesmo código dá 10% sem mínimo ou 20% sem mínimo.",
+   "code": "ANITTAMODA",
+   "id": "ANITTAMODA~10",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "min": 0,
+   "boundary": "inclusive",
+   "k": "site",
+   "cap": 200.0,
+   "note": "O mesmo código dá 10% sem mínimo ou 20% sem mínimo.",
+   "code": "LARIEANDRE",
+   "id": "LARIEANDRE~10",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "min": 0,
+   "boundary": "inclusive",
+   "k": "site",
+   "note": "O mesmo código dá 10% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEIN25BH",
+   "id": "SHEIN25BH~10",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "min": 399.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "cap": 200.0,
+   "note": "O mesmo código dá 10% acima de R$ 399,00 ou 20% sem mínimo.",
+   "code": "SHEINCCXP",
+   "id": "SHEINCCXP~10",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "min": 0,
+   "boundary": "inclusive",
+   "k": "site",
+   "cap": 200.0,
+   "note": "O mesmo código dá 10% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEINFLORIPA",
+   "id": "SHEINFLORIPA~10",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "min": 0,
+   "boundary": "inclusive",
+   "k": "site",
+   "cap": 200.0,
+   "note": "O mesmo código dá 10% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEINGIO",
+   "id": "SHEINGIO~10",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "min": 0,
+   "boundary": "inclusive",
+   "k": "site",
+   "cap": 200.0,
+   "note": "O mesmo código dá 10% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEINGI",
+   "id": "SHEINGI~10",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "min": 0,
+   "boundary": "inclusive",
+   "k": "site",
+   "cap": 200.0,
+   "note": "O mesmo código dá 10% sem mínimo ou 20% sem mínimo.",
+   "code": "SHEINLORE",
+   "id": "SHEINLORE~10",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 30.0,
+   "min": 99.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Casa",
+   "code": "TUDO5",
+   "id": "TUDO5",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "min": 129.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Moda praia",
+   "code": "SWIMCHICCIA20OFF",
+   "id": "SWIMCHICCIA20OFF~20",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  }
+ ],
+ "review": null,
+ "pages": [
+  "cuponomia",
+  "thiago",
+  "meliuz"
+ ],
+ "status": {
+  "cuponomia": "ok: 35 cupons",
+  "thiago": "ok: 24 cupons",
+  "meliuz": "ok: 25 cupons"
+ }
+}
