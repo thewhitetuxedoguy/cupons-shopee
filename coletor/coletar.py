@@ -82,6 +82,12 @@ CATEGORIAS_ML = [
                            r"(?:%|OFF|off)\s+em\s+(?!compras|pedidos|todo|toda|qualquer|itens\s+de|produtos\s+de)[A-ZÀ-Ú][\w&'-]*(?:\s+[A-ZÀ-Ú][\w&'-]*)*\s+no\s+(?:Mercado\s+Livre|Meli)"),
 ]
 
+CATEGORIAS_SEPHORA = [
+    ("Primeira compra", r"primeira\s+compra|primeiro\s+pedido|novos?\s+clientes?|1\s+uso\s+por\s+CPF"),
+    ("Só no app", r"s[óo]\s+no\s+app|somente\s+(?:no\s+)?(?:app|aplicativo)|\bno\s+(?:novo\s+)?app\b|compras?\s+(?:pelo|no)\s+app"),
+    ("Itens selecionados", r"(?:produtos|itens|marcas)\s+(?:\w+\s+){0,3}selecionad|lista\s+selecionada|da\s+marca|\blaneige\b|l['’]or[ée]al|marcas\s+de\s+luxo"),
+]
+
 CATEGORIAS_ALI = [
     ("Novos usuários", r"novos?\s+(?:usu[áa]rios?|clientes?)|primeira\s+compra|primeiro\s+pedido"),
     ("Choice", r"\bchoice\b"),
@@ -153,6 +159,23 @@ LOJAS = {
         "faixas": True,           # "R$ 12 acima de R$ 95, R$ 25 acima de R$ 200..." vira uma oferta por nível
         "codigo_curto": True,     # o AliExpress usa códigos de 4 letras, como TDP1
     },
+}
+LOJAS["sephora"] = {
+    "nome": "Sephora",
+    "pagina": "sephora.html",
+    "dados": "dados-sephora.json",
+    "fontes": {
+        "thiago": ["Thiago Rodrigo", "https://thiagorodrigo.com.br/cupom-desconto-sephora"],
+        "meliuz": ["Méliuz", "https://www.meliuz.com.br/desconto/cupom-sephora"],
+        "promobit": ["Promobit", "https://www.promobit.com.br/cupons/loja/sephora/"],
+    },
+    "categorias": CATEGORIAS_SEPHORA,
+    "outras": r"casas\s+bahia|\btemu\b|amazon|magalu|magazine\s+luiza|mercado\s+livre|shopee|shein|aliexpress|americanas|botic[áa]rio|natura\b|[ée]poca\s+cosm|beleza\s+na\s+web",
+    "regras": "As regras de cada cupom aparecem no carrinho da Sephora.",
+    "codigos_mistos": False,
+    "faixas": True,               # "R$ 50 em pedidos de R$ 299 ou mais e R$ 100 a partir de R$ 399"
+    "primeira_categoria": True,   # "primeira compra no app" fica em Primeira compra, não no site todo
+    "sem_brinde": True,           # cupom de brinde ou amostra não é desconto
 }
 LOJA = FONTES = CATEGORIAS = OUTRAS_LOJAS = SAIDA = DADOS = None
 
@@ -328,7 +351,7 @@ def analisar_bloco(texto):
             o["cash"] = valor(mo.group(1)) / 100
     if o.get("k") != "cash":
         achadas = [nome for nome, rx in CATEGORIAS if re.search(rx, t2, re.I)]
-        if LOJA and LOJA["faixas"] and len(achadas) > 1:
+        if LOJA and LOJA["faixas"] and len(achadas) > 1 and not LOJA.get("primeira_categoria"):
             achadas = []  # "Moda, Beleza, Casa e mais" é o site todo, não uma categoria
         if achadas:
             o["k"], o["cat"] = "cat", achadas[0]
@@ -494,6 +517,8 @@ def ofertas_da_fonte(chave, pagina):
             print("   [bloco]", cod, "expirado" if (exp_secao or EXPIRADO.search(txt)) else "", "|", txt[:260])
         if exp_secao or EXPIRADO.search(txt):
             continue
+        if LOJA.get("sem_brinde") and re.search(r"brindes?|amostras?|miniaturas?|n[ée]cessaire", txt, re.I):
+            continue
         if OUTRAS_LOJAS.search(txt) and not re.search(LOJA.get("marca", LOJA["chave"]), txt, re.I):
             continue
         for o in (faixas(txt, inf) if LOJA["faixas"] else [dict(inf)]):
@@ -519,7 +544,7 @@ def ofertas_da_fonte(chave, pagina):
 RX_PCT = re.compile(r"(\d{1,2})\s*%(?!\s*(?:de\s+)?cashback)", re.I)
 RX_SEM_MIN = re.compile(r"sem\s+(?:valor\s+)?m[ií]nimo", re.I)
 RX_MIN = re.compile(r"(acima\s+de|a\s+partir\s+de)\s*R\$\s*" + NUM, re.I)
-RX_REAIS_FAIXA = re.compile(r"R\$\s*" + NUM + r"\s*(?:OFF\s*)?(?:de\s+(?:desconto|economia|abatimento)\s*)?(?:(?:em|nas?)\s+(?:compras|itens|pedidos)\s+)?(acima\s+de|a\s+partir\s+de)\s*R\$\s*" + NUM, re.I)
+RX_REAIS_FAIXA = re.compile(r"R\$\s*" + NUM + r"\s*(?:OFF\s*)?(?:de\s+(?:desconto|economia|abatimento)\s*)?(?:(?:em|nas?)\s+(?:compras|itens|pedidos)\s+)?(acima\s+de|a\s+partir\s+de|(?<=pedidos\s)de|(?<=compras\s)de)\s*R\$\s*" + NUM, re.I)
 
 
 def faixas(txt, inf):
@@ -533,7 +558,7 @@ def faixas(txt, inf):
     if base.get("pct") is not None and base["pct"] >= 50:
         return []  # "até 90% OFF" é promoção de produtos, não desconto do cupom
     # níveis em reais: "R$ 9 acima de R$ 99, R$ 18 acima de R$ 169 ou R$ 30 a partir de R$ 249"
-    reais = [(valor(m.group(1)), valor(m.group(3)), "inclusive" if "partir" in m.group(2).lower() else "exclusive")
+    reais = [(valor(m.group(1)), valor(m.group(3)), "exclusive" if "acima" in m.group(2).lower() else "inclusive")
              for m in RX_REAIS_FAIXA.finditer(t)]
     if len({r[0] for r in reais}) >= 2:
         saida = []

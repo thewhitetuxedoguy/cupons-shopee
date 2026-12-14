@@ -103,3 +103,15 @@ assert por["TDP3"]["off"] == 45 and por["TDP3"]["min"] == 350
 assert por["BRAE9"]["min"] == 4400 and por["BRAE9"]["off"] == 500
 assert "AliExpress" in open(coletar.SAIDA, encoding="utf-8").read()
 print("ok")
+
+# ---- Sephora: níveis em "pedidos de R$ X ou mais", primeira compra e app, brindes fora ----
+coletar.ativar("sephora")
+t = "Compre produtos da marca e garanta desconto de R$ 50 em pedidos de R$ 299 ou mais e R$ 100 a partir de R$ 399 na Sephora. Cupom LANEIGE50"
+niv = coletar.faixas(t, coletar.analisar_bloco(t))
+assert [(o["off"], o["min"]) for o in niv] == [(50, 299), (100, 399)] and niv[0]["cat"] == "Itens selecionados", niv
+o = coletar.analisar_bloco("Cupom Sephora no app com 10% OFF APPSEPHORA10. Ganhe 10% de desconto na primeira compra do novo App.")
+assert o["cat"] == "Primeira compra", o
+pag = "<html><body><div><p>Garanta 5% de desconto com cupom Sephora MEUBRINDE</p><p>Miniatura de luxo de brinde em compras a partir de R$349.</p></div><div><p>R$40 OFF com cupom Sephora MELIUZ40</p><p>R$40 OFF nas compras do site acima de R$429.</p></div></body></html>"
+ids = [o["id"] for o in coletar.ofertas_da_fonte("meliuz", pag)]
+assert ids == ["MELIUZ40"], ids
+print("sephora ok")
