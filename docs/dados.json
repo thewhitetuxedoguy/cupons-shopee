@@ -16,6 +16,10 @@
   "meliuz": [
    "Méliuz",
    "https://www.meliuz.com.br/desconto/cupom-shopee"
+  ],
+  "promobit": [
+   "Promobit",
+   "https://www.promobit.com.br/cupons/loja/shopee/"
   ]
  },
  "offers": [
@@ -77,6 +81,32 @@
     "thiago"
    ],
    "checked": "2026-12-14"
+  },
+  {
+   "off": 200.0,
+   "min": 1200.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "C0M3C0U200",
+   "id": "C0M3C0U200",
+   "src": [
+    "promobit"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 200.0,
+   "k": "site",
+   "code": "PR0M0B1TELETPB",
+   "id": "PR0M0B1TELETPB",
+   "src": [
+    "promobit"
+   ],
+   "checked": "2026-12-14",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "off": 100.0,
@@ -254,6 +284,19 @@
    "archiveReason": "Saiu das páginas consultadas"
   },
   {
+   "off": 40.0,
+   "min": 199.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "V0UCH3R002AF",
+   "id": "V0UCH3R002AF",
+   "src": [
+    "promobit"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
    "off": 35.0,
    "min": 170.0,
    "boundary": "inclusive",
@@ -321,6 +364,19 @@
    "checked": "2026-12-14"
   },
   {
+   "off": 30.0,
+   "min": 169.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "DESCONTO30AF",
+   "id": "DESCONTO30AF",
+   "src": [
+    "promobit"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
    "pct": 30,
    "min": 149.0,
    "boundary": "inclusive",
@@ -372,6 +428,32 @@
    "id": "MELIUZ10PB",
    "src": [
     "meliuz"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 20.0,
+   "min": 99.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "20B4CK99UP",
+   "id": "20B4CK99UP",
+   "src": [
+    "promobit"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
+  },
+  {
+   "off": 20.0,
+   "min": 99.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "AGORAVAI00AF",
+   "id": "AGORAVAI00AF",
+   "src": [
+    "promobit"
    ],
    "checked": "2026-12-14",
    "ends": null
@@ -525,6 +607,19 @@
    "ends": null,
    "listed": false,
    "archiveReason": "Saiu das páginas consultadas"
+  },
+  {
+   "off": 15.0,
+   "min": 75.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "15B4CK75UP",
+   "id": "15B4CK75UP",
+   "src": [
+    "promobit"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
   },
   {
    "off": 15.0,
@@ -796,6 +891,19 @@
    "ends": null,
    "listed": false,
    "archiveReason": "Saiu das páginas consultadas"
+  },
+  {
+   "off": 5.0,
+   "min": 25.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "5B4CK25UP",
+   "id": "5B4CK25UP",
+   "src": [
+    "promobit"
+   ],
+   "checked": "2026-12-14",
+   "ends": null
   },
   {
    "pct": 5,
@@ -1117,12 +1225,14 @@
  "pages": [
   "cuponomia",
   "thiago",
-  "meliuz"
+  "meliuz",
+  "promobit"
  ],
  "status": {
   "cuponomia": "ok: 28 cupons",
   "pelando": "falhou: não foi possível ler: HTTP Error 403: Forbidden",
   "thiago": "ok: 7 cupons",
-  "meliuz": "ok: 28 cupons"
+  "meliuz": "ok: 28 cupons",
+  "promobit": "ok: 8 cupons"
  }
 }
