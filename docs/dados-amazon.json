@@ -1,0 +1,734 @@
+{
+ "date": "2026-12-16",
+ "sources": {
+  "thiago": [
+   "Thiago Rodrigo",
+   "https://thiagorodrigo.com.br/cupom-desconto-amazon"
+  ],
+  "cuponomia": [
+   "Cuponomia",
+   "https://www.cuponomia.com.br/desconto/amazon"
+  ]
+ },
+ "offers": [
+  {
+   "off": 20.0,
+   "min": 60.0,
+   "boundary": "inclusive",
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "CHEGUEI20",
+   "id": "CHEGUEI20",
+   "src": [
+    "thiago",
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
+   "off": 250.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "SAMSUNG250",
+   "id": "SAMSUNG250",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "off": 70.0,
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "CHEGAPROAPP",
+   "id": "CHEGAPROAPP",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 60,
+   "k": "cat",
+   "cat": "Automotivo",
+   "code": "AUTOMOTIVOS",
+   "id": "AUTOMOTIVOS",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 60,
+   "k": "cat",
+   "cat": "Casa e cozinha",
+   "code": "CONSTRUAAPP",
+   "id": "CONSTRUAAPP",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 50.0,
+   "k": "cat",
+   "cat": "Assinantes Prime",
+   "code": "PRIMENATAL50",
+   "id": "PRIMENATAL50",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 50,
+   "min": 50.0,
+   "boundary": "inclusive",
+   "k": "cat",
+   "cat": "Mercado",
+   "code": "QUARTANOW",
+   "id": "QUARTANOW",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 40,
+   "k": "cat",
+   "cat": "Casa e cozinha",
+   "code": "CASANATAL40",
+   "id": "CASANATAL40",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 40,
+   "k": "cat",
+   "cat": "Mercado",
+   "code": "CURTENATAL",
+   "id": "CURTENATAL",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "k": "cat",
+   "cat": "Brinquedos e jogos",
+   "code": "BRINQUEDOS",
+   "id": "BRINQUEDOS",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "min": 10.0,
+   "boundary": "inclusive",
+   "k": "cat",
+   "cat": "Assinantes Prime",
+   "code": "COMBO30",
+   "id": "COMBO30",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "MALAPRIME",
+   "id": "MALAPRIME",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "NUPAY30OFF",
+   "id": "NUPAY30OFF",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "k": "cat",
+   "cat": "Papelaria e música",
+   "code": "PAPELARIAAPP",
+   "id": "PAPELARIAAPP",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "k": "cat",
+   "cat": "Moda e acessórios",
+   "code": "RELOGIOS",
+   "id": "RELOGIOS",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 25,
+   "k": "cat",
+   "cat": "Assinantes Prime",
+   "code": "25MODAPRIME",
+   "id": "25MODAPRIME",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 25,
+   "k": "cat",
+   "cat": "Esporte",
+   "code": "ESPORTES",
+   "id": "ESPORTES",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 25.0,
+   "min": 80.0,
+   "boundary": "inclusive",
+   "k": "cat",
+   "cat": "Assinantes Prime",
+   "code": "PRIMENATAL25",
+   "id": "PRIMENATAL25",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
+   "pct": 25,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "PRO200FF",
+   "id": "PRO200FF",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 25,
+   "min": 55.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Mercado",
+   "code": "QUINTANOW",
+   "id": "QUINTANOW",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 20.0,
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "20OFFAPP",
+   "id": "20OFFAPP",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "20PAGINA",
+   "id": "20PAGINA",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Brinquedos e jogos",
+   "code": "BRINK20",
+   "id": "BRINK20",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "min": 50.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "CARTAOLOVE20",
+   "id": "CARTAOLOVE20",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Brinquedos e jogos",
+   "code": "COLLECT20",
+   "id": "COLLECT20",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 20.0,
+   "min": 30.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "COMPRANOAPP",
+   "id": "COMPRANOAPP",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Eletrônicos",
+   "code": "ELETRONATAL",
+   "id": "ELETRONATAL",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "min": 120.0,
+   "boundary": "inclusive",
+   "cap": 30.0,
+   "k": "cat",
+   "cat": "Assinantes Prime",
+   "code": "ELO20PRIME",
+   "id": "ELO20PRIME",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Papelaria e música",
+   "code": "INSTRUMENTOS",
+   "id": "INSTRUMENTOS",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Moda e acessórios",
+   "code": "MODAPRIME20",
+   "id": "MODAPRIME20",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Moda e acessórios",
+   "code": "MODAPRIMEFEM",
+   "id": "MODAPRIMEFEM",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Mercado",
+   "code": "MONDELEZ",
+   "id": "MONDELEZ",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Esporte",
+   "code": "NADAR20",
+   "id": "NADAR20",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 20.0,
+   "min": 60.0,
+   "boundary": "inclusive",
+   "k": "cat",
+   "cat": "Assinantes Prime",
+   "code": "NATALPRIME20",
+   "id": "NATALPRIME20",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "NIVEA20",
+   "id": "NIVEA20",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 20.0,
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "PRIMEIRA20BF",
+   "id": "PRIMEIRA20BF",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 20,
+   "k": "cat",
+   "cat": "Esporte",
+   "code": "TENIS20",
+   "id": "TENIS20",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 20.0,
+   "min": 80.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "VEMNOAPP",
+   "id": "VEMNOAPP",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "k": "cat",
+   "cat": "Brinquedos e jogos",
+   "code": "15MARVEL",
+   "id": "15MARVEL",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 15,
+   "k": "cat",
+   "cat": "Assinantes Prime",
+   "code": "15OFFELETRO",
+   "id": "15OFFELETRO",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 15,
+   "min": 10.0,
+   "boundary": "inclusive",
+   "k": "cat",
+   "cat": "Assinantes Prime",
+   "code": "COMBO15",
+   "id": "COMBO15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 15,
+   "k": "cat",
+   "cat": "Papelaria e música",
+   "code": "DISCOSVINIL",
+   "id": "DISCOSVINIL",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 15,
+   "k": "cat",
+   "cat": "Mercado",
+   "code": "SNACKS15",
+   "id": "SNACKS15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "off": 10.0,
+   "k": "cat",
+   "cat": "Primeira compra",
+   "code": "10OFFAMAZON",
+   "id": "10OFFAMAZON",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 10,
+   "k": "cat",
+   "cat": "Forma de pagamento",
+   "code": "AMZCREDITO10",
+   "id": "AMZCREDITO10",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 10,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "BABY10",
+   "id": "BABY10",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 10,
+   "cap": 40.0,
+   "k": "cat",
+   "cat": "Forma de pagamento",
+   "code": "CARTAO10AMZ",
+   "id": "CARTAO10AMZ",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 10,
+   "k": "cat",
+   "cat": "Casa e cozinha",
+   "code": "COZINHANATAL",
+   "id": "COZINHANATAL",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  }
+ ],
+ "review": null,
+ "pages": [
+  "thiago",
+  "cuponomia"
+ ],
+ "status": {
+  "thiago": "ok: 17 cupons",
+  "cuponomia": "ok: 32 cupons"
+ }
+}
