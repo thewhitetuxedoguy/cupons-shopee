@@ -1087,6 +1087,8 @@ function summary(result,input){
    if(restricted)return wait('Confira o subtotal',hint);
   }
  }
+ if(!best && filter==='all' && !category && !DATA.offers.some(c=>c.k==='site'&&!removed(c,input.day)))
+  return wait('Nenhum cupom de uso geral hoje','Os cupons desta loja valem só para uma categoria ou um grupo de clientes, como Prime ou primeira compra. Toque em “+ Incluir uma categoria” para calcular.');
  if(!best){
   const boundary=result.rows.find(r=>r.state==='boundary');
   if(boundary)return wait('Confirme o valor mínimo',boundary.detail);

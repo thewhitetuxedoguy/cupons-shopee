@@ -1270,14 +1270,13 @@
  "pages": [
   "cuponomia",
   "thiago",
-  "meliuz",
-  "promobit"
+  "meliuz"
  ],
  "status": {
   "cuponomia": "ok: 28 cupons",
   "pelando": "falhou: não foi possível ler: HTTP Error 403: Forbidden",
   "thiago": "ok: 7 cupons",
   "meliuz": "ok: 33 cupons",
-  "promobit": "ok: 8 cupons"
+  "promobit": "falhou: não foi possível ler: HTTP Error 403: Forbidden"
  }
 }
