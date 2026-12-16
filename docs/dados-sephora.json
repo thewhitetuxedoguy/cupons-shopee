@@ -1,5 +1,5 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "sources": {
   "thiago": [
    "Thiago Rodrigo",
@@ -25,7 +25,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-16",
    "ends": null
   },
   {
@@ -36,7 +36,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-16",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -50,27 +50,10 @@
    "id": "APPSEPHORA10~10",
    "src": [
     "thiago",
-    "meliuz",
-    "promobit"
+    "meliuz"
    ],
-   "checked": "2026-12-14",
-   "ends": "2028-12-19",
-   "min": null,
-   "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
-  },
-  {
-   "pct": 10,
-   "k": "cat",
-   "cat": "Só no app",
-   "code": "APP10EXTRA",
-   "id": "APP10EXTRA~10",
-   "src": [
-    "meliuz",
-    "promobit"
-   ],
-   "checked": "2026-12-14",
-   "ends": "2026-12-31",
+   "checked": "2026-12-16",
+   "ends": null,
    "min": null,
    "boundary": "unknown",
    "note": "Teto do desconto não informado pelas fontes."
@@ -87,7 +70,7 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-16",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
@@ -103,7 +86,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-16",
    "ends": null
   },
   {
@@ -118,7 +101,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-16",
    "ends": null
   },
   {
@@ -132,8 +115,23 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-16",
    "ends": null
+  },
+  {
+   "pct": 10,
+   "k": "cat",
+   "cat": "Só no app",
+   "code": "APP10EXTRA",
+   "id": "APP10EXTRA~10",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
   },
   {
    "pct": 10,
@@ -144,7 +142,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-14",
+   "checked": "2026-12-16",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -154,12 +152,11 @@
  "review": null,
  "pages": [
   "thiago",
-  "meliuz",
-  "promobit"
+  "meliuz"
  ],
  "status": {
   "thiago": "ok: 4 cupons",
   "meliuz": "ok: 7 cupons",
-  "promobit": "ok: 2 cupons"
+  "promobit": "falhou: não foi possível ler: HTTP Error 403: Forbidden"
  }
 }
