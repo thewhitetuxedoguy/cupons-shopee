@@ -115,3 +115,22 @@ pag = "<html><body><div><p>Garanta 5% de desconto com cupom Sephora MEUBRINDE</p
 ids = [o["id"] for o in coletar.ofertas_da_fonte("meliuz", pag)]
 assert ids == ["MELIUZ40"], ids
 print("sephora ok")
+
+# ---- Amazon: títulos curtos do Thiago Rodrigo, Prime, primeira compra, categorias ----
+coletar.ativar("amazon")
+pag = ("<html><body>"
+       "<div><h3>Cupom de R$ 20 na Primeira Compra na Amazon</h3><p>Compre R$ 60 ou mais em seu primeiro pedido com a Amazon e tenha vinte reais a menos.</p><span>Cupom CHEGUEI20</span></div>"
+       "<div><h3>Cupom Amazon de Natal dá R$ 20 OFF para Membros Prime</h3><p>Garanta a economia em compras a partir de R$ 60. Somente para membros Amazon Prime.</p><span>Cupom NATALPRIME20</span></div>"
+       "<div><h3>20% OFF</h3><p>Economize 20% aplicando cupom Amazon 20% de desconto em Raquetes de Tênis.</p><span>TENIS20</span></div>"
+       "<div><h3>Até 60% em Achados Aleatórios da Amazon</h3><p>Promoção Relâmpago Ver Cupom na Amazon</p></div>"
+       "<div><h3>R$ 1.000 de volta na Amazon</h3><p>iPhone com R$ 1.000 de volta. Cupom DEVOLTA1000</p></div>"
+       "<div><h3>10% OFF</h3><p>10% de desconto no Mercado Livre com cupom MELIDEZ10</p></div>"
+       "</body></html>")
+por = {o["id"]: o for o in coletar.ofertas_da_fonte("thiago", pag)}
+print(sorted(por))
+assert por["CHEGUEI20"]["off"] == 20 and por["CHEGUEI20"]["min"] == 60 and por["CHEGUEI20"]["cat"] == "Primeira compra", por["CHEGUEI20"]
+assert por["NATALPRIME20"]["cat"] == "Assinantes Prime" and por["NATALPRIME20"]["min"] == 60
+assert por["TENIS20"]["cat"] == "Esporte"
+assert "DEVOLTA1000" not in por and "MELIDEZ10" not in por
+assert "Amazon" in coletar.gerar_pagina({"date": "2026-12-16", "sources": coletar.FONTES, "offers": [], "review": None, "pages": [], "status": {}})
+print("amazon ok")

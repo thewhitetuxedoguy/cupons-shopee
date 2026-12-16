@@ -37,6 +37,7 @@ PALAVRAS_NAO_CODIGO = {
     "SHEIN", "SHEGLAM", "RIACHUELO", "ROMWE",
     "MERCADO", "LIVRE", "MERCADOLIVRE", "MELI", "MELIPLUS",
     "ALIEXPRESS", "CHOICE",
+    "AMAZON", "AMAZONPRIME", "KINDLE", "ALEXA",
 }
 SECAO_EXPIRADA = re.compile(r"^(cupons?|ofertas?|c[óo]digos?|promo[çc][õo]es)\s+(expirad|encerrad|vencid|esgotad)", re.I)
 EXPIRADO = re.compile(r"expirad|esgotad|encerrad|vencid|indispon[ií]vel", re.I)
@@ -91,6 +92,27 @@ CATEGORIAS_SEPHORA = [
 CATEGORIAS_ALI = [
     ("Novos usuários", r"novos?\s+(?:usu[áa]rios?|clientes?)|primeira\s+compra|primeiro\s+pedido"),
     ("Choice", r"\bchoice\b"),
+]
+
+CATEGORIAS_AMAZON = [
+    # condições da conta ou do pedido vêm antes das categorias de produto
+    ("Primeira compra", r"primeira\s+compra|primeiro\s+pedido|novos?\s+clientes?|1[ªa]\s+compra|primeiro\s+pagamento"),
+    ("Assinantes Prime", r"\bprime\b"),
+    ("Só no app", r"s[óo]\s+no\s+app|somente\s+(?:no\s+)?(?:app|aplicativo)|exclusivo\s+(?:no|do|para\s+o)\s+app|\bpelo\s+app\b|\bno\s+app\b|aplicativo\s+da\s+amazon"),
+    ("Forma de pagamento", r"cart[ãa]o\s+(?:de\s+cr[ée]dito\s+)?amazon|\bnupay\b|cart[ãa]o\s+elo|\belo\b|linha\s+de\s+cr[ée]dito|pagamento\s+(?:via|com|no)\s+pix|\bpix\b"),
+    ("Mercado", r"amazon\s+now|supermercado|\bmercado\b(?!\s+livre)|alimentos?|bebidas?|snacks?|frutas?|verduras?|mondelez|smirnoff"),
+    ("Livros", r"\blivros?\b|\bkindle\b|e-?books?|\bhqs?\b|mang[áa]s?\b"),
+    ("Brinquedos e jogos", r"brinquedos?|\bjogos?\b|colecion[áa]ve|\bgames?\b|videogame|playstation|\bxbox\b|nintendo"),
+    ("Esporte", r"esporte|esportiv|nata[çc][ãa]o|\bnadar\b|raquete|bicicleta|\bbikes?\b|fitness|academia|camping"),
+    ("Moda e acessórios", r"\bmoda\b|roupas?|lingerie|cal[çc]ados?|t[êe]nis\b(?!\s+de\s+mesa)|bolsas?|carteiras?|rel[óo]gios?|malas?\b|joias?|[óo]culos"),
+    ("Beleza", r"beleza|maquiagem|perfum|cosm[ée]tic|cabelo|skin\s*care|dermocosm"),
+    ("Eletrônicos", r"eletr[ôo]nic|eletrodom[ée]stic|eletroport[áa]te|\btech\b|tecnologia|c[âa]meras?|fotografia|\bfoto\b|inform[áa]tica|computador|notebook|celular|smartphone|iphone|\becho\b|alexa|fones?\b|\btvs?\b"),
+    ("Casa e cozinha", r"\bcasa\b|cozinha|decora[çc]|natalin|presente[áa]ve|cama\b|banho\b|limpeza|organiza[çc]|ventila|panelas?|utens[íi]lios|constru[çc]|ferramentas?|reforma|jardim|m[óo]ve(?:l|is)"),
+    ("Automotivo", r"automotiv|\bcarros?\b|\bmotos?\b|pneus?|pe[çc]as\s+automotivas"),
+    ("Bebês e pets", r"\bbeb[êe]s?\b|fraldas?|\bbaby\b|\bpets?\b|ra[çc][ãa]o\b"),
+    ("Papelaria e música", r"papelaria|escolar|volta\s+[àa]s\s+aulas|instrumentos?|musica(?:is|l)|discos?\s+de\s+vinil|\bvinil\b"),
+    # marca, produto ou lista: não vale para o site todo
+    ("Itens selecionados", r"selecionad|participantes|eleg[íi]ve|\bda\s+marca\b|\bmarvel\b|samsung|nivea|l['’]or[ée]al|k[ée]rastase|\bcombo\b|compre\s+\d+|\bem\s+(?:um|1)\s+(?:item|produto)|lan[çc]amento"),
 ]
 
 # Cada loja tem a própria página, os próprios dados e as próprias fontes.
@@ -176,6 +198,23 @@ LOJAS["sephora"] = {
     "faixas": True,               # "R$ 50 em pedidos de R$ 299 ou mais e R$ 100 a partir de R$ 399"
     "primeira_categoria": True,   # "primeira compra no app" fica em Primeira compra, não no site todo
     "sem_brinde": True,           # cupom de brinde ou amostra não é desconto
+}
+LOJAS["amazon"] = {
+    "nome": "Amazon",
+    "pagina": "amazon.html",
+    "dados": "dados-amazon.json",
+    "fontes": {
+        "thiago": ["Thiago Rodrigo", "https://thiagorodrigo.com.br/cupom-desconto-amazon"],
+        "cuponomia": ["Cuponomia", "https://www.cuponomia.com.br/desconto/amazon"],
+        # Méliuz ficou de fora: na Amazon só mostra palavras como PEGUEAQUI e CUPOMNOLINK, não códigos.
+        # Promobit ficou de fora: na Amazon os cupons vêm sem código (o desconto entra pelo link).
+    },
+    "categorias": CATEGORIAS_AMAZON,
+    "outras": r"casas\s+bahia|\btemu\b|aliexpress|magalu|magazine\s+luiza|mercado\s+livre|\bmeli\b|shopee|shein|americanas|sephora",
+    "regras": "As regras de cada cupom aparecem no carrinho da Amazon, depois de aplicar o código.",
+    "codigos_mistos": False,
+    "faixas": False,
+    "titulo_curto": True,   # "15% em Marvel e Geek" e "Cupom de R$ 20 na Primeira Compra" (Thiago Rodrigo)
 }
 LOJA = FONTES = CATEGORIAS = OUTRAS_LOJAS = SAIDA = DADOS = None
 
@@ -315,6 +354,10 @@ def analisar_bloco(texto):
          or re.search(r"(?:economi[az]\w*|desconto(?:\s+\w+)?)\s+(?:de\s+)?R\$\s*" + NUM, sem_teto, re.I))
     p = re.search(r"(\d{1,2})\s*%\s*(?:OFF|de\s+desconto|de\s+economia|a\s+menos)", t2, re.I)
     c = re.search(r"(\d{1,3})\s*%\s*(?:de\s+)?(?:cashback|de\s+volta|em\s+moedas|moedas)", t2, re.I)
+    if not m and not p and LOJA and LOJA.get("titulo_curto"):
+        m = re.search(r"\bcupom\s+(?:\w+\s+){0,2}de\s+R\$\s*" + NUM + r"(?!\s*(?:ou\s+mais|em\s+compras))", sem_teto, re.I)
+        if not m:
+            p = re.search(r"(?<![Aa]t[ée]\s)(?<![\d,])(\d{1,2})\s*%\s+em\s+", t2)
     if m:
         o["off"] = valor(m.group(1))
     elif p:
