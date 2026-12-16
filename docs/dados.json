@@ -69,20 +69,6 @@
    "ends": null
   },
   {
-   "off": 20.0,
-   "min": 60.0,
-   "boundary": "inclusive",
-   "k": "site",
-   "code": "N4T4LM41SF3L1Z",
-   "id": "N4T4LM41SF3L1Z",
-   "src": [
-    "thiago",
-    "meliuz"
-   ],
-   "checked": "2026-12-16",
-   "ends": null
-  },
-  {
    "off": 15.0,
    "min": 75.0,
    "boundary": "inclusive",
@@ -382,14 +368,13 @@
    "boundary": "exclusive",
    "cap": 45.0,
    "k": "site",
-   "ends": "2026-12-13",
-   "endsNote": "Cupom da campanha 12.12, com prazo estimado até 13/12.",
    "code": "CUPONOMIA1212PB",
    "id": "CUPONOMIA1212PB",
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-16"
+   "checked": "2026-12-16",
+   "ends": null
   },
   {
    "off": 30.0,
@@ -502,6 +487,19 @@
   },
   {
    "off": 20.0,
+   "min": 60.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "BR1ND3F3L1Z",
+   "id": "BR1ND3F3L1Z",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
+   "off": 20.0,
    "k": "site",
    "code": "BRASIL20",
    "id": "BRASIL20",
@@ -552,7 +550,9 @@
     "cuponomia"
    ],
    "checked": "2026-12-16",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 20.0,
@@ -565,7 +565,9 @@
     "cuponomia"
    ],
    "checked": "2026-12-16",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 20.0,
@@ -593,7 +595,9 @@
     "cuponomia"
    ],
    "checked": "2026-12-16",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 20,
@@ -651,6 +655,19 @@
    "ends": null,
    "listed": false,
    "archiveReason": "Saiu das páginas consultadas"
+  },
+  {
+   "off": 20.0,
+   "min": 60.0,
+   "boundary": "inclusive",
+   "k": "site",
+   "code": "N4T4LM41SF3L1Z",
+   "id": "N4T4LM41SF3L1Z",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
   },
   {
    "off": 15.0,
@@ -715,7 +732,9 @@
     "cuponomia"
    ],
    "checked": "2026-12-16",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 15.0,
@@ -728,7 +747,9 @@
     "cuponomia"
    ],
    "checked": "2026-12-16",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 15.0,
@@ -783,7 +804,9 @@
     "cuponomia"
    ],
    "checked": "2026-12-16",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 10.0,
@@ -837,7 +860,9 @@
     "cuponomia"
    ],
    "checked": "2026-12-16",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 10.0,
@@ -1270,13 +1295,14 @@
  "pages": [
   "cuponomia",
   "thiago",
-  "meliuz"
+  "meliuz",
+  "promobit"
  ],
  "status": {
-  "cuponomia": "ok: 28 cupons",
+  "cuponomia": "ok: 21 cupons",
   "pelando": "falhou: não foi possível ler: HTTP Error 403: Forbidden",
   "thiago": "ok: 7 cupons",
   "meliuz": "ok: 33 cupons",
-  "promobit": "falhou: não foi possível ler: HTTP Error 403: Forbidden"
+  "promobit": "ok: 8 cupons"
  }
 }

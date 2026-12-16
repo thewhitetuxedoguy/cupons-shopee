@@ -12,6 +12,20 @@
  },
  "offers": [
   {
+   "pct": 15,
+   "k": "site",
+   "code": "POTTER15",
+   "id": "POTTER15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
    "off": 20.0,
    "min": 60.0,
    "boundary": "inclusive",
@@ -729,6 +743,6 @@
  ],
  "status": {
   "thiago": "ok: 17 cupons",
-  "cuponomia": "ok: 32 cupons"
+  "cuponomia": "ok: 33 cupons"
  }
 }

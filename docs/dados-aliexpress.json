@@ -156,6 +156,20 @@
    "ends": null
   },
   {
+   "off": 245.0,
+   "min": 1882.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "SNBR43",
+   "id": "SNBR43",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
    "off": 205.0,
    "min": 1250.0,
    "boundary": "inclusive",
@@ -198,6 +212,20 @@
    "ends": null
   },
   {
+   "off": 143.0,
+   "min": 1135.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "SNBR25",
+   "id": "SNBR25",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
    "off": 100.0,
    "min": 600.0,
    "boundary": "exclusive",
@@ -226,6 +254,20 @@
    "ends": null
   },
   {
+   "off": 80.0,
+   "min": 622.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "SNBR14",
+   "id": "SNBR14",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
    "off": 45.0,
    "min": 350.0,
    "boundary": "exclusive",
@@ -240,33 +282,18 @@
    "ends": null
   },
   {
-   "off": 43.0,
-   "min": 250.0,
+   "off": 40.0,
+   "min": 319.0,
    "boundary": "exclusive",
    "k": "site",
-   "code": "AFFBF03",
-   "id": "AFFBF03",
+   "code": "SNBR07",
+   "id": "SNBR07",
    "src": [
     "cuponomia",
     "meliuz"
    ],
    "checked": "2026-12-16",
    "ends": null
-  },
-  {
-   "off": 30.0,
-   "min": 180.0,
-   "boundary": "exclusive",
-   "k": "site",
-   "code": "AFFBF02",
-   "id": "AFFBF02",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "checked": "2026-12-16",
-   "ends": null,
-   "note": "As fontes descrevem o benefício de jeitos diferentes. Confira no app."
   },
   {
    "off": 29.0,
@@ -303,6 +330,20 @@
    "k": "site",
    "code": "AFFBF01",
    "id": "AFFBF01",
+   "src": [
+    "cuponomia",
+    "meliuz"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
+   "off": 17.0,
+   "min": 125.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "SNBR03",
+   "id": "SNBR03",
    "src": [
     "cuponomia",
     "meliuz"
@@ -592,19 +633,6 @@
    "boundary": "unknown"
   },
   {
-   "off": 245.0,
-   "min": 1882.0,
-   "boundary": "exclusive",
-   "k": "site",
-   "code": "SNBR43",
-   "id": "SNBR43",
-   "src": [
-    "cuponomia"
-   ],
-   "checked": "2026-12-16",
-   "ends": null
-  },
-  {
    "off": 220.0,
    "min": 1695.0,
    "boundary": "inclusive",
@@ -641,19 +669,6 @@
    "id": "WRBR30~R170",
    "src": [
     "thiago"
-   ],
-   "checked": "2026-12-16",
-   "ends": null
-  },
-  {
-   "off": 143.0,
-   "min": 1135.0,
-   "boundary": "exclusive",
-   "k": "site",
-   "code": "SNBR25",
-   "id": "SNBR25",
-   "src": [
-    "cuponomia"
    ],
    "checked": "2026-12-16",
    "ends": null
@@ -721,19 +736,6 @@
    "id": "WRBR30~R86",
    "src": [
     "thiago"
-   ],
-   "checked": "2026-12-16",
-   "ends": null
-  },
-  {
-   "off": 80.0,
-   "min": 622.0,
-   "boundary": "exclusive",
-   "k": "site",
-   "code": "SNBR14",
-   "id": "SNBR14",
-   "src": [
-    "cuponomia"
    ],
    "checked": "2026-12-16",
    "ends": null
@@ -819,6 +821,19 @@
    "ends": null
   },
   {
+   "off": 43.0,
+   "min": 250.0,
+   "boundary": "exclusive",
+   "k": "site",
+   "code": "AFFBF03",
+   "id": "AFFBF03",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-16",
+   "ends": null
+  },
+  {
    "k": "site",
    "off": 40.0,
    "min": 325.0,
@@ -828,19 +843,6 @@
    "id": "CWBR02~R40",
    "src": [
     "thiago"
-   ],
-   "checked": "2026-12-16",
-   "ends": null
-  },
-  {
-   "off": 40.0,
-   "min": 319.0,
-   "boundary": "exclusive",
-   "k": "site",
-   "code": "SNBR07",
-   "id": "SNBR07",
-   "src": [
-    "cuponomia"
    ],
    "checked": "2026-12-16",
    "ends": null
@@ -883,7 +885,9 @@
     "meliuz"
    ],
    "checked": "2026-12-16",
-   "ends": null
+   "ends": null,
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "k": "site",
@@ -901,11 +905,11 @@
   },
   {
    "off": 30.0,
-   "min": 170.0,
+   "min": 180.0,
    "boundary": "exclusive",
    "k": "site",
-   "code": "CUPONOMIAAE01",
-   "id": "CUPONOMIAAE01",
+   "code": "AFFBF02",
+   "id": "AFFBF02",
    "src": [
     "cuponomia"
    ],
@@ -913,12 +917,12 @@
    "ends": null
   },
   {
-   "off": 17.0,
-   "min": 125.0,
+   "off": 30.0,
+   "min": 170.0,
    "boundary": "exclusive",
    "k": "site",
-   "code": "SNBR03",
-   "id": "SNBR03",
+   "code": "CUPONOMIAAE01",
+   "id": "CUPONOMIAAE01",
    "src": [
     "cuponomia"
    ],
@@ -1048,6 +1052,6 @@
  "status": {
   "cuponomia": "ok: 38 cupons",
   "thiago": "ok: 38 cupons",
-  "meliuz": "ok: 29 cupons"
+  "meliuz": "ok: 31 cupons"
  }
 }
