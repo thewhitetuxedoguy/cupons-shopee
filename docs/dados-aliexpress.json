@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "sources": {
   "cuponomia": [
    "Cuponomia",
@@ -27,7 +27,7 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "note": "As fontes divergem sobre o valor mínimo. Confira no app."
   },
@@ -43,7 +43,7 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "note": "As fontes divergem sobre o valor mínimo. Confira no app."
   },
@@ -59,7 +59,7 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "note": "As fontes divergem sobre o valor mínimo. Confira no app."
   },
@@ -75,7 +75,7 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -90,7 +90,7 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -104,7 +104,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -118,7 +118,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -132,7 +132,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -146,7 +146,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -160,7 +160,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -174,7 +174,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -188,7 +188,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -202,7 +202,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -216,7 +216,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -230,7 +230,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -244,7 +244,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -258,7 +258,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -272,7 +272,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -286,7 +286,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "note": "As fontes descrevem o benefício de jeitos diferentes. Confira no app."
   },
@@ -301,7 +301,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "note": "As fontes descrevem o benefício de jeitos diferentes. Confira no app."
   },
@@ -316,7 +316,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -330,7 +330,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -344,7 +344,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -358,7 +358,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -372,7 +372,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -383,7 +383,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -399,7 +399,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -412,7 +412,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -425,7 +425,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -436,7 +436,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -452,7 +452,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -463,7 +463,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -478,7 +478,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -489,7 +489,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -504,7 +504,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -517,7 +517,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -530,7 +530,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -544,7 +544,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -557,7 +557,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -568,7 +568,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -581,7 +581,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -596,7 +596,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -609,7 +609,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -620,7 +620,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -633,7 +633,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -648,7 +648,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -662,7 +662,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -673,7 +673,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -689,7 +689,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -700,7 +700,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -715,7 +715,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -729,7 +729,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -742,7 +742,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -756,7 +756,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -769,7 +769,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -783,7 +783,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -796,7 +796,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -809,7 +809,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -823,7 +823,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -837,7 +837,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -851,7 +851,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -865,7 +865,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -878,7 +878,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -892,7 +892,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -906,7 +906,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -920,7 +920,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -935,7 +935,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -949,7 +949,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -963,7 +963,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   },
   {
@@ -978,7 +978,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "ends": null
   }
  ],
