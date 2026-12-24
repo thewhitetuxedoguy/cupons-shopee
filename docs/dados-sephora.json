@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "sources": {
   "thiago": [
    "Thiago Rodrigo",
@@ -25,7 +25,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "ends": null
   },
   {
@@ -36,7 +36,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -50,7 +50,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -66,27 +66,25 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "ends": null,
    "min": null,
    "boundary": "unknown",
    "note": "Teto do desconto não informado pelas fontes."
   },
   {
-   "pct": 10,
-   "min": 99.0,
-   "boundary": "exclusive",
+   "off": 399.0,
    "k": "cat",
    "cat": "Itens selecionados",
-   "code": "SEPHORA10",
-   "id": "SEPHORA10~10",
+   "code": "KERASTASE",
+   "id": "KERASTASE",
    "src": [
-    "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "ends": null,
-   "note": "Teto do desconto não informado pelas fontes."
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "k": "cat",
@@ -100,7 +98,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "ends": null
   },
   {
@@ -115,7 +113,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "ends": null
   },
   {
@@ -129,7 +127,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "ends": null
   },
   {
@@ -141,7 +139,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -156,10 +154,25 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "ends": null,
    "min": null,
    "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 10,
+   "min": 99.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "SEPHORA10",
+   "id": "SEPHORA10~10",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-24",
+   "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   }
  ],
