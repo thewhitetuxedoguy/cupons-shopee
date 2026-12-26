@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "sources": {
   "thiago": [
    "Thiago Rodrigo",
@@ -19,7 +19,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -37,7 +37,7 @@
     "thiago",
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null
   },
   {
@@ -50,7 +50,7 @@
     "thiago",
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -65,7 +65,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -79,7 +79,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -93,7 +93,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -108,7 +108,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -123,7 +123,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -139,7 +139,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
@@ -152,7 +152,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -167,7 +167,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -182,7 +182,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -196,7 +196,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -213,7 +213,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
@@ -226,7 +226,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -241,7 +241,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -256,7 +256,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -271,7 +271,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -286,7 +286,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -301,7 +301,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -318,7 +318,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null
   },
   {
@@ -330,7 +330,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -347,7 +347,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
@@ -360,7 +360,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -374,7 +374,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -389,7 +389,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -406,7 +406,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
@@ -421,7 +421,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null
   },
   {
@@ -433,7 +433,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -451,7 +451,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null
   },
   {
@@ -463,7 +463,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -478,7 +478,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -493,7 +493,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -508,7 +508,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -523,7 +523,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -540,7 +540,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null
   },
   {
@@ -552,7 +552,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -567,7 +567,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -584,7 +584,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null
   },
   {
@@ -596,7 +596,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -611,7 +611,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -628,7 +628,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
@@ -641,7 +641,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -656,7 +656,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -671,7 +671,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -686,7 +686,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -700,7 +700,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -715,7 +715,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -731,7 +731,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -745,7 +745,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-26",
    "ends": null,
    "min": null,
    "boundary": "unknown",
