@@ -1,5 +1,5 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "sources": {
   "thiago": [
    "Thiago Rodrigo",
@@ -25,7 +25,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -36,7 +36,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -50,7 +50,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -66,7 +66,7 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -84,7 +84,7 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
@@ -97,7 +97,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -114,7 +114,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -129,7 +129,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -143,7 +143,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -155,7 +155,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -170,7 +170,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",

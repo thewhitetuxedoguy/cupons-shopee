@@ -1,5 +1,5 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "sources": {
   "cuponomia": [
    "Cuponomia",
@@ -23,7 +23,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -39,21 +39,9 @@
     "meliuz"
    ],
    "checked": "2026-12-28",
-   "ends": null
-  },
-  {
-   "pct": 35,
-   "k": "site",
-   "code": "LEVEAGORA35",
-   "id": "LEVEAGORA35",
-   "src": [
-    "thiago"
-   ],
-   "checked": "2026-12-28",
    "ends": null,
-   "min": null,
-   "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 30,
@@ -63,7 +51,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -77,7 +65,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -92,7 +80,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -105,7 +93,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -119,7 +107,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -134,7 +122,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -147,7 +135,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -177,11 +165,25 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
    "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 25,
+   "cap": 500.0,
+   "k": "site",
+   "code": "OFERTASML25",
+   "id": "OFERTASML25",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 25,
@@ -191,7 +193,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -205,7 +207,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -219,7 +221,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -236,7 +238,21 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
+   "ends": null
+  },
+  {
+   "pct": 15,
+   "min": 79.0,
+   "boundary": "inclusive",
+   "cap": 20.0,
+   "k": "site",
+   "code": "PROTETORSOLAR",
+   "id": "PROTETORSOLAR",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -250,7 +266,35 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "min": 10.0,
+   "boundary": "inclusive",
+   "cap": 300.0,
+   "k": "site",
+   "code": "BOASFESTAS",
+   "id": "BOASFESTAS",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-29",
+   "ends": null
+  },
+  {
+   "pct": 10,
+   "min": 149.0,
+   "boundary": "inclusive",
+   "cap": 200.0,
+   "k": "site",
+   "code": "OFFHOJEMELI",
+   "id": "OFFHOJEMELI",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -264,8 +308,25 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
+  },
+  {
+   "pct": 35,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "LEVEAGORA35",
+   "id": "LEVEAGORA35",
+   "src": [
+    "cuponomia",
+    "thiago",
+    "meliuz"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": 1.0,
+   "boundary": "inclusive"
   },
   {
    "pct": 35,
@@ -279,7 +340,7 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": 1.0,
    "boundary": "inclusive"
@@ -296,25 +357,25 @@
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": 1.0,
    "boundary": "inclusive",
    "note": "As fontes descrevem o benefício de jeitos diferentes. Confira no app."
   },
   {
-   "pct": 25,
+   "pct": 30,
    "cap": 500.0,
    "k": "cat",
    "cat": "Itens selecionados",
-   "code": "ECONOMIACOMMELI25",
-   "id": "ECONOMIACOMMELI25",
+   "code": "PRECOESPECIAL30",
+   "id": "PRECOESPECIAL30",
    "src": [
     "cuponomia",
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": 1.0,
    "boundary": "inclusive"
@@ -324,31 +385,31 @@
    "cap": 500.0,
    "k": "cat",
    "cat": "Itens selecionados",
-   "code": "ECONOMIZAMAIS25",
-   "id": "ECONOMIZAMAIS25",
+   "code": "OFERTACOMDESCONTO25",
+   "id": "OFERTACOMDESCONTO25",
    "src": [
     "cuponomia",
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": 1.0,
-   "boundary": "unspecified"
+   "boundary": "inclusive"
   },
   {
-   "pct": 22,
+   "pct": 20,
    "cap": 500.0,
    "k": "cat",
    "cat": "Itens selecionados",
-   "code": "AQUITEMCUPOM22",
-   "id": "AQUITEMCUPOM22",
+   "code": "QUEROPROMOS20",
+   "id": "QUEROPROMOS20",
    "src": [
     "cuponomia",
     "thiago",
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": 1.0,
    "boundary": "inclusive"
@@ -364,7 +425,7 @@
     "cuponomia",
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -380,26 +441,26 @@
     "cuponomia",
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
   },
   {
-   "pct": 30,
+   "pct": 35,
    "cap": 500.0,
    "k": "cat",
    "cat": "Itens selecionados",
-   "code": "CUPOMNAHORA30",
-   "id": "CUPOMNAHORA30",
+   "code": "POUPAAGORA35",
+   "id": "POUPAAGORA35",
    "src": [
     "cuponomia",
-    "meliuz"
+    "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
-   "min": 1.0,
-   "boundary": "unspecified"
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 30,
@@ -412,74 +473,10 @@
     "cuponomia",
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": 0,
    "boundary": "inclusive"
-  },
-  {
-   "pct": 30,
-   "cap": 500.0,
-   "k": "cat",
-   "cat": "Itens selecionados",
-   "code": "ECONOMIZAMAIS30",
-   "id": "ECONOMIZAMAIS30",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "checked": "2026-12-28",
-   "ends": null,
-   "min": 1.0,
-   "boundary": "inclusive"
-  },
-  {
-   "pct": 30,
-   "cap": 500.0,
-   "k": "cat",
-   "cat": "Itens selecionados",
-   "code": "OFERTACOMDESCONTO30",
-   "id": "OFERTACOMDESCONTO30",
-   "src": [
-    "cuponomia",
-    "thiago"
-   ],
-   "checked": "2026-12-28",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown"
-  },
-  {
-   "pct": 30,
-   "cap": 500.0,
-   "k": "cat",
-   "cat": "Itens selecionados",
-   "code": "PRECOSPECIALML30",
-   "id": "PRECOSPECIALML30",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "checked": "2026-12-28",
-   "ends": null,
-   "min": 1.0,
-   "boundary": "inclusive"
-  },
-  {
-   "pct": 30,
-   "cap": 500.0,
-   "k": "cat",
-   "cat": "Itens selecionados",
-   "code": "SELECAONOML30",
-   "id": "SELECAONOML30",
-   "src": [
-    "cuponomia",
-    "thiago"
-   ],
-   "checked": "2026-12-28",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown"
   },
   {
    "pct": 25,
@@ -492,7 +489,7 @@
     "cuponomia",
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -502,16 +499,16 @@
    "cap": 500.0,
    "k": "cat",
    "cat": "Itens selecionados",
-   "code": "DESCONTOEXTRA",
-   "id": "DESCONTOEXTRA",
+   "code": "ECONOMIACOMMELI25",
+   "id": "ECONOMIACOMMELI25",
    "src": [
     "cuponomia",
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
-   "min": 29.0,
-   "boundary": "inclusive"
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 25,
@@ -524,7 +521,23 @@
     "cuponomia",
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 25,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "ECONOMIZAMAIS25",
+   "id": "ECONOMIZAMAIS25",
+   "src": [
+    "cuponomia",
+    "thiago"
+   ],
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -540,26 +553,26 @@
     "cuponomia",
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
   },
   {
-   "pct": 25,
+   "pct": 22,
    "cap": 500.0,
    "k": "cat",
    "cat": "Itens selecionados",
-   "code": "PRECOSPECIALML",
-   "id": "PRECOSPECIALML",
+   "code": "AQUITEMCUPOM22",
+   "id": "AQUITEMCUPOM22",
    "src": [
     "cuponomia",
-    "meliuz"
+    "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
-   "min": 1.0,
-   "boundary": "inclusive"
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 22,
@@ -572,10 +585,26 @@
     "cuponomia",
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
+  },
+  {
+   "pct": 22,
+   "cap": 500.0,
+   "k": "cat",
+   "code": "PRECINHO22",
+   "id": "PRECINHO22",
+   "src": [
+    "cuponomia",
+    "thiago"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "cat": "Lista de vendedores"
   },
   {
    "pct": 22,
@@ -588,91 +617,11 @@
     "cuponomia",
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
    "note": "As fontes descrevem o benefício de jeitos diferentes. Confira no app."
-  },
-  {
-   "pct": 18,
-   "cap": 500.0,
-   "k": "cat",
-   "cat": "Itens selecionados",
-   "code": "LEVEAGORA18",
-   "id": "LEVEAGORA18",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "checked": "2026-12-28",
-   "ends": null,
-   "min": 1.0,
-   "boundary": "inclusive"
-  },
-  {
-   "pct": 15,
-   "cap": 500.0,
-   "k": "cat",
-   "cat": "Itens selecionados",
-   "code": "MAISOFERTAS15",
-   "id": "MAISOFERTAS15",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "checked": "2026-12-28",
-   "ends": null,
-   "min": 1.0,
-   "boundary": "inclusive"
-  },
-  {
-   "pct": 15,
-   "cap": 500.0,
-   "k": "cat",
-   "cat": "Itens selecionados",
-   "code": "MELIGARANTE15",
-   "id": "MELIGARANTE15",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "checked": "2026-12-28",
-   "ends": null,
-   "min": 1.0,
-   "boundary": "inclusive"
-  },
-  {
-   "pct": 15,
-   "cap": 500.0,
-   "k": "cat",
-   "cat": "Itens selecionados",
-   "code": "POUPAAGORA15",
-   "id": "POUPAAGORA15",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "checked": "2026-12-28",
-   "ends": null,
-   "min": 1.0,
-   "boundary": "inclusive"
-  },
-  {
-   "pct": 15,
-   "min": 79.0,
-   "boundary": "inclusive",
-   "cap": 20.0,
-   "k": "cat",
-   "code": "PROTETORSOLAR",
-   "id": "PROTETORSOLAR",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "checked": "2026-12-28",
-   "ends": null,
-   "cat": "Itens selecionados"
   },
   {
    "pct": 10,
@@ -687,23 +636,7 @@
     "cuponomia",
     "meliuz"
    ],
-   "checked": "2026-12-28",
-   "ends": null
-  },
-  {
-   "pct": 8,
-   "min": 149.0,
-   "boundary": "inclusive",
-   "cap": 100.0,
-   "k": "cat",
-   "cat": "Esporte",
-   "code": "ESPORTE1212",
-   "id": "ESPORTE1212",
-   "src": [
-    "cuponomia",
-    "meliuz"
-   ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -717,7 +650,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -731,7 +664,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -743,7 +676,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -759,7 +692,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -773,7 +706,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -787,7 +720,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -801,7 +734,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -815,7 +748,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -829,7 +762,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -843,7 +776,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -857,7 +790,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -869,22 +802,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
-   "ends": null,
-   "min": null,
-   "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
-  },
-  {
-   "pct": 35,
-   "k": "cat",
-   "cat": "Lista de vendedores",
-   "code": "POUPAAGORA35",
-   "id": "POUPAAGORA35",
-   "src": [
-    "thiago"
-   ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -917,7 +835,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -931,7 +849,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -946,7 +864,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -961,7 +879,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -976,7 +894,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -991,7 +909,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1009,7 +927,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1021,11 +939,26 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
    "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "CUPOMNAHORA30",
+   "id": "CUPOMNAHORA30",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 30,
@@ -1036,7 +969,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1052,7 +985,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -1066,7 +999,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1081,7 +1014,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1096,7 +1029,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1111,11 +1044,26 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
    "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "ECONOMIZAMAIS30",
+   "id": "ECONOMIZAMAIS30",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 30,
@@ -1126,7 +1074,22 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "k": "cat",
+   "cat": "Lista de vendedores",
+   "code": "OFERTACOMDESCONTO30",
+   "id": "OFERTACOMDESCONTO30",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1145,7 +1108,9 @@
    "ends": null,
    "min": null,
    "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
+   "note": "Teto do desconto não informado pelas fontes.",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 30,
@@ -1160,7 +1125,9 @@
    "checked": "2026-12-28",
    "ends": null,
    "min": null,
-   "boundary": "unknown"
+   "boundary": "unknown",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 30,
@@ -1171,7 +1138,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1186,7 +1153,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1218,7 +1185,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -1232,11 +1199,26 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
    "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 30,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "PRECOSPECIALML30",
+   "id": "PRECOSPECIALML30",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 30,
@@ -1247,7 +1229,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1263,10 +1245,25 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
+  },
+  {
+   "pct": 30,
+   "k": "cat",
+   "cat": "Lista de vendedores",
+   "code": "SELECAONOML30",
+   "id": "SELECAONOML30",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
   },
   {
    "off": 29.0,
@@ -1279,7 +1276,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1294,7 +1291,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1309,7 +1306,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1321,7 +1318,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1336,10 +1333,25 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 25,
+   "min": 29.0,
+   "boundary": "inclusive",
+   "k": "cat",
+   "cat": "Lista de vendedores",
+   "code": "DESCONTOEXTRA",
+   "id": "DESCONTOEXTRA",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
   {
@@ -1355,7 +1367,9 @@
    "ends": null,
    "min": null,
    "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
+   "note": "Teto do desconto não informado pelas fontes.",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 25,
@@ -1366,7 +1380,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1383,7 +1397,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1395,7 +1409,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1410,11 +1424,26 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
    "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 25,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "PRECOSPECIALML",
+   "id": "PRECOSPECIALML",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 25,
@@ -1444,7 +1473,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
@@ -1457,7 +1486,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1476,7 +1505,9 @@
    "ends": null,
    "min": null,
    "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
+   "note": "Teto do desconto não informado pelas fontes.",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "pct": 20,
@@ -1490,7 +1521,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1502,7 +1533,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1520,7 +1551,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1534,7 +1565,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1548,7 +1579,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1564,7 +1595,9 @@
    "ends": null,
    "min": null,
    "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
+   "note": "Teto do desconto não informado pelas fontes.",
+   "listed": false,
+   "archiveReason": "Saiu das páginas consultadas"
   },
   {
    "off": 20.0,
@@ -1577,7 +1610,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1590,7 +1623,37 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 18,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "EXCLUSIVONOMELI",
+   "id": "EXCLUSIVONOMELI",
+   "src": [
+    "meliuz"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
+  },
+  {
+   "pct": 18,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "LEVEAGORA18",
+   "id": "LEVEAGORA18",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -1604,7 +1667,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1619,7 +1682,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1637,7 +1700,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1652,7 +1715,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1667,7 +1730,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1682,7 +1745,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1694,11 +1757,26 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
    "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 15,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "MAISOFERTAS15",
+   "id": "MAISOFERTAS15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 15,
@@ -1712,7 +1790,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1727,8 +1805,23 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
+  },
+  {
+   "pct": 15,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "MELIGARANTE15",
+   "id": "MELIGARANTE15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 15,
@@ -1742,7 +1835,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1757,7 +1850,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1769,7 +1862,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1787,7 +1880,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1801,9 +1894,24 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 15,
+   "cap": 500.0,
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "POUPAAGORA15",
+   "id": "POUPAAGORA15",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-29",
+   "ends": null,
+   "min": null,
+   "boundary": "unknown"
   },
   {
    "pct": 15,
@@ -1817,7 +1925,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1832,7 +1940,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1847,7 +1955,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1862,7 +1970,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1876,7 +1984,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
@@ -1892,7 +2000,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1907,7 +2015,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1919,7 +2027,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1937,7 +2045,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1952,7 +2060,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1964,7 +2072,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -1982,7 +2090,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -1997,7 +2105,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -2012,7 +2120,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -2027,7 +2135,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -2041,7 +2149,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
@@ -2057,7 +2165,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -2072,7 +2180,7 @@
    "src": [
     "cuponomia"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -2087,7 +2195,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -2102,7 +2210,22 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
+   "ends": null
+  },
+  {
+   "pct": 8,
+   "min": 149.0,
+   "boundary": "inclusive",
+   "cap": 100.0,
+   "k": "cat",
+   "cat": "Esporte",
+   "code": "ESPORTE1212",
+   "id": "ESPORTE1212",
+   "src": [
+    "cuponomia"
+   ],
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -2117,7 +2240,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   },
   {
@@ -2132,7 +2255,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-28",
+   "checked": "2026-12-29",
    "ends": null
   }
  ],
@@ -2143,8 +2266,8 @@
   "meliuz"
  ],
  "status": {
-  "cuponomia": "ok: 36 cupons",
-  "thiago": "ok: 106 cupons",
-  "meliuz": "ok: 27 cupons"
+  "cuponomia": "ok: 38 cupons",
+  "thiago": "ok: 107 cupons",
+  "meliuz": "ok: 20 cupons"
  }
 }
