@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "sources": {
   "thiago": [
    "Thiago Rodrigo",
@@ -25,7 +25,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "ends": null
   },
   {
@@ -36,7 +36,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -50,7 +50,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "ends": null,
    "min": null,
    "boundary": "unknown",
@@ -67,7 +67,7 @@
     "meliuz",
     "promobit"
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "ends": "2028-12-19",
    "min": null,
    "boundary": "unknown",
@@ -83,26 +83,10 @@
     "meliuz",
     "promobit"
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "ends": "2026-12-31",
    "min": null,
    "boundary": "unknown",
-   "note": "Teto do desconto não informado pelas fontes."
-  },
-  {
-   "pct": 10,
-   "min": 99.0,
-   "boundary": "exclusive",
-   "k": "cat",
-   "cat": "Itens selecionados",
-   "code": "SEPHORA10",
-   "id": "SEPHORA10~10",
-   "src": [
-    "thiago",
-    "meliuz"
-   ],
-   "checked": "2026-12-30",
-   "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   },
   {
@@ -114,7 +98,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "ends": null,
    "min": null,
    "boundary": "unknown"
@@ -131,7 +115,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "ends": null
   },
   {
@@ -146,7 +130,7 @@
    "src": [
     "thiago"
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "ends": null
   },
   {
@@ -160,7 +144,7 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "ends": null
   },
   {
@@ -172,10 +156,25 @@
    "src": [
     "meliuz"
    ],
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "ends": null,
    "min": null,
    "boundary": "unknown",
+   "note": "Teto do desconto não informado pelas fontes."
+  },
+  {
+   "pct": 10,
+   "min": 99.0,
+   "boundary": "exclusive",
+   "k": "cat",
+   "cat": "Itens selecionados",
+   "code": "SEPHORA10",
+   "id": "SEPHORA10~10",
+   "src": [
+    "thiago"
+   ],
+   "checked": "2026-12-31",
+   "ends": null,
    "note": "Teto do desconto não informado pelas fontes."
   }
  ],
@@ -187,7 +186,7 @@
  ],
  "status": {
   "thiago": "ok: 5 cupons",
-  "meliuz": "ok: 8 cupons",
+  "meliuz": "ok: 7 cupons",
   "promobit": "ok: 2 cupons"
  }
 }
